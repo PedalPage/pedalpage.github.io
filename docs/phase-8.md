@@ -23,8 +23,8 @@ should be served from the root (a repo named `<organization>.github.io`), the wo
   [public repos only](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site),
   so the repo stays private until the closed trial.
 - **Workout repo (later).** Sample workouts with their own page; the app could open them directly.
-- **Top menu (done).** Hidden during a ride, where a menu button takes its place; a thin bar
-  elsewhere.
+- **Menu (done).** A narrow bar with icons at the left of every page, quieter during a ride. On a
+  phone it is at the bottom, and during a ride a menu button takes its place.
 - **Landing page (done)** at `/`, in the repo of the app (decided 2026-12-23). Google Sites reportedly has
   [no own meta description, sitemap or structured data](https://christopholivierconsulting.com/google-sites-seo/).
 - **Analytics.** Google Analytics needs

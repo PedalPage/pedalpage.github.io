@@ -3,8 +3,7 @@
   import { page } from '$app/state';
   import { onMount } from 'svelte';
   import Footer from '#lib/components/Footer.svelte';
-  import Logo from '#lib/components/Logo.svelte';
-  import NavLinks from '#lib/components/NavLinks.svelte';
+  import NavBar from '#lib/components/NavBar.svelte';
   import SimulatorBar from '#lib/components/SimulatorBar.svelte';
   import { colorBrowserBar } from '#lib/browser-bar';
   import { appUpdate } from '#lib/app-update.svelte';
@@ -37,52 +36,36 @@
   });
 </script>
 
-{#if !riding}
-  <header>
-    <a class="brand" href={resolve('/(site)')} data-sveltekit-reload>
-      <Logo size={20} /> PedalPage
-    </a>
-    <nav><NavLinks /></nav>
-  </header>
-{/if}
-{#if appUpdate.ready && !ride.view}
-  <p class="update" role="status">
-    A new version of PedalPage is ready.
-    <button onclick={() => appUpdate.restart()}>Restart</button>
-  </p>
-{/if}
-{#if simulated}
-  <SimulatorBar />
-{/if}
-
-<main class={{ riding }}>
-  {@render children()}
-</main>
-{#if !riding}<Footer />{/if}
+<div class={['app', { riding }]}>
+  <NavBar {riding} />
+  <div class="page">
+    {#if appUpdate.ready && !ride.view}
+      <p class="update" role="status">
+        A new version of PedalPage is ready.
+        <button onclick={() => appUpdate.restart()}>Restart</button>
+      </p>
+    {/if}
+    {#if simulated}
+      <SimulatorBar />
+    {/if}
+    <main>
+      {@render children()}
+    </main>
+    {#if !riding}<Footer />{/if}
+  </div>
+</div>
 
 <style>
-  header {
+  .app {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0 12px;
-    align-items: center;
-    padding: 0 16px;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    font-size: 15px;
-    line-height: 1.4;
+    min-height: 100dvh;
   }
 
-  nav {
+  .page {
     display: flex;
-  }
-
-  .brand {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    font-weight: 700;
-    text-decoration: none;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
   }
 
   .update {
@@ -95,26 +78,30 @@
   }
 
   main {
+    flex: 1;
     padding: 16px;
   }
 
+  @media (max-width: 900px) and (orientation: portrait), (max-width: 600px) {
+    .app {
+      flex-direction: column;
+    }
+  }
+
   @media (max-height: 500px) {
-    .riding {
+    .riding main {
       padding: 8px;
     }
   }
 
-  @media (min-width: 801px) and (min-height: 501px) {
-    :global(#app:has(main.riding)) {
-      display: flex;
-      flex-direction: column;
+  @media (min-width: 981px) and (min-height: 501px) {
+    .riding {
       height: 100dvh;
       min-height: 640px;
     }
 
-    .riding {
+    .riding main {
       display: flex;
-      flex: 1;
       flex-direction: column;
       min-height: 0;
     }

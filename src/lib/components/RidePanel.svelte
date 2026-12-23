@@ -120,7 +120,7 @@
     border-top: 1px solid var(--border);
   }
 
-  @media (max-width: 800px), (max-height: 500px) {
+  @media (max-width: 980px), (max-height: 500px) {
     .below {
       grid-template-rows: none;
       grid-template-columns: minmax(0, 1fr);

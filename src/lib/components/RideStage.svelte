@@ -115,7 +115,7 @@
     padding: 0 20px;
   }
 
-  @media (max-width: 800px), (max-height: 500px) {
+  @media (max-width: 980px), (max-height: 500px) {
     section {
       container-type: inline-size;
       grid-row: 1;

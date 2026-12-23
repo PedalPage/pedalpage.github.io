@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The menu is a bar with icons at the side, the same on every page and during a ride. On a phone
+  it is at the bottom.
 - The landing page and the guide follow the theme picked in the app.
 - Opens more `.zwo` files: power and cadence as a range, power as a zone, messages between the
   blocks and messages with their own length.
