@@ -1,0 +1,138 @@
+/* Themes: ids in src/lib/core/theme.ts, decisions in docs/plan.md, Design. */
+:root,
+[data-theme='cool-warm'] {
+  --bg: #111215;
+  --surface: #191b1f;
+  --button: #2b2e34;
+  --step: #3b3f47;
+  --muted: #a8abb2;
+  --border: #4b4f58;
+  --changed: #ffe08a;
+  --warning: #ff7ac3;
+  --zone-1: #3f78b5;
+  --zone-1-ink: #ffffff;
+  --zone-2: #7fb0dc;
+  --zone-2-ink: #121419;
+  --zone-3: #c9c4b8;
+  --zone-3-ink: #121419;
+  --zone-4: #f0a05a;
+  --zone-4-ink: #121419;
+  --zone-5: #e8703a;
+  --zone-5-ink: #121419;
+  --zone-6: #d1432f;
+  --zone-6-ink: #ffffff;
+}
+
+[data-theme='ember'] {
+  --bg: #12100f;
+  --surface: #1c1917;
+  --button: #322c28;
+  --step: #433b35;
+  --muted: #b3a9a0;
+  --border: #544a42;
+  --changed: #8ecbff;
+  --warning: #ff86d0;
+  --zone-1: #7d4a3c;
+  --zone-1-ink: #ffffff;
+  --zone-2: #a4523a;
+  --zone-2-ink: #ffffff;
+  --zone-3: #cb5f35;
+  --zone-3-ink: #121419;
+  --zone-4: #ea7a3a;
+  --zone-4-ink: #121419;
+  --zone-5: #f9a35c;
+  --zone-5-ink: #121419;
+  --zone-6: #ffd29b;
+  --zone-6-ink: #121419;
+}
+
+[data-theme='glacier'] {
+  --bg: #0d1317;
+  --surface: #141b20;
+  --button: #25313a;
+  --step: #33424d;
+  --muted: #9fb0bb;
+  --border: #43545f;
+  --changed: #ffb066;
+  --warning: #ff7f78;
+  --zone-1: #2f6478;
+  --zone-1-ink: #ffffff;
+  --zone-2: #3a7f97;
+  --zone-2-ink: #ffffff;
+  --zone-3: #469bb5;
+  --zone-3-ink: #121419;
+  --zone-4: #5fb7cf;
+  --zone-4-ink: #121419;
+  --zone-5: #8dd2e3;
+  --zone-5-ink: #121419;
+  --zone-6: #c8edf5;
+  --zone-6-ink: #121419;
+}
+
+:root {
+  color-scheme: dark;
+  --text: #ffffff;
+  --notice: #ffc46b;
+  --error: #ff9a8f;
+  --ok: #7ed9a6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font:
+    500 17px/1.5 'Barlow Semi Condensed',
+    'Arial Narrow',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2 {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--button);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--step);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+input:is([type='number'], [type='text']) {
+  min-height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}

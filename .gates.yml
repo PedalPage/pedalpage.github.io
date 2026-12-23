@@ -1,0 +1,13 @@
+# Read by scripts/gate.sh (CI calls it too), parsed with sed: one `key: command` per line.
+
+format: pnpm format:check
+
+lint: bash scripts/check_size.sh && pnpm lint
+
+typecheck: pnpm check
+
+test: pnpm test
+
+build: pnpm build
+
+sast: pnpm audit --prod --audit-level high

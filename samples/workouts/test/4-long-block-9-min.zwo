@@ -1,0 +1,14 @@
+<workout_file>
+    <author>PedalPage</author>
+    <name>Test 4: long block</name>
+    <description>9 min. The 8 min block gets the heart rate of its last 4 minutes. Ride it twice to see the comparison.</description>
+    <sportType>bike</sportType>
+    <tags>
+        <tag name="test"/>
+    </tags>
+    <workout>
+        <SteadyState Duration="30" Power="0.50" Cadence="85"/>
+        <SteadyState Duration="480" Power="0.75" Cadence="88"/>
+        <Cooldown Duration="30" PowerLow="0.55" PowerHigh="0.40"/>
+    </workout>
+</workout_file>

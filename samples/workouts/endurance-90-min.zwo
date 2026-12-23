@@ -1,0 +1,14 @@
+<workout_file>
+    <author>PedalPage</author>
+    <name>Endurance 90 min</name>
+    <description>10 min warm-up, 70 min steady endurance (64% FTP), 10 min cool-down.</description>
+    <sportType>bike</sportType>
+    <tags>
+        <tag name="endurance"/>
+    </tags>
+    <workout>
+        <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.64"/>
+        <SteadyState Duration="4200" Power="0.64" Cadence="90"/>
+        <Cooldown Duration="600" PowerLow="0.60" PowerHigh="0.40"/>
+    </workout>
+</workout_file>

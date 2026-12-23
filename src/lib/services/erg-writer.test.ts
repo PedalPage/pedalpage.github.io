@@ -1,0 +1,114 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ControlPointResult } from '../core/ble/ftms';
+import { ErgWriter } from './erg-writer';
+
+beforeEach(() => void vi.useFakeTimers());
+afterEach(() => void vi.useRealTimers());
+
+const settle = () => vi.advanceTimersByTimeAsync(0);
+
+const CONTROL = [0x00];
+const FLAT_ROAD = [0x11, 0, 0, 0, 0, 40, 51];
+const STOP = [0x08, 0x01];
+const power = (w: number) => [0x05, w & 0xff, w >> 8];
+
+function setup(answer: (bytes: number[]) => Promise<ControlPointResult> = async () => 'success') {
+  const writes: number[][] = [];
+  const linkDown = vi.fn();
+  const erg = new ErgWriter((bytes) => {
+    writes.push([...bytes]);
+    return answer([...bytes]);
+  }, linkDown);
+  return { erg, writes, linkDown };
+}
+
+describe('ErgWriter', () => {
+  it('requests control once, then sets targets', async () => {
+    const { erg, writes } = setup();
+    erg.setTarget(200);
+    await settle();
+    erg.setTarget(201);
+    await settle();
+    expect(writes).toEqual([CONTROL, power(200), power(201)]);
+  });
+
+  it('keeps only the latest target while a write is in flight', async () => {
+    const answers: (() => void)[] = [];
+    const { erg, writes } = setup(
+      () => new Promise((resolve) => answers.push(() => resolve('success'))),
+    );
+    const answerNext = async () => {
+      answers.shift()?.();
+      await settle();
+    };
+    erg.setTarget(200);
+    await answerNext();
+    for (const w of [201, 202, 203]) erg.setTarget(w);
+    expect(writes).toEqual([CONTROL, power(200)]);
+    await answerNext();
+    await answerNext();
+    expect(writes).toEqual([CONTROL, power(200), power(203)]);
+  });
+
+  it('re-sends the target every 10 s until released', async () => {
+    const { erg, writes } = setup();
+    erg.setTarget(200);
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(writes).toEqual([CONTROL, power(200), power(200), power(200)]);
+    erg.setTarget(null);
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(writes.slice(4)).toEqual([FLAT_ROAD]);
+  });
+
+  it('falls back to Stop on a trainer without simulation, then asks for control again', async () => {
+    const { erg, writes } = setup(async (bytes) =>
+      bytes[0] === 0x11 ? 'op-code-not-supported' : 'success',
+    );
+    for (const target of [200, null, 210]) {
+      erg.setTarget(target);
+      await settle();
+    }
+    expect(writes).toEqual([CONTROL, power(200), FLAT_ROAD, STOP, CONTROL, power(210)]);
+  });
+
+  it('writes nothing when released before any target', async () => {
+    const { erg, writes } = setup();
+    erg.setTarget(null);
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(writes).toEqual([]);
+  });
+
+  it('asks for control again when the trainer took it back', async () => {
+    let refuse = true;
+    const { erg, writes } = setup(async (bytes) => {
+      if (bytes[0] !== 0x05 || !refuse) return 'success';
+      refuse = false;
+      return 'control-not-permitted';
+    });
+    erg.setTarget(200);
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(writes).toEqual([CONTROL, power(200), CONTROL, power(200)]);
+  });
+
+  it('retries one failed write', async () => {
+    let failures = 1;
+    const { erg, writes, linkDown } = setup(async () => {
+      if (failures-- > 0) throw new Error('no answer');
+      return 'success';
+    });
+    erg.setTarget(200);
+    await settle();
+    expect(writes).toEqual([CONTROL, CONTROL, power(200)]);
+    expect(linkDown).not.toHaveBeenCalled();
+  });
+
+  it('reports the link down after two failures in a row, then stays silent', async () => {
+    const { erg, writes, linkDown } = setup(async () => {
+      throw new Error('no answer');
+    });
+    erg.setTarget(200);
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(writes).toHaveLength(2);
+    expect(linkDown).toHaveBeenCalledTimes(1);
+  });
+});

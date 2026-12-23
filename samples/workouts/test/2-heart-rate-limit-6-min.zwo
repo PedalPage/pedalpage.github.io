@@ -1,0 +1,20 @@
+<workout_file>
+    <author>PedalPage</author>
+    <name>Test 2: heart rate limit and cadence</name>
+    <description>6 min. Block 2 has a heart rate limit of 130 bpm. In block 4 set the cadence of the simulator to 55 and the load is halved.</description>
+    <sportType>bike</sportType>
+    <tags>
+        <tag name="test"/>
+    </tags>
+    <workout>
+        <SteadyState Duration="60" Power="0.50" Cadence="85"/>
+        <SteadyState Duration="120" Power="0.90" Cadence="88" HrLimit="130" HrLimitPower="0.80">
+            <textevent timeoffset="0" message="Wait for the heart rate alert"/>
+        </SteadyState>
+        <SteadyState Duration="30" Power="0.50" Cadence="85"/>
+        <SteadyState Duration="120" Power="0.80" Cadence="88">
+            <textevent timeoffset="5" message="Set the cadence to 55, then back to 85"/>
+        </SteadyState>
+        <Cooldown Duration="30" PowerLow="0.55" PowerHigh="0.40"/>
+    </workout>
+</workout_file>

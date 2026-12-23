@@ -1,0 +1,18 @@
+<workout_file>
+    <author>PedalPage</author>
+    <name>Test 1: intervals</name>
+    <description>5 min. For trying sounds, block changes, target cadence and texts.</description>
+    <sportType>bike</sportType>
+    <tags>
+        <tag name="test"/>
+    </tags>
+    <workout>
+        <Warmup Duration="60" PowerLow="0.45" PowerHigh="0.70"/>
+        <IntervalsT Repeat="3" OnDuration="30" OffDuration="30" OnPower="1.00" OffPower="0.50" Cadence="95" CadenceResting="85">
+            <textevent timeoffset="0" message="First repeat, 95 rpm"/>
+            <textevent timeoffset="30" message="Easy recovery"/>
+            <textevent timeoffset="120" message="Third and last repeat"/>
+        </IntervalsT>
+        <Cooldown Duration="60" PowerLow="0.60" PowerHigh="0.40"/>
+    </workout>
+</workout_file>

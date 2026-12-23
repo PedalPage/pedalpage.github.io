@@ -1,0 +1,84 @@
+// Sends ERG targets over one trainer connection: one write at a time, latest target wins.
+import {
+  requestControl,
+  setTargetPower,
+  simulateFlatRoad,
+  stop,
+  type ControlPointResult,
+} from '../core/ble/ftms';
+
+/** Writes to the control point and resolves with the trainer's answer. */
+export type ControlPointCommand = (bytes: Uint8Array) => Promise<ControlPointResult>;
+
+const KEEP_ALIVE_MS = 10_000;
+const MAX_FAILURES = 2;
+
+export class ErgWriter {
+  #target: number | null = null;
+  #dirty = false;
+  #busy = false;
+  #hasControl = false;
+  #failures = 0;
+  #closed = false;
+  readonly #keepAlive: ReturnType<typeof setInterval>;
+
+  constructor(
+    private readonly command: ControlPointCommand,
+    private readonly onLinkDown: () => void,
+  ) {
+    this.#keepAlive = setInterval(() => {
+      if (this.#target !== null) this.#request();
+    }, KEEP_ALIVE_MS);
+  }
+
+  setTarget(watts: number | null): void {
+    if (watts === this.#target) return;
+    this.#target = watts;
+    this.#request();
+  }
+
+  close(): void {
+    this.#closed = true;
+    clearInterval(this.#keepAlive);
+  }
+
+  #request(): void {
+    this.#dirty = true;
+    if (!this.#busy) void this.#flush();
+  }
+
+  async #flush(): Promise<void> {
+    this.#busy = true;
+    while (this.#dirty && !this.#closed) {
+      try {
+        await this.#send();
+        this.#failures = 0;
+      } catch {
+        this.#dirty = true;
+        if (++this.#failures >= MAX_FAILURES && !this.#closed) {
+          this.close();
+          this.onLinkDown();
+        }
+      }
+    }
+    this.#busy = false;
+  }
+
+  async #send(): Promise<void> {
+    if (this.#target !== null && !this.#hasControl) {
+      this.#hasControl = (await this.command(requestControl())) === 'success';
+    }
+    // Read the target only now: it may have changed while control was requested.
+    this.#dirty = false;
+    if (this.#target !== null) {
+      const result = await this.command(setTargetPower(this.#target));
+      // The keep-alive asks for control again.
+      if (result === 'control-not-permitted') this.#hasControl = false;
+    } else if (this.#hasControl) {
+      // Stop alone does not lift the ERG load on the D100, so it is only the fallback.
+      if ((await this.command(simulateFlatRoad())) === 'success') return;
+      await this.command(stop());
+      this.#hasControl = false;
+    }
+  }
+}

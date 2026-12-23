@@ -1,0 +1,15 @@
+.DS_Store
+node_modules
+/build
+/.svelte-kit
+.env
+.env.*
+!.env.example
+vite.config.ts.timestamp-*
+
+# Local editor/agent tool state: machine-specific, not shared
+.claude/settings.local.json
+.idea/
+
+# Diagnostic logs downloaded from the app
+/logs/
