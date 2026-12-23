@@ -280,6 +280,8 @@ All three live on the session page.
   is 50% and zone 7 is 160% of FTP. Compared on 2026-12-23 with the
   [unofficial reference](https://github.com/h4l/zwift-workout-file-reference). Left out: rest
   days, runs, `TextNotification`, texts by distance, game events.
+- **Sample workouts** are our own or follow published protocols. Never copy workouts from other
+  apps: their terms forbid passing them on.
 - **FTP test:** a free block of exactly 20 minutes. Result: 95% of its average power, saved only
   when the rider accepts it. No result if it was cut short, paused or skipped.
 - **Aerobic numbers:** heart rate of the last 4 minutes for blocks from 8 minutes; decoupling

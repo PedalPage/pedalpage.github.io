@@ -13,7 +13,7 @@ describe('sample workouts', () => {
   it.each([
     ['endurance-90-min.zwo', 90, 3],
     ['sweet-spot-3x12-min.zwo', 68, 8],
-    ['ftp-test-20-min.zwo', 75, 11],
+    ['ftp-test-20-min.zwo', 76, 12],
     ['test/1-intervals-5-min.zwo', 5, 8],
     ['test/2-heart-rate-limit-6-min.zwo', 6, 5],
     ['test/3-mixed-blocks-5-min.zwo', 5, 10],
