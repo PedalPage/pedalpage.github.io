@@ -3,7 +3,8 @@
 ## Unreleased
 
 - Landing page, and a logo in place of the plain icon.
-- The landing page counts its visits with GoatCounter; the app does not.
+- Guide with pictures: pairing, riding, Strava, backups and problems.
+- The landing page and the guide count their visits with GoatCounter; the app does not.
 
 ## 0.9.0
 

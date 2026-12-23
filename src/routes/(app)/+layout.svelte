@@ -34,7 +34,9 @@
 
 {#if !riding}
   <header>
-    <a class="brand" href={resolve('/')} data-sveltekit-reload><Logo size={20} /> PedalPage</a>
+    <a class="brand" href={resolve('/(site)')} data-sveltekit-reload>
+      <Logo size={20} /> PedalPage
+    </a>
     <nav><NavLinks /></nav>
   </header>
 {/if}

@@ -1,8 +1,7 @@
 <script lang="ts">
   import { asset, resolve } from '$app/paths';
   import { onMount } from 'svelte';
-  import Logo from '#lib/components/Logo.svelte';
-  import { SOURCE_URL } from '#lib/links';
+  import PageMeta from '#lib/components/PageMeta.svelte';
 
   // The page is rendered at build time, where there is no browser to ask.
   let supported = $state(true);
@@ -78,207 +77,105 @@
   ];
 </script>
 
-<svelte:head>
-  <title>PedalPage – ride structured workouts from a web page</title>
-  <meta
-    name="description"
-    content="Free indoor cycling app in the browser. It controls your Bluetooth smart trainer, rides .zwo workouts in ERG mode and saves a .fit file for Strava. No account."
-  />
-  <script
-    data-goatcounter="https://pedalpage.goatcounter.com/count"
-    async
-    src="https://gc.zgo.at/count.js"
-  ></script>
-</svelte:head>
+<PageMeta
+  title="PedalPage – ride structured workouts from a web page"
+  description="Free indoor cycling app in the browser. It controls your Bluetooth smart trainer, rides .zwo workouts in ERG mode and saves a .fit file for Strava. No account."
+  path=""
+/>
 
-<!-- Links to the app load it anew, so the visitor counter never runs in the app. -->
-<div class="landing" data-theme="cool-warm" data-sveltekit-reload>
-  <header class="side">
-    <div class="in">
-      <span class="brand"><Logo size={36} /> PedalPage</span>
-      <nav>
-        <a href="#start">How it works</a>
-        <a href="#need">What you need</a>
-      </nav>
+<section class="hero">
+  <div class="side">
+    <div class="in opening">
+      <h1>Ride the workout, not the software</h1>
+      <div class="lead">
+        <p>
+          PedalPage controls your smart trainer from a web page. Open a .zwo file, pedal, and it
+          holds the watts. Free, no account.
+        </p>
+        <a class="open" href={resolve('/(app)/ride')}>Open the app</a>
+        {#if !supported}
+          <p class="unsupported">
+            This browser cannot connect to a trainer. Use Chrome or Edge on a computer or an Android
+            phone.
+          </p>
+        {/if}
+      </div>
     </div>
-  </header>
+  </div>
+  <div class="skyline" aria-hidden="true">
+    {#each skyline as [zone, length, height], i (i)}
+      <div
+        style:flex-grow={length}
+        style:height="{height}%"
+        style:background="var(--zone-{zone})"
+      ></div>
+    {/each}
+  </div>
+</section>
 
-  <main>
-    <section class="hero">
-      <div class="side">
-        <div class="in opening">
-          <h1>Ride the workout, not the software</h1>
-          <div class="lead">
-            <p>
-              PedalPage controls your smart trainer from a web page. Open a .zwo file, pedal, and it
-              holds the watts. Free, no account.
-            </p>
-            <a class="open" href={resolve('/(app)/ride')}>Open the app</a>
-            {#if !supported}
-              <p class="unsupported">
-                This browser cannot connect to a trainer. Use Chrome or Edge on a computer or an
-                Android phone.
-              </p>
-            {/if}
-          </div>
+<section class="side dark">
+  <div class="in shots">
+    <img
+      class="desk"
+      src={asset('landing/ride.webp')}
+      width="2160"
+      height="1290"
+      alt="A ride in PedalPage: the workout profile, the list of blocks, and large numbers for power, cadence, heart rate and time left"
+    />
+    <img
+      class="phone"
+      src={asset('landing/ride-phone.webp')}
+      width="780"
+      height="1600"
+      alt="The same ride on a phone"
+    />
+  </div>
+</section>
+
+<section class="side part">
+  <div class="in">
+    <h2>What it does while you ride</h2>
+    <div class="features">
+      {#each features as { title, text } (title)}
+        <div>
+          <h3>{title}</h3>
+          <p>{text}</p>
         </div>
-      </div>
-      <div class="skyline" aria-hidden="true">
-        {#each skyline as [zone, length, height], i (i)}
-          <div
-            style:flex-grow={length}
-            style:height="{height}%"
-            style:background="var(--zone-{zone})"
-          ></div>
-        {/each}
-      </div>
-    </section>
-
-    <section class="side dark">
-      <div class="in shots">
-        <img
-          class="desk"
-          src={asset('landing/ride.webp')}
-          width="2160"
-          height="1290"
-          alt="A ride in PedalPage: the workout profile, the list of blocks, and large numbers for power, cadence, heart rate and time left"
-        />
-        <img
-          class="phone"
-          src={asset('landing/ride-phone.webp')}
-          width="780"
-          height="1600"
-          alt="The same ride on a phone"
-        />
-      </div>
-    </section>
-
-    <section class="side part">
-      <div class="in">
-        <h2>What it does while you ride</h2>
-        <div class="features">
-          {#each features as { title, text } (title)}
-            <div>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </div>
-          {/each}
-        </div>
-      </div>
-    </section>
-
-    <section class="side part blue" id="start">
-      <div class="in">
-        <h2>Three steps to the first block</h2>
-        <ol>
-          {#each steps as { title, text } (title)}
-            <li>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
-          {/each}
-        </ol>
-      </div>
-    </section>
-
-    <section class="side part" id="need">
-      <div class="in">
-        <h2>What you need</h2>
-        <dl>
-          {#each needs as { title, text } (title)}
-            <div>
-              <dt>{title}</dt>
-              <dd>{text}</dd>
-            </div>
-          {/each}
-        </dl>
-      </div>
-    </section>
-  </main>
-
-  <footer class="side">
-    <div class="in">
-      <span>Free software under the AGPL-3.0. Use it at your own risk.</span>
-      <a href={resolve('/(app)/privacy')}>Privacy</a>
-      <a href={resolve('/(app)/terms')}>Terms</a>
-      <a href={SOURCE_URL} rel="external">GitHub</a>
+      {/each}
     </div>
-  </footer>
-</div>
+  </div>
+</section>
+
+<section class="side part blue" id="start">
+  <div class="in">
+    <h2>Three steps to the first block</h2>
+    <ol>
+      {#each steps as { title, text } (title)}
+        <li>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      {/each}
+    </ol>
+    <p class="more"><a href={resolve('/(site)/guide')}>Read the guide, with pictures</a></p>
+  </div>
+</section>
+
+<section class="side part" id="need">
+  <div class="in">
+    <h2>What you need</h2>
+    <dl>
+      {#each needs as { title, text } (title)}
+        <div>
+          <dt>{title}</dt>
+          <dd>{text}</dd>
+        </div>
+      {/each}
+    </dl>
+  </div>
+</section>
 
 <style>
-  .landing {
-    --ink: #121419;
-    --soft: #4c5058;
-    --line: #c9ccd1;
-
-    overflow-x: clip;
-    background: #ffffff;
-    color: var(--ink);
-    color-scheme: light;
-    font-size: 18px;
-  }
-
-  :global(body:has(.landing)) {
-    background: #ffffff;
-  }
-
-  .landing :focus-visible {
-    outline-color: var(--ink);
-  }
-
-  .side {
-    padding-inline: max(5vw, 20px);
-  }
-
-  .in {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  header .in,
-  footer .in {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 24px;
-    align-items: center;
-    padding: 18px 0;
-  }
-
-  .brand {
-    display: flex;
-    flex-grow: 1;
-    gap: 10px;
-    align-items: center;
-    font-size: 24px;
-    font-weight: 700;
-  }
-
-  nav {
-    display: flex;
-    gap: 24px;
-  }
-
-  nav a,
-  footer a {
-    padding: 10px 0;
-  }
-
-  nav a {
-    text-decoration: none;
-  }
-
-  a:hover {
-    text-decoration: underline;
-  }
-
-  h1,
-  h2,
-  h3,
-  p {
-    margin: 0;
-  }
-
   h1 {
     flex: 2 1 480px;
     min-width: 0;
@@ -400,8 +297,7 @@
   }
 
   .features p,
-  dd,
-  footer {
+  dd {
     color: var(--soft);
   }
 
@@ -422,6 +318,12 @@
     padding: 24px;
     border-radius: 14px;
     background: #ffffff;
+  }
+
+  .more {
+    margin-top: 24px;
+    font-size: 20px;
+    font-weight: 600;
   }
 
   dl {
@@ -445,13 +347,5 @@
   dd {
     flex: 1 1 280px;
     margin: 0;
-  }
-
-  footer {
-    border-top: 1px solid var(--line);
-  }
-
-  footer span {
-    flex-grow: 1;
   }
 </style>

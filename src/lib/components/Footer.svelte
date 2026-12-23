@@ -3,6 +3,7 @@
 </script>
 
 <footer>
+  <a href={resolve('/(site)/guide')} data-sveltekit-reload>Guide</a>
   <a href={resolve('/(app)/about')}>About</a>
   <a href={resolve('/(app)/privacy')}>Privacy</a>
   <a href={resolve('/(app)/terms')}>Terms</a>

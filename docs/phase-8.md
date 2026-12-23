@@ -33,10 +33,12 @@ should be served from the root (a repo named `<organization>.github.io`), the wo
   free for non-commercial use, works on `github.io`. Landing page and docs only, never the ride
   data; name it on the privacy page. Counter: `https://pedalpage.goatcounter.com/count`, script
   `https://gc.zgo.at/count.js`. Search Console shows the searches that lead to the page.
-- **SEO and search engines.** Title, description, share image, sitemap, then submit to Google and
+- **SEO and search engines.** Title, description, share image and sitemap are done; every page of
+  the `(site)` route group belongs in `static/sitemap.xml`. Then submit to Google and
   Bing. The landing page is prerendered with its title, description and text; the app pages are
   empty shells.
-- **Documentation** with screenshots from the simulator: pairing, first ride, Strava, problems.
+- **Documentation (done)** at `/guide`, with pictures of simulated rides: pairing, first ride,
+  Strava, backup, problems. Change it when a label in the app changes.
 - **Branding.** Logo, icon, faint wireframe drawing on the landing page, not on the ride screen.
   Decided 2026-12-23: the landing page opens with a workout profile in the zone colors on a light
   page, and the logo is a "P" made of a chainring and crank, instead of the wireframe.
@@ -140,5 +142,5 @@ Own wording, not copied from either service. **Have a lawyer read it before the 
    real workouts. CI publishes every push to `main` once the repo is public and Pages is set to
    "GitHub Actions". `noindex` in `src/app.html` keeps search engines away. A `robots.txt` that
    forbids reading would hide that tag, so there is none.
-4. **8d, public release:** remove `noindex`, share image, sitemap, documentation, legal pages, SEO, search engines.
+4. **8d, public release:** remove `noindex`, legal pages, SEO, search engines.
 5. **Later:** workout repo.

@@ -9,7 +9,7 @@ class AppUpdate {
   async start(): Promise<void> {
     if (dev || !('serviceWorker' in navigator)) return;
     const registration = await navigator.serviceWorker.register(
-      `${resolve('/')}service-worker.js`,
+      `${resolve('/(site)')}service-worker.js`,
       {
         type: 'module',
       },
