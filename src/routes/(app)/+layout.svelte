@@ -6,6 +6,7 @@
   import Logo from '#lib/components/Logo.svelte';
   import NavLinks from '#lib/components/NavLinks.svelte';
   import SimulatorBar from '#lib/components/SimulatorBar.svelte';
+  import { colorBrowserBar } from '#lib/browser-bar';
   import { appUpdate } from '#lib/app-update.svelte';
   import { ride } from '#lib/ride.svelte';
   import { requestPersistence } from '#lib/services/store';
@@ -23,11 +24,9 @@
   $effect(() => {
     // Until then the page has the theme that app.html took from the last visit.
     if (!settings.loaded) return;
-    const root = document.documentElement;
-    root.dataset.theme = settings.theme;
+    document.documentElement.dataset.theme = settings.theme;
     localStorage.setItem('pedalpage-theme', settings.theme);
-    const surface = getComputedStyle(root).getPropertyValue('--surface');
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', surface);
+    colorBrowserBar();
   });
 
   onMount(() => {

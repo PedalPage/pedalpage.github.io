@@ -316,7 +316,8 @@ A and D and the themes are built. Revised 2026-12-23 after the first real ride.
 - **Themes:** picked on the settings page, in a light and a dark group, stored with the settings.
   Default since 2026-12-23: Daylight, so the step from the landing page to the app is small. A
   rider who has picked a theme keeps it. The browser also keeps the theme in `localStorage`, so
-  that `app.html` can set it before the first paint.
+  that `app.html` can set it before the first paint. The landing page and the guide follow it too,
+  with a light and a dark (Cool-warm) set of pictures: retake both when the app looks different.
 
 | Theme              | Z1 to Z6                                                    | Ground, panel        | Changed value |
 | ------------------ | ----------------------------------------------------------- | -------------------- | ------------- |

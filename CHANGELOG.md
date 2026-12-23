@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The landing page and the guide follow the theme picked in the app.
 - Opens more `.zwo` files: power and cadence as a range, power as a zone, messages between the
   blocks and messages with their own length.
 - The heart rate limit form fits in one line in the floating window.

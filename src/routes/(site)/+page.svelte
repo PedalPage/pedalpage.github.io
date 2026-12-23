@@ -1,7 +1,8 @@
 <script lang="ts">
-  import { asset, resolve } from '$app/paths';
+  import { resolve } from '$app/paths';
   import { onMount } from 'svelte';
   import PageMeta from '#lib/components/PageMeta.svelte';
+  import Screenshot from '#lib/components/Screenshot.svelte';
 
   // The page is rendered at build time, where there is no browser to ask.
   let supported = $state(true);
@@ -115,20 +116,17 @@
 
 <section class="side pictures">
   <div class="in shots">
-    <img
-      class="desk"
-      src={asset('landing/ride.webp')}
-      width="2160"
-      height="1290"
-      alt="A ride in PedalPage: the workout profile, the list of blocks, and large numbers for power, cadence, heart rate and time left"
-    />
-    <img
-      class="phone"
-      src={asset('landing/ride-phone.webp')}
-      width="780"
-      height="1600"
-      alt="The same ride on a phone"
-    />
+    <div class="desk">
+      <Screenshot
+        name="ride"
+        width={2160}
+        height={1290}
+        alt="A ride in PedalPage: the workout profile, the list of blocks, and large numbers for power, cadence, heart rate and time left"
+      />
+    </div>
+    <div class="phone">
+      <Screenshot name="ride-phone" width={780} height={1600} alt="The same ride on a phone" />
+    </div>
   </div>
 </section>
 
@@ -146,7 +144,7 @@
   </div>
 </section>
 
-<section class="side part blue" id="start">
+<section class="side part colored" id="start">
   <div class="in">
     <h2>Three steps to the first block</h2>
     <ol>
@@ -211,7 +209,7 @@
   .lead {
     flex: 1 1 320px;
     min-width: 0;
-    color: var(--soft);
+    color: var(--muted);
     font-size: 21px;
     line-height: 1.4;
   }
@@ -223,8 +221,8 @@
     margin-top: 20px;
     padding: 0 28px;
     border-radius: 10px;
-    background: var(--ink);
-    color: #ffffff;
+    background: var(--text);
+    color: var(--surface);
     font-size: 20px;
     font-weight: 600;
     text-decoration: none;
@@ -232,7 +230,7 @@
 
   .unsupported {
     margin-top: 16px;
-    color: #a32a1a;
+    color: var(--error);
     font-size: 18px;
   }
 
@@ -261,24 +259,15 @@
     justify-content: center;
   }
 
-  img {
-    display: block;
-    min-width: 0;
-    height: auto;
-    border: 1px solid var(--line);
-  }
-
   .desk {
     flex: 4 1 min(560px, 100%);
-    width: 100%;
-    border-radius: 14px;
+    min-width: 0;
   }
 
   .phone {
     flex: 1 1 200px;
     width: 200px;
     max-width: 270px;
-    border-radius: 22px;
   }
 
   .part {
@@ -293,16 +282,17 @@
 
   .features div {
     padding-top: 16px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--border);
   }
 
   .features p,
   dd {
-    color: var(--soft);
+    color: var(--muted);
   }
 
-  .blue {
+  .colored {
     background: var(--zone-2);
+    color: var(--zone-2-ink);
   }
 
   ol {
@@ -317,7 +307,8 @@
   li {
     padding: 24px;
     border-radius: 14px;
-    background: #ffffff;
+    background: var(--surface);
+    color: var(--text);
   }
 
   .more {
@@ -335,7 +326,7 @@
     flex-wrap: wrap;
     gap: 2px 24px;
     padding: 14px 0;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--border);
   }
 
   dt {

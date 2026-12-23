@@ -1,9 +1,13 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
+  import { onMount } from 'svelte';
+  import { colorBrowserBar } from '#lib/browser-bar';
   import Logo from '#lib/components/Logo.svelte';
   import { SOURCE_URL } from '#lib/links';
 
   let { children } = $props();
+
+  onMount(colorBrowserBar);
 </script>
 
 <svelte:head>
@@ -15,7 +19,7 @@
 </svelte:head>
 
 <!-- Every link loads its page anew: the visitor counter must never run in the app. -->
-<div class="site" data-theme="light" data-sveltekit-reload>
+<div class="site" data-sveltekit-reload>
   <header class="side">
     <div class="in">
       <a class="brand" href={resolve('/(site)')}><Logo size={36} /> PedalPage</a>
@@ -40,23 +44,12 @@
 
 <style>
   .site {
-    --ink: #121419;
-    --soft: #4c5058;
-    --line: #c9ccd1;
-
     overflow-x: clip;
-    background: #ffffff;
-    color: var(--ink);
-    color-scheme: light;
     font-size: 18px;
   }
 
   :global(body:has(.site)) {
-    background: #ffffff;
-  }
-
-  .site :global(:focus-visible) {
-    outline-color: var(--ink);
+    background: var(--surface);
   }
 
   /* :where gives way to the margins the pages set themselves. */
@@ -111,8 +104,8 @@
   }
 
   footer {
-    border-top: 1px solid var(--line);
-    color: var(--soft);
+    border-top: 1px solid var(--border);
+    color: var(--muted);
   }
 
   footer span {

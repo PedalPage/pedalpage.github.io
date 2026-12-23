@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { asset, resolve } from '$app/paths';
+  import { resolve } from '$app/paths';
   import PageMeta from '#lib/components/PageMeta.svelte';
+  import Screenshot from '#lib/components/Screenshot.svelte';
   import { ISSUES_URL, SOURCE_URL } from '#lib/links';
 
   const contents = [
@@ -70,13 +71,14 @@
         <strong>Release</strong>.
       </li>
     </ol>
-    <img
-      src={asset('landing/devices.webp')}
-      width="1800"
-      height="900"
-      loading="lazy"
-      alt="The Devices page with a connected trainer, heart rate monitor and cadence sensor, each with its live values"
-    />
+    <div class="picture">
+      <Screenshot
+        name="devices"
+        width={1800}
+        height={900}
+        alt="The Devices page with a connected trainer, heart rate monitor and cadence sensor, each with its live values"
+      />
+    </div>
 
     <h2 id="ride">Ride a workout</h2>
     <ol>
@@ -90,13 +92,14 @@
         changes color.
       </li>
     </ol>
-    <img
-      src={asset('landing/ride.webp')}
-      width="2160"
-      height="1290"
-      loading="lazy"
-      alt="A ride: the workout profile on top, the list of blocks on the left, and power, cadence, heart rate and time left in the middle"
-    />
+    <div class="picture">
+      <Screenshot
+        name="ride"
+        width={2160}
+        height={1290}
+        alt="A ride: the workout profile on top, the list of blocks on the left, and power, cadence, heart rate and time left in the middle"
+      />
+    </div>
     <ul>
       <li>
         <strong>Too hard or too easy?</strong> The − and + buttons change the watts and the length of
@@ -132,13 +135,14 @@
       The summary shows your averages, a chart, and each block with its target. Every ride is also
       on the <a href={resolve('/(app)/history')}>History</a> page.
     </p>
-    <img
-      src={asset('landing/report.webp')}
-      width="1800"
-      height="1500"
-      loading="lazy"
-      alt="The summary of a ride: time, distance and averages, with charts of power, heart rate and cadence"
-    />
+    <div class="picture">
+      <Screenshot
+        name="report"
+        width={1800}
+        height={1500}
+        alt="The summary of a ride: time, distance and averages, with charts of power, heart rate and cadence"
+      />
+    </div>
     <ol>
       <li>Press <strong>Download .fit</strong>.</li>
       <li>
@@ -255,14 +259,9 @@
     padding: 6px 0;
   }
 
-  img {
-    display: block;
-    width: 100%;
+  .picture {
     max-width: 1000px;
-    height: auto;
     margin: 28px 0;
-    border: 1px solid var(--line);
-    border-radius: 14px;
   }
 
   dl {
@@ -277,6 +276,6 @@
 
   dd {
     margin: 2px 0 0;
-    color: var(--soft);
+    color: var(--muted);
   }
 </style>
