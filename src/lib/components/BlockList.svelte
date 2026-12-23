@@ -32,7 +32,7 @@
 </script>
 
 {#snippet tuning(block: FlatBlock)}
-  <div class="row">
+  <div class="row tuning">
     <ZoneChip {block} /><BlockTuning {view} {block} />
     <button
       class={['limit', { set: view.hrLimits[block.index] }]}
@@ -110,6 +110,7 @@
 
   .current {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     margin: 4px 0;
     padding: 10px;
@@ -136,6 +137,21 @@
   @container (min-width: 392px) {
     .limit {
       display: grid;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .limit {
+      display: grid;
+      width: 40px;
+      min-height: 40px;
+    }
+
+    /* Two lines per block: buttons big enough for a finger do not fit in one. */
+    @container (max-width: 480px) {
+      .tuning {
+        flex-wrap: wrap;
+      }
     }
   }
 

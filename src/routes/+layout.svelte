@@ -91,7 +91,13 @@
     padding: 16px;
   }
 
-  @media (min-width: 801px) {
+  @media (max-height: 500px) {
+    .riding {
+      padding: 8px;
+    }
+  }
+
+  @media (min-width: 801px) and (min-height: 501px) {
     :global(#app:has(main.riding)) {
       display: flex;
       flex-direction: column;

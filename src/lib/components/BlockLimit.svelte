@@ -74,6 +74,13 @@
     padding: 0 10px;
   }
 
+  @media (pointer: coarse) {
+    input,
+    button {
+      min-height: 40px;
+    }
+  }
+
   p {
     margin: 0;
     color: var(--muted);

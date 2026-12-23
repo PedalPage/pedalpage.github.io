@@ -35,6 +35,9 @@
     // Lets the same file be picked again after an edit.
     e.currentTarget.value = '';
   }
+
+  // Android does not know the type of .zwo files, its picker could gray them out.
+  const zwoFilter = /Android/.test(navigator.userAgent) ? undefined : '.zwo';
 </script>
 
 <svelte:head><title>Ride – PedalPage</title></svelte:head>
@@ -91,7 +94,7 @@
   <button onclick={() => ride.saveUnfinished()}>Save it as it is</button>
 {:else}
   <p>
-    <label>Workout file (.zwo): <input type="file" accept=".zwo" onchange={openFile} /></label>
+    <label>Workout file (.zwo): <input type="file" accept={zwoFilter} onchange={openFile} /></label>
   </p>
   {#if openedWorkout.error}
     <p class="error" role="alert">{openedWorkout.error}</p>

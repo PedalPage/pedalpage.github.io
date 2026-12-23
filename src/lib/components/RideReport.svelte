@@ -40,32 +40,34 @@
   <RideSummary summary={summarize(toActivity(session, samples, 0))} weightKg={session.weightKg} />
   <RideChart {samples} {blocks} ftpW={session.ftpW} />
   <RideQuestions {session} {samples} />
-  <table>
-    <thead>
-      <tr>
-        <th>Zone</th><th>Block</th><th>Target</th><th>Length</th><th>Average</th>
-        {#if anyEnd}<th>Last 4 min</th>{/if}
-        {#if anyDecoupling}<th>Decoupling</th>{/if}
-      </tr>
-    </thead>
-    <tbody>
-      {#each blocks as block (block.index)}
+  <div class="scroll">
+    <table>
+      <thead>
         <tr>
-          <td><ZoneChip {block} /></td>
-          <td>{blockName(block)}</td>
-          <td>{target(block.index)}</td>
-          <td>{formatDuration(block.durationS)}</td>
-          <td><BlockAverages {stats} index={block.index} /></td>
-          {#if anyEnd}
-            <td>{@render endOfBlock(aerobic[block.index])}</td>
-          {/if}
-          {#if anyDecoupling}
-            <td>{@render drift(aerobic[block.index].decoupling)}</td>
-          {/if}
+          <th>Zone</th><th>Block</th><th>Target</th><th>Length</th><th>Average</th>
+          {#if anyEnd}<th>Last 4 min</th>{/if}
+          {#if anyDecoupling}<th>Decoupling</th>{/if}
         </tr>
-      {/each}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        {#each blocks as block (block.index)}
+          <tr>
+            <td><ZoneChip {block} /></td>
+            <td>{blockName(block)}</td>
+            <td>{target(block.index)}</td>
+            <td>{formatDuration(block.durationS)}</td>
+            <td><BlockAverages {stats} index={block.index} /></td>
+            {#if anyEnd}
+              <td>{@render endOfBlock(aerobic[block.index])}</td>
+            {/if}
+            {#if anyDecoupling}
+              <td>{@render drift(aerobic[block.index].decoupling)}</td>
+            {/if}
+          </tr>
+        {/each}
+      </tbody>
+    </table>
+  </div>
   {#if anyDecoupling}
     <p class="hint">
       Decoupling: power per heartbeat lost from the first half to the second, without the first 10

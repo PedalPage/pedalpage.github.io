@@ -53,31 +53,33 @@
       </p>
     {/if}
     {#await rideStore.samples(other.id) then before}
-      <table>
-        <thead>
-          <tr>
-            <th>Block</th>
-            {#each METRICS as { key, name } (key)}<th>{name}</th>{/each}
-            <th>Not quite comparable</th>
-          </tr>
-        </thead>
-        <tbody>
-          {#each compareRides({ session, samples }, { session: other, samples: before }) as row (row.block.index)}
+      <div class="scroll">
+        <table>
+          <thead>
             <tr>
-              <td>{blockName(row.block)}</td>
-              {#each METRICS as { key } (key)}
-                <td>
-                  {round(row.before[key])} → <strong>{round(row.now[key])}</strong>
-                  <span class={key === 'hrBpm' ? hrTrend(row.now[key], row.before[key]) : ''}>
-                    {difference(row.now[key], row.before[key])}
-                  </span>
-                </td>
-              {/each}
-              <td class="doubt">{row.doubts.join(', ')}</td>
+              <th>Block</th>
+              {#each METRICS as { key, name } (key)}<th>{name}</th>{/each}
+              <th>Not quite comparable</th>
             </tr>
-          {/each}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {#each compareRides({ session, samples }, { session: other, samples: before }) as row (row.block.index)}
+              <tr>
+                <td>{blockName(row.block)}</td>
+                {#each METRICS as { key } (key)}
+                  <td>
+                    {round(row.before[key])} → <strong>{round(row.now[key])}</strong>
+                    <span class={key === 'hrBpm' ? hrTrend(row.now[key], row.before[key]) : ''}>
+                      {difference(row.now[key], row.before[key])}
+                    </span>
+                  </td>
+                {/each}
+                <td class="doubt">{row.doubts.join(', ')}</td>
+              </tr>
+            {/each}
+          </tbody>
+        </table>
+      </div>
     {/await}
     <p class="hint">Heart rate differences under 3 bpm are noise and stay gray.</p>
   </section>

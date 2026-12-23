@@ -99,4 +99,38 @@
   button:hover {
     background: var(--border);
   }
+
+  @media (pointer: coarse) {
+    button {
+      width: 40px;
+      min-height: 40px;
+    }
+
+    .stepper {
+      width: 152px;
+    }
+
+    .length {
+      width: 130px;
+    }
+
+    /* The steppers go to the second line, the rest shares the first one. */
+    @container (max-width: 480px) {
+      .free,
+      .cadence {
+        flex: 1 1 30%;
+        text-align: left;
+      }
+
+      .stepper {
+        flex: 1 1 calc(50% - 4px);
+        order: 1;
+        width: auto;
+      }
+
+      small {
+        display: inline;
+      }
+    }
+  }
 </style>

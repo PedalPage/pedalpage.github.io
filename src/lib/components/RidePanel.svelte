@@ -120,10 +120,46 @@
     border-top: 1px solid var(--border);
   }
 
-  @media (max-width: 800px) {
+  @media (max-width: 800px), (max-height: 500px) {
     .below {
       grid-template-rows: none;
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* The list scrolls by itself, so it can follow the ride. */
+    .blocks {
+      grid-template-rows: minmax(0, 70dvh) auto;
+    }
+
+    .bar {
+      padding: 10px 12px;
+    }
+  }
+
+  @media (max-height: 500px) and (min-width: 601px) {
+    .ride {
+      --profile-height: 44px;
+      gap: 8px;
+    }
+
+    .bar {
+      padding: 6px 12px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .timeline {
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    .right {
+      margin-left: auto;
+    }
+
+    .chart {
+      flex: 1 0 100%;
+      order: 1;
     }
   }
 </style>

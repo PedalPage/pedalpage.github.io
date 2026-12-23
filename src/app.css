@@ -101,6 +101,18 @@ a {
   max-width: 760px;
 }
 
+/* Around tables that can be wider than a phone. */
+.scroll {
+  overflow-x: auto;
+}
+
+@media (max-width: 600px) {
+  .scroll :is(th, td) {
+    padding-right: 14px;
+    white-space: nowrap;
+  }
+}
+
 h1,
 h2 {
   font-weight: 600;

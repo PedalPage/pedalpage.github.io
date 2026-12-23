@@ -61,6 +61,12 @@
     font-weight: 600;
   }
 
+  @media (pointer: coarse) {
+    button {
+      min-height: 44px;
+    }
+  }
+
   button:hover:not(:disabled) {
     background: var(--text);
   }

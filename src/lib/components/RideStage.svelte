@@ -115,7 +115,7 @@
     padding: 0 20px;
   }
 
-  @media (max-width: 800px) {
+  @media (max-width: 800px), (max-height: 500px) {
     section {
       container-type: inline-size;
       grid-row: 1;
@@ -129,6 +129,43 @@
 
     .countdown {
       font-size: 72px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    section > :global(*) {
+      --unit-display: none;
+      --number-gap: 8px;
+      --number-width: 2.1;
+    }
+  }
+
+  /* A phone on its side: everything needed while riding fits without scrolling. */
+  @media (max-height: 500px) and (min-width: 601px) {
+    section {
+      display: grid;
+      grid-template-rows: repeat(3, auto);
+      grid-template-columns: 1fr 1fr;
+      padding: 8px 12px;
+    }
+
+    section > :global(*) {
+      --unit-display: none;
+      --number-gap: 12px;
+      --number-width: 2.1;
+    }
+
+    .block {
+      grid-row: 1 / span 3;
+      grid-column: 2;
+    }
+
+    .controls {
+      grid-row: 2;
+    }
+
+    .countdown {
+      font-size: 60px;
     }
   }
 </style>

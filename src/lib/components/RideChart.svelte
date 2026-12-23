@@ -71,7 +71,10 @@
     aria-label="Power, heart rate and cadence during the ride"
     onpointermove={hover}
     onpointerdown={hover}
-    onpointerleave={() => (hovered = undefined)}
+    onpointerleave={(e) => {
+      // A finger covers the chart, so its values stay after it is lifted.
+      if (e.pointerType === 'mouse') hovered = undefined;
+    }}
   >
     <p class="when">
       {#if hovered !== undefined}
@@ -79,7 +82,7 @@
         {#if hoveredRun}<span>· {blockName(hoveredRun.block)}</span>{/if}
         {#if hoveredPause}<span>· paused for {formatDuration(hoveredPause.lengthS)}</span>{/if}
       {:else}
-        <span>Point at the chart to read the values.</span>
+        <span>Point at or touch the chart to read the values.</span>
       {/if}
     </p>
     {#each chart.panels as panel (panel.metric)}
@@ -158,6 +161,7 @@
 <style>
   .chart {
     --axis: 40px;
+    container-type: inline-size;
     margin: 16px 0;
     padding: 14px 24px 14px 14px;
     border-radius: 12px;
@@ -286,5 +290,11 @@
   .times span {
     position: absolute;
     transform: translateX(-50%);
+  }
+
+  @container (max-width: 480px) {
+    .times span:nth-child(even) {
+      display: none;
+    }
   }
 </style>

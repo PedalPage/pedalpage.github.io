@@ -9,3 +9,4 @@ The first version in this repo.
 - History with charts, comparison, FTP test, `.fit` and `.tcx` downloads and backups.
 - Installs as an app and works without internet.
 - Reminder to make a backup, a disclaimer before the first ride, privacy policy and terms.
+- Layout for Android phones, upright and on their side.
