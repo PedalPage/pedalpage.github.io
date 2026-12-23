@@ -1,9 +1,7 @@
 <script lang="ts">
   import { version } from '$app/env';
-  import { asset } from '$app/paths';
-  import Disclaimer from '#lib/components/Disclaimer.svelte';
-
-  const SOURCE_URL = 'https://github.com/PedalPage/pedalpage.github.io';
+  import { asset, resolve } from '$app/paths';
+  import { SOURCE_URL } from '#lib/links';
 </script>
 
 <svelte:head><title>About – PedalPage</title></svelte:head>
@@ -18,8 +16,10 @@
     is sent anywhere.
   </p>
 
-  <h2 id="disclaimer">Disclaimer</h2>
-  <Disclaimer />
+  <p>
+    You use it at your own risk: see the <a href={resolve('/terms')}>terms</a>, and the
+    <a href={resolve('/privacy')}>privacy policy</a>.
+  </p>
 
   <h2>License and credits</h2>
   <p>

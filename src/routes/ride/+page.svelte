@@ -74,6 +74,10 @@
     <div class="text">
       <h2>Before your first ride</h2>
       <Disclaimer />
+      <p>
+        This is part of the <a href={resolve('/terms')}>terms of use</a>. Your data stays on this
+        device, see the <a href={resolve('/privacy')}>privacy policy</a>.
+      </p>
       <button onclick={() => settings.acceptDisclaimer()}>
         I understand, I ride at my own risk
       </button>

@@ -42,7 +42,9 @@ should be served from the root (a repo named `<organization>.github.io`), the wo
 - **Version, changelog, credits (done)** on the About page. Credits: Svelte and SvelteKit (MIT), Dexie
   (Apache-2.0), Barlow font (OFL-1.1). Their license texts are in
   `static/licenses`.
-- **Privacy page.** Rides stay on the rider's computer.
+- **Privacy and terms pages (done)**, linked from the footer. When the visitor counter goes on the
+  landing page, change "Statistics" in the privacy policy with it. Open: whether a contact other
+  than the public GitHub issues is needed.
 - **Installable, offline app (done)**, with a notice of updates that never reloads during a ride.
   Every address gets the stored app page; the landing page will need its own rule.
 - **Backup reminder (done)** from 5 rides that are in no backup, on the history page and after a

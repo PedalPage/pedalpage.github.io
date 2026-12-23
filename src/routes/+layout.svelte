@@ -5,6 +5,7 @@
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
   import { onMount } from 'svelte';
+  import Footer from '#lib/components/Footer.svelte';
   import NavLinks from '#lib/components/NavLinks.svelte';
   import SimulatorBar from '#lib/components/SimulatorBar.svelte';
   import { appUpdate } from '#lib/app-update.svelte';
@@ -53,6 +54,7 @@
 <main class={{ riding }}>
   {@render children()}
 </main>
+{#if !riding}<Footer />{/if}
 
 <style>
   header {
