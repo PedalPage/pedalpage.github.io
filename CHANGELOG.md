@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Landing page, and a logo in place of the plain icon.
+- The landing page counts its visits with GoatCounter; the app does not.
+
 ## 0.9.0
 
 The first version in this repo.

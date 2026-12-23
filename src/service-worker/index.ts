@@ -5,7 +5,7 @@ import { self } from '$app/service-worker';
 
 const PREFIX = 'pedalpage-';
 const CACHE = PREFIX + version;
-/** Every address gets the same page; the app finds its way from the address. */
+/** Every address of the app gets the same page; the app finds its way from the address. */
 const SHELL = '404.html';
 
 const urlOf = (path: string) => new URL(path.replace(/^\//, ''), self.registration.scope).href;
@@ -14,6 +14,15 @@ const urlOf = (path: string) => new URL(path.replace(/^\//, ''), self.registrati
 const FILES = [...immutable, ...assets]
   .map(({ path }) => path)
   .filter((path) => !path.endsWith('.woff') && !path.endsWith('service-worker.js'));
+
+/** The landing page comes from the host while there is internet, so it is never an old one. */
+async function pageFor(request: Request): Promise<Response | undefined> {
+  if (new URL(request.url).pathname === new URL(self.registration.scope).pathname) {
+    const landing = await fetch(request).catch(() => undefined);
+    if (landing?.ok) return landing;
+  }
+  return (await caches.open(CACHE)).match(urlOf(SHELL));
+}
 
 async function install(): Promise<void> {
   const cache = await caches.open(CACHE);
@@ -45,9 +54,6 @@ self.addEventListener('message', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
-  const stored =
-    request.mode === 'navigate'
-      ? caches.open(CACHE).then((cache) => cache.match(urlOf(SHELL)))
-      : caches.match(request);
+  const stored = request.mode === 'navigate' ? pageFor(request) : caches.match(request);
   event.respondWith(stored.then((response) => response ?? fetch(request)));
 });

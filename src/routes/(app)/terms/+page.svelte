@@ -46,7 +46,7 @@
   <p>Rights that the law of your country gives you as a consumer remain yours.</p>
 
   <p>
-    See also the <a href={resolve('/privacy')}>privacy policy</a>. Questions:
+    See also the <a href={resolve('/(app)/privacy')}>privacy policy</a>. Questions:
     <a href={ISSUES_URL} rel="external">issues on GitHub</a>.
   </p>
 </div>

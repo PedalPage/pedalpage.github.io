@@ -3,9 +3,9 @@
 </script>
 
 <footer>
-  <a href={resolve('/about')}>About</a>
-  <a href={resolve('/privacy')}>Privacy</a>
-  <a href={resolve('/terms')}>Terms</a>
+  <a href={resolve('/(app)/about')}>About</a>
+  <a href={resolve('/(app)/privacy')}>Privacy</a>
+  <a href={resolve('/(app)/terms')}>Terms</a>
 </footer>
 
 <style>

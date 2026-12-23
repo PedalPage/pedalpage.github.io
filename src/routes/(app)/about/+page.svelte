@@ -17,8 +17,8 @@
   </p>
 
   <p>
-    You use it at your own risk: see the <a href={resolve('/terms')}>terms</a>, and the
-    <a href={resolve('/privacy')}>privacy policy</a>.
+    You use it at your own risk: see the <a href={resolve('/(app)/terms')}>terms</a>, and the
+    <a href={resolve('/(app)/privacy')}>privacy policy</a>.
   </p>
 
   <h2>License and credits</h2>

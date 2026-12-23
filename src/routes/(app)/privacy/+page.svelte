@@ -55,7 +55,14 @@
   </p>
 
   <h2>Statistics and ads</h2>
-  <p>There are no statistics, no tracking and no ads.</p>
+  <p>
+    The app itself collects no statistics. The start page counts its visits with
+    <a href="https://www.goatcounter.com/help/privacy" rel="external">GoatCounter</a>, without
+    cookies. It keeps totals of the visits, the pages they came from, browsers, systems, screen
+    sizes, languages and countries. For this it receives your IP address, which it holds in memory
+    for up to 8 hours to count a visit once, and does not store.
+  </p>
+  <p>There are no ads.</p>
 
   <h2>Changes and questions</h2>
   <p>

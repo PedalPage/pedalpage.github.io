@@ -25,7 +25,7 @@ should be served from the root (a repo named `<organization>.github.io`), the wo
 - **Workout repo (later).** Sample workouts with their own page; the app could open them directly.
 - **Top menu (done).** Hidden during a ride, where a menu button takes its place; a thin bar
   elsewhere.
-- **Landing page** in place of the "PedalPage" start page. Google Sites reportedly has
+- **Landing page (done)** at `/`, in the repo of the app (decided 2026-12-23). Google Sites reportedly has
   [no own meta description, sitemap or structured data](https://christopholivierconsulting.com/google-sites-seo/).
 - **Analytics.** Google Analytics needs
   [prior consent in Hungary](https://twobirds.com/en/trending-topics/global-cookie-review/hungary),
@@ -34,7 +34,8 @@ should be served from the root (a repo named `<organization>.github.io`), the wo
   data; name it on the privacy page. Counter: `https://pedalpage.goatcounter.com/count`, script
   `https://gc.zgo.at/count.js`. Search Console shows the searches that lead to the page.
 - **SEO and search engines.** Title, description, share image, sitemap, then submit to Google and
-  Bing. The landing page must be prerendered with its content; now all pages are empty shells.
+  Bing. The landing page is prerendered with its title, description and text; the app pages are
+  empty shells.
 - **Documentation** with screenshots from the simulator: pairing, first ride, Strava, problems.
 - **Branding.** Logo, icon, faint wireframe drawing on the landing page, not on the ride screen.
   Decided 2026-12-23: the landing page opens with a workout profile in the zone colors on a light
@@ -44,11 +45,12 @@ should be served from the root (a repo named `<organization>.github.io`), the wo
 - **Version, changelog, credits (done)** on the About page. Credits: Svelte and SvelteKit (MIT), Dexie
   (Apache-2.0), Barlow font (OFL-1.1). Their license texts are in
   `static/licenses`.
-- **Privacy and terms pages (done)**, linked from the footer. When the visitor counter goes on the
-  landing page, change "Statistics" in the privacy policy with it. Open: whether a contact other
+- **Privacy and terms pages (done)**, linked from the footer. The privacy policy describes the
+  visitor counter: change them together. Open: whether a contact other
   than the public GitHub issues is needed.
 - **Installable, offline app (done)**, with a notice of updates that never reloads during a ride.
-  Every address gets the stored app page; the landing page will need its own rule.
+  Every address of the app gets the stored app page. The landing page comes from the host, and
+  from the stored copy only without internet.
 - **Backup reminder (done)** from 5 rides that are in no backup, on the history page and after a
   ride.
 - **Feedback.** GitHub issue template that asks for the downloaded log.
@@ -138,5 +140,5 @@ Own wording, not copied from either service. **Have a lawyer read it before the 
    real workouts. CI publishes every push to `main` once the repo is public and Pages is set to
    "GitHub Actions". `noindex` in `src/app.html` keeps search engines away. A `robots.txt` that
    forbids reading would hide that tag, so there is none.
-4. **8d, public release:** remove `noindex`, landing page, logo, documentation, legal pages, SEO, search engines.
+4. **8d, public release:** remove `noindex`, share image, sitemap, documentation, legal pages, SEO, search engines.
 5. **Later:** workout repo.

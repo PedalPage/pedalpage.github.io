@@ -22,7 +22,7 @@
 <BackupReminder />
 {#await load() then rides}
   {#if rides.length === 0}
-    <p>No rides yet. <a href={resolve('/ride')}>Ride a workout</a></p>
+    <p>No rides yet. <a href={resolve('/(app)/ride')}>Ride a workout</a></p>
   {:else}
     <div class="scroll">
       <table>
@@ -32,7 +32,7 @@
             <tr>
               <td>{new Date(session.startedAt).toLocaleString()}</td>
               <td class="name">
-                <a href={resolve('/history/[id]', { id: String(session.id) })}>
+                <a href={resolve('/(app)/history/[id]', { id: String(session.id) })}>
                   {session.workout.name}
                 </a>
               </td>

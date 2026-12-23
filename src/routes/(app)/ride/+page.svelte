@@ -60,7 +60,7 @@
   <p>
     The ride is over.
     {#if ride.saved}
-      It is saved in this browser, see <a href={resolve('/history')}>History</a>.
+      It is saved in this browser, see <a href={resolve('/(app)/history')}>History</a>.
     {/if}
   </p>
   {#if view.holding}
@@ -78,8 +78,8 @@
       <h2>Before your first ride</h2>
       <Disclaimer />
       <p>
-        This is part of the <a href={resolve('/terms')}>terms of use</a>. Your data stays on this
-        device, see the <a href={resolve('/privacy')}>privacy policy</a>.
+        This is part of the <a href={resolve('/(app)/terms')}>terms of use</a>. Your data stays on
+        this device, see the <a href={resolve('/(app)/privacy')}>privacy policy</a>.
       </p>
       <button onclick={() => settings.acceptDisclaimer()}>
         I understand, I ride at my own risk
@@ -102,13 +102,13 @@
 {/if}
 
 {#if devices.state.trainer.status !== 'connected' && !over}
-  <p>The trainer is not connected. <a href={resolve('/devices')}>Connect devices</a></p>
+  <p>The trainer is not connected. <a href={resolve('/(app)/devices')}>Connect devices</a></p>
 {/if}
 
 {#if workout && !view && !unfinished}
   <p>
-    <a href={resolve('/settings')}>Set your FTP</a> to ride “{workout.name}”: its targets depend on
-    it.
+    <a href={resolve('/(app)/settings')}>Set your FTP</a> to ride “{workout.name}”: its targets
+    depend on it.
   </p>
 {/if}
 

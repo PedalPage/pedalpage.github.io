@@ -16,13 +16,13 @@
   async function remove(name: string) {
     if (!confirm(`Delete the ride "${name}"? This cannot be undone.`)) return;
     await rideStore.deleteSession(id);
-    await goto(resolve('/history'));
+    await goto(resolve('/(app)/history'));
   }
 </script>
 
 <svelte:head><title>Ride details – PedalPage</title></svelte:head>
 
-<p><a href={resolve('/history')}>All rides</a></p>
+<p><a href={resolve('/(app)/history')}>All rides</a></p>
 {#await load(id) then ride}
   {#if ride}
     <ReportHeader title={ride.session.workout.name} {ride} />

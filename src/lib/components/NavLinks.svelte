@@ -5,10 +5,10 @@
   const current = (path: string) => (page.url.pathname.startsWith(path) ? 'page' : undefined);
 </script>
 
-<a href={resolve('/ride')} aria-current={current(resolve('/ride'))}>Ride</a>
-<a href={resolve('/history')} aria-current={current(resolve('/history'))}>History</a>
-<a href={resolve('/devices')} aria-current={current(resolve('/devices'))}>Devices</a>
-<a href={resolve('/settings')} aria-current={current(resolve('/settings'))}>Settings</a>
+<a href={resolve('/(app)/ride')} aria-current={current(resolve('/(app)/ride'))}>Ride</a>
+<a href={resolve('/(app)/history')} aria-current={current(resolve('/(app)/history'))}>History</a>
+<a href={resolve('/(app)/devices')} aria-current={current(resolve('/(app)/devices'))}>Devices</a>
+<a href={resolve('/(app)/settings')} aria-current={current(resolve('/(app)/settings'))}>Settings</a>
 
 <style>
   a {
