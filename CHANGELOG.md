@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The guide tells how to get a workout: samples, an AI prompt, libraries and editors. The ride page
+  links to it.
 - The file buttons look like the other buttons.
 - The buttons of the blocks fit in very narrow windows.
 - The sample FTP test follows the widely published 20 minute protocol.

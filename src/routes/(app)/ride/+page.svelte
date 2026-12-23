@@ -99,6 +99,10 @@
   {#if openedWorkout.error}
     <p class="error" role="alert">{openedWorkout.error}</p>
   {/if}
+  <p>
+    No workout yet?
+    <a href={resolve('/(site)/guide#workouts')} data-sveltekit-reload>How to get one</a>
+  </p>
 {/if}
 
 {#if devices.state.trainer.status !== 'connected' && !over}

@@ -2,10 +2,12 @@
   import { resolve } from '$app/paths';
   import PageMeta from '#lib/components/PageMeta.svelte';
   import Screenshot from '#lib/components/Screenshot.svelte';
+  import WorkoutPrompt from '#lib/components/WorkoutPrompt.svelte';
   import { ISSUES_URL, SOURCE_URL } from '#lib/links';
 
   const contents = [
     ['prepare', 'Before the first ride'],
+    ['workouts', 'Get a workout'],
     ['pair', 'Pair your devices'],
     ['ride', 'Ride a workout'],
     ['limit', 'Heart rate limit'],
@@ -49,10 +51,63 @@
         distance.
       </li>
       <li>
-        Get a workout in a <strong>.zwo</strong> file. There are a few in the
-        <a href="{SOURCE_URL}/tree/main/samples/workouts" rel="external">samples on GitHub</a>.
+        Get a workout in a <strong>.zwo</strong> file, see <a href="#workouts">below</a>.
       </li>
     </ol>
+
+    <h2 id="workouts">Get a workout</h2>
+    <p>
+      PedalPage opens <strong>.zwo</strong> files, the workout format of Zwift. You do not need Zwift
+      for any of these.
+    </p>
+
+    <h3>Take a sample</h3>
+    <p>
+      The <a href="{SOURCE_URL}/tree/main/samples/workouts" rel="external">samples on GitHub</a>
+      have an FTP test, a sweet spot workout and an endurance ride. Open one and press
+      <strong>Download raw file</strong>.
+    </p>
+
+    <h3>Let an AI write it</h3>
+    <p>
+      Copy this into the AI chat you use, and put your own goal between the brackets. If you get
+      text instead of a file, paste it into a text editor and save it with a name that ends in
+      <strong>.zwo</strong>.
+    </p>
+    <WorkoutPrompt />
+    <p>
+      An AI can make mistakes. Look at the watts and the lengths of the blocks before you start to
+      pedal; you can still change them during the ride.
+    </p>
+
+    <h3>Download one</h3>
+    <ul>
+      <li>
+        <a href="https://whatsonzwift.com/workouts" rel="external">What’s on Zwift</a>: the custom
+        workouts, sent in by riders, have a download button. The workouts of Zwift itself do not.
+      </li>
+      <li>
+        <a href="https://app.trainerday.com/" rel="external">TrainerDay</a>: a big library with .zwo
+        downloads. It needs an account, and the free one has limits.
+      </li>
+    </ul>
+
+    <h3>Make your own</h3>
+    <ul>
+      <li>
+        <a href="https://www.zwiftworkout.com/" rel="external">Zwift Workout Editor</a>: draw the
+        blocks in the browser and download the file.
+      </li>
+      <li>
+        <a href="https://www.intervals.icu/features/workout-builder/" rel="external">
+          intervals.icu
+        </a>: a free training diary that turns lines of text into a workout and exports .zwo.
+      </li>
+    </ul>
+    <p class="note">
+      These sites are not part of PedalPage. Keep the workouts you download for yourself, unless
+      their author lets you share them.
+    </p>
 
     <h2 id="pair">Pair your devices</h2>
     <ol>
@@ -230,6 +285,18 @@
     margin: 56px 0 14px;
     font-size: clamp(28px, 3vw, 36px);
     line-height: 1.15;
+  }
+
+  h3 {
+    margin: 28px 0 6px;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .note {
+    margin-top: 20px;
+    color: var(--muted);
   }
 
   ul,
