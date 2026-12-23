@@ -272,8 +272,14 @@ All three live on the session page.
   drink reminder (every 15 ridden minutes by default). Jumping with the buttons is silent.
   The change steps up before a harder block and down before an easier one. Three sound sets
   (Marimba is the default, Glass, Pulse), made by the app without audio files, share the melodies.
-- **Texts:** `textevent` elements inside the blocks show for 10 s. In `IntervalsT` the offset
-  counts from the start of the whole set; seen in examples only, there is no official spec.
+- **Texts:** `textevent` elements show for 10 s, or for their `duration`. In `IntervalsT` the
+  offset counts from the start of the whole set; seen in examples only, there is no official
+  spec. Between the blocks it counts from the start of the workout, which is our assumption.
+- **Ranges and zones in `.zwo` files:** the app rides to one target, so `PowerLow` to `PowerHigh`
+  of a steady block, a power `Zone` and `CadenceLow` to `CadenceHigh` become their middle. Zone 1
+  is 50% and zone 7 is 160% of FTP. Compared on 2026-12-23 with the
+  [unofficial reference](https://github.com/h4l/zwift-workout-file-reference). Left out: rest
+  days, runs, `TextNotification`, texts by distance, game events.
 - **FTP test:** a free block of exactly 20 minutes. Result: 95% of its average power, saved only
   when the rider accepts it. No result if it was cut short, paused or skipped.
 - **Aerobic numbers:** heart rate of the last 4 minutes for blocks from 8 minutes; decoupling

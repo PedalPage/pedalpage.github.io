@@ -46,6 +46,7 @@ export function textAt(blocks: FlatBlock[], positionS: number): string | null {
   const block = currentBlock(blocks, positionS);
   if (!block?.texts) return null;
   const offsetS = positionS - block.startS;
-  const due = block.texts.filter((t) => offsetS >= t.offsetS && offsetS < t.offsetS + TEXT_S);
-  return due.at(-1)?.message ?? null;
+  const latest = block.texts.filter((t) => offsetS >= t.offsetS).at(-1);
+  if (!latest || offsetS >= latest.offsetS + (latest.durationS ?? TEXT_S)) return null;
+  return latest.message;
 }

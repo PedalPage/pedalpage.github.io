@@ -12,6 +12,13 @@ export function powerZone(fractionOfFtp: number): PowerZone {
   return (i === -1 ? 7 : i + 1) as PowerZone;
 }
 
+/** Middle of a zone, as a fraction of FTP. Zones 1 and 7 are open, so they get a usual value. */
+export function zoneMiddle(zone: PowerZone): number {
+  if (zone === 1) return 0.5;
+  if (zone === 7) return 1.6;
+  return (ZONE_UPPER[zone - 2] + ZONE_UPPER[zone - 1]) / 2;
+}
+
 export function averagePower(samples: number[]): number | null {
   if (samples.length === 0) return null;
   return samples.reduce((a, b) => a + b, 0) / samples.length;

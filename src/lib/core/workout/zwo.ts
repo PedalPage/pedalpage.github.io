@@ -1,5 +1,7 @@
 // Zwift workout files (.zwo): XML with metadata and a <workout> list of blocks.
 // Uses the browser's DOMParser; tests run it under happy-dom.
+import { zoneMiddle, type PowerZone } from '../metrics';
+import { segmentDurationS } from './workout';
 import type { Effort, Segment, Workout, WorkoutHrLimit, WorkoutText } from './workout';
 
 export class ZwoParseError extends Error {
@@ -37,15 +39,70 @@ function number(el: Element, name: string, opts: { min?: number; optional?: bool
 const required = (el: Element, name: string, min?: number) => number(el, name, { min }) as number;
 const optional = (el: Element, name: string) => number(el, name, { optional: true });
 
-function effort(el: Element, duration: string, power: string, cadence: string): Effort {
-  const e: Effort = { durationS: required(el, duration), power: required(el, power) };
-  const c = optional(el, cadence);
-  return c === undefined ? e : { ...e, cadence: c };
+/** Hides the noise of adding fractions, like 1.1250000000000002. */
+const round = (power: number) => Math.round(power * 1e4) / 1e4;
+const middle = (low: number, high: number) => round((low + high) / 2);
+
+/** Attributes that give the power of an effort: exact, as a range, or as a zone. */
+interface PowerNames {
+  exact: string;
+  low: string;
+  high: string;
+  zone: string;
+}
+const POWER: PowerNames = { exact: 'Power', low: 'PowerLow', high: 'PowerHigh', zone: 'Zone' };
+const ON: PowerNames = {
+  exact: 'OnPower',
+  low: 'PowerOnLow',
+  high: 'PowerOnHigh',
+  zone: 'PowerOnZone',
+};
+const OFF: PowerNames = {
+  exact: 'OffPower',
+  low: 'PowerOffLow',
+  high: 'PowerOffHigh',
+  zone: 'PowerOffZone',
+};
+
+/** The app rides to one target, so a range or a zone becomes its middle. */
+function power(el: Element, names: PowerNames): number {
+  const [low, high] = [optional(el, names.low), optional(el, names.high)];
+  const zone = optional(el, names.zone);
+  if (attr(el, names.exact) === null) {
+    if (low !== undefined && high !== undefined) return middle(low, high);
+    if (zone !== undefined) {
+      if (![1, 2, 3, 4, 5, 6, 7].includes(zone)) {
+        throw new ZwoParseError(`<${el.tagName}> has an invalid ${names.zone}: "${zone}"`);
+      }
+      return round(zoneMiddle(zone as PowerZone));
+    }
+  }
+  return required(el, names.exact);
 }
 
+/** Only one end of a range is a target too. */
+function cadenceOf(el: Element): number | undefined {
+  const exact = optional(el, 'Cadence');
+  const low = optional(el, 'CadenceLow');
+  const high = optional(el, 'CadenceHigh');
+  if (exact !== undefined || (low === undefined && high === undefined)) return exact;
+  return Math.round(((low ?? high ?? 0) + (high ?? low ?? 0)) / 2);
+}
+
+function effort(el: Element, duration: string, names: PowerNames, cadence?: number): Effort {
+  const e: Effort = { durationS: required(el, duration), power: power(el, names) };
+  return cadence === undefined ? e : { ...e, cadence };
+}
+
+const steady = (el: Element): Segment => ({
+  type: 'steady',
+  ...effort(el, 'Duration', POWER, cadenceOf(el)),
+});
+
 function ramp(el: Element, role: 'warmup' | 'ramp' | 'cooldown'): Segment {
-  const low = required(el, 'PowerLow');
-  const high = required(el, 'PowerHigh');
+  const flat = attr(el, 'PowerLow') === null && attr(el, 'PowerHigh') === null;
+  const low = flat ? power(el, POWER) : required(el, 'PowerLow');
+  const high = flat ? low : required(el, 'PowerHigh');
   // Tools disagree on the bound order for cooldowns; a cooldown always goes down.
   const [powerStart, powerEnd] =
     role === 'cooldown' ? [Math.max(low, high), Math.min(low, high)] : [low, high];
@@ -56,36 +113,57 @@ function ramp(el: Element, role: 'warmup' | 'ramp' | 'cooldown'): Segment {
     powerStart,
     powerEnd,
   };
-  const c = optional(el, 'Cadence');
-  return c === undefined ? s : { ...s, cadence: c };
+  const cadence = cadenceOf(el);
+  return cadence === undefined ? s : { ...s, cadence };
 }
 
 const SEGMENTS: Record<string, (el: Element) => Segment> = {
-  steadystate: (el) => ({ type: 'steady', ...effort(el, 'Duration', 'Power', 'Cadence') }),
-  solidstate: (el) => ({ type: 'steady', ...effort(el, 'Duration', 'Power', 'Cadence') }),
+  steadystate: steady,
+  solidstate: steady,
   warmup: (el) => ramp(el, 'warmup'),
   ramp: (el) => ramp(el, 'ramp'),
   cooldown: (el) => ramp(el, 'cooldown'),
   intervalst: (el) => ({
     type: 'intervals',
     repeat: required(el, 'Repeat', 1),
-    on: effort(el, 'OnDuration', 'OnPower', 'Cadence'),
-    off: effort(el, 'OffDuration', 'OffPower', 'CadenceResting'),
+    on: effort(el, 'OnDuration', ON, cadenceOf(el)),
+    off: effort(el, 'OffDuration', OFF, optional(el, 'CadenceResting')),
   }),
   freeride: (el) => ({ type: 'free', durationS: required(el, 'Duration'), maxEffort: false }),
   maxeffort: (el) => ({ type: 'free', durationS: required(el, 'Duration'), maxEffort: true }),
 };
 
+const isText = (el: Element) => lower(el.tagName) === 'textevent';
+
 /** Messages are extras: a broken one is dropped, the workout still opens. */
 function texts(el: Element): WorkoutText[] {
   return Array.from(el.children)
-    .filter((c) => lower(c.tagName) === 'textevent')
-    .map((c) => ({
-      offsetS: Number(attr(c, 'timeoffset') || NaN),
-      message: attr(c, 'message')?.trim() ?? '',
-    }))
+    .filter(isText)
+    .map((c) => {
+      const durationS = Number(attr(c, 'duration') || NaN);
+      return {
+        offsetS: Number(attr(c, 'timeoffset') || NaN),
+        message: attr(c, 'message')?.trim() ?? '',
+        ...(durationS > 0 && Number.isFinite(durationS) && { durationS }),
+      };
+    })
     .filter((t) => t.offsetS >= 0 && Number.isFinite(t.offsetS) && t.message !== '')
-    .sort((a, b) => a.offsetS - b.offsetS);
+    .sort(byOffset);
+}
+
+const byOffset = (a: WorkoutText, b: WorkoutText) => a.offsetS - b.offsetS;
+
+/** Messages between the blocks count from the start of the workout. */
+function withLooseTexts(segments: Segment[], loose: WorkoutText[]): Segment[] {
+  let startS = 0;
+  return segments.map((s) => {
+    const from = startS;
+    startS += segmentDurationS(s);
+    const own = loose
+      .filter((t) => t.offsetS >= from && t.offsetS < startS)
+      .map((t) => ({ ...t, offsetS: t.offsetS - from }));
+    return own.length === 0 ? s : { ...s, texts: [...(s.texts ?? []), ...own].sort(byOffset) };
+  });
 }
 
 /** PedalPage's own attributes; other apps should skip them, see docs/plan.md. */
@@ -122,7 +200,8 @@ export function parseZwo(xml: string): Workout {
   }
   const body = childByName(root, 'workout');
   if (!body) throw new ZwoParseError('no <workout> element');
-  const segments = Array.from(body.children).map(segment);
+  const blocks = Array.from(body.children).filter((el) => !isText(el));
+  const segments = withLooseTexts(blocks.map(segment), texts(body));
   if (segments.length === 0) throw new ZwoParseError('the workout is empty');
   const tags = Array.from(childByName(root, 'tags')?.children ?? [])
     .map((t) => attr(t, 'name') ?? '')

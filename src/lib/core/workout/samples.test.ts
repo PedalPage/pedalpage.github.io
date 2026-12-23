@@ -18,6 +18,7 @@ describe('sample workouts', () => {
     ['test/2-heart-rate-limit-6-min.zwo', 6, 5],
     ['test/3-mixed-blocks-5-min.zwo', 5, 10],
     ['test/4-long-block-9-min.zwo', 9, 3],
+    ['test/5-ranges-and-messages-5-min.zwo', 5, 7],
   ])('%s lasts %i min in %i blocks', (file, minutes, blocks) => {
     const flat = flatten(sample(file));
     expect(totalDurationS(flat)).toBe(minutes * 60);

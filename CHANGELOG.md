@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Opens more `.zwo` files: power and cadence as a range, power as a zone, messages between the
+  blocks and messages with their own length.
 - The heart rate limit form fits in one line in the floating window.
 - The history says where the simulated and the real rides are.
 - Light theme, now the default. The dark themes are still on the settings page.

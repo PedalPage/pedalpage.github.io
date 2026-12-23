@@ -97,4 +97,19 @@ describe('textAt', () => {
     ]);
     expect(textAt(blocks, 120)).toBeNull();
   });
+
+  it('shows a text as long as it asks for, and never brings an old one back', () => {
+    const texts = [
+      { offsetS: 0, message: 'Long', durationS: 60 },
+      { offsetS: 20, message: 'Short', durationS: 5 },
+    ];
+    const long = [{ ...blocks[0], texts }];
+    expect([15, 20, 24, 25, 40].map((s) => textAt(long, s))).toEqual([
+      'Long',
+      'Short',
+      'Short',
+      null,
+      null,
+    ]);
+  });
 });

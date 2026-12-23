@@ -145,6 +145,87 @@ describe('parseZwo', () => {
     expect(w.segments).toHaveLength(1);
   });
 
+  it('takes the middle of a power range', () => {
+    const w = parseZwo(
+      zwo(
+        '<SteadyState Duration="60" PowerLow="0.7" PowerHigh="0.8"/><IntervalsT Repeat="2" OnDuration="60" OffDuration="30" PowerOnLow="1" PowerOnHigh="1.1" PowerOffLow="0.4" PowerOffHigh="0.6"/>',
+      ),
+    );
+    expect(w.segments[0]).toMatchObject({ type: 'steady', power: 0.75 });
+    expect(w.segments[1]).toMatchObject({ on: { power: 1.05 }, off: { power: 0.5 } });
+  });
+
+  it('takes the middle of a power zone', () => {
+    const w = parseZwo(
+      zwo(
+        '<SteadyState Duration="60" Zone="2"/><IntervalsT Repeat="2" OnDuration="60" OffDuration="30" PowerOnZone="5" PowerOffZone="1"/><Warmup Duration="60" Zone="1"/>',
+      ),
+    );
+    expect(w.segments[0]).toMatchObject({ type: 'steady', power: 0.65 });
+    expect(w.segments[1]).toMatchObject({ on: { power: 1.125 }, off: { power: 0.5 } });
+    expect(w.segments[2]).toMatchObject({ role: 'warmup', powerStart: 0.5, powerEnd: 0.5 });
+  });
+
+  it('prefers the exact power to a range or a zone', () => {
+    const w = parseZwo(
+      zwo('<SteadyState Duration="60" Power="0.9" PowerLow="0.5" PowerHigh="0.6" Zone="1"/>'),
+    );
+    expect(w.segments[0]).toMatchObject({ power: 0.9 });
+  });
+
+  it('reads a warmup with one power as flat', () => {
+    const w = parseZwo(zwo('<Warmup Duration="60" Power="0.5"/>'));
+    expect(w.segments[0]).toMatchObject({ type: 'ramp', powerStart: 0.5, powerEnd: 0.5 });
+  });
+
+  it('rejects a block without any power, or with an unknown zone', () => {
+    expect(() => parseZwo(zwo('<SteadyState Duration="60"/>'))).toThrow(/missing Power/);
+    expect(() => parseZwo(zwo('<SteadyState Duration="60" PowerLow="0.5"/>'))).toThrow(
+      /missing Power/,
+    );
+    expect(() => parseZwo(zwo('<SteadyState Duration="60" Zone="9"/>'))).toThrow(/invalid Zone/);
+  });
+
+  it('takes the middle of a cadence range, not for the recoveries', () => {
+    const w = parseZwo(
+      zwo(
+        '<SteadyState Duration="60" Power="0.7" CadenceLow="85" CadenceHigh="96"/><Warmup Duration="60" PowerLow="0.4" PowerHigh="0.6" CadenceLow="80" CadenceHigh="90"/><IntervalsT Repeat="1" OnDuration="60" OffDuration="30" OnPower="1" OffPower="0.5" CadenceLow="90" CadenceHigh="100"/><SteadyState Duration="60" Power="0.7" CadenceLow="85"/>',
+      ),
+    );
+    expect(w.segments[0]).toMatchObject({ cadence: 91 });
+    expect(w.segments[1]).toMatchObject({ cadence: 85 });
+    expect(w.segments[2]).toMatchObject({ on: { cadence: 95 } });
+    expect(w.segments[2]).not.toHaveProperty('off.cadence');
+    expect(w.segments[3]).toMatchObject({ cadence: 85 });
+  });
+
+  it('reads how long a message stays', () => {
+    const w = parseZwo(
+      zwo(
+        '<FreeRide Duration="60"><textevent timeoffset="0" duration="30" message="Long"/><textevent timeoffset="40" duration="x" message="Default"/></FreeRide>',
+      ),
+    );
+    expect(w.segments[0].texts).toEqual([
+      { offsetS: 0, message: 'Long', durationS: 30 },
+      { offsetS: 40, message: 'Default' },
+    ]);
+  });
+
+  it('gives messages outside the blocks to the block at their time', () => {
+    const w = parseZwo(
+      zwo(
+        '<textevent timeoffset="70" message="Second block"/><Warmup Duration="60" PowerLow="0.4" PowerHigh="0.6"/><IntervalsT Repeat="2" OnDuration="30" OffDuration="30" OnPower="1" OffPower="0.5"><textevent timeoffset="0" message="Own"/></IntervalsT><textevent timeoffset="0" message="Start"/><textevent timeoffset="999" message="After the end"/>',
+      ),
+    );
+    expect(w.segments.map((s) => s.texts)).toEqual([
+      [{ offsetS: 0, message: 'Start' }],
+      [
+        { offsetS: 0, message: 'Own' },
+        { offsetS: 10, message: 'Second block' },
+      ],
+    ]);
+  });
+
   it('rejects malformed XML', () => {
     expect(() => parseZwo('<workout_file><workout>')).toThrow(ZwoParseError);
   });

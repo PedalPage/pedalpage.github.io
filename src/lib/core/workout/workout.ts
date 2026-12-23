@@ -10,6 +10,8 @@ export interface Effort {
 export interface WorkoutText {
   offsetS: number;
   message: string;
+  /** How long it stays, if the file says so. */
+  durationS?: number;
 }
 
 /** Heart rate limit as authored; `power` is the easier target to offer. */
@@ -109,6 +111,9 @@ function expand(s: Segment): Draft[] {
       ];
   }
 }
+
+export const segmentDurationS = (s: Segment): number =>
+  expand(s).reduce((sum, block) => sum + block.durationS, 0);
 
 /** Gives each block its part of the texts, and the limit to all but the recoveries. */
 function withExtras(drafts: Draft[], { texts = [], hrLimit }: Extras): Draft[] {

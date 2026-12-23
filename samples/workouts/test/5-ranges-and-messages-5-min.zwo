@@ -1,0 +1,18 @@
+<workout_file>
+    <author>PedalPage</author>
+    <name>Test 5: ranges and messages</name>
+    <description>5 min. Power and cadence as ranges and zones, and messages with their own length.</description>
+    <sportType>bike</sportType>
+    <tags>
+        <tag name="test"/>
+    </tags>
+    <workout>
+        <textevent timeoffset="5" message="This message is outside the blocks"/>
+        <Warmup Duration="60" Zone="1"/>
+        <SteadyState Duration="60" PowerLow="0.70" PowerHigh="0.80" CadenceLow="85" CadenceHigh="95">
+            <textevent timeoffset="0" duration="30" message="Target: 75% FTP at 90 rpm. This stays for 30 seconds"/>
+        </SteadyState>
+        <IntervalsT Repeat="2" OnDuration="30" OffDuration="30" PowerOnLow="1.00" PowerOnHigh="1.10" PowerOffZone="1" CadenceLow="90" CadenceHigh="100" CadenceResting="85"/>
+        <Cooldown Duration="60" PowerLow="0.40" PowerHigh="0.60"/>
+    </workout>
+</workout_file>
