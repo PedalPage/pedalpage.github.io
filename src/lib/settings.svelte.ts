@@ -1,5 +1,6 @@
 // The rider's settings and the database connections of the app.
 import { parseBackup } from './core/backup';
+import { DISCLAIMER_VERSION } from './core/disclaimer';
 import { DEFAULT_SOUND_SET } from './core/sound-sets';
 import { DEFAULT_THEME, type ThemeId } from './core/theme';
 import { download } from './services/files';
@@ -24,13 +25,22 @@ class AppSettings {
   ftpW = $state<number>();
   weightKg = $state<number>();
   theme = $state<ThemeId>(DEFAULT_THEME);
+  loaded = $state(false);
+  disclaimerAccepted = $state(false);
 
   async load(): Promise<void> {
-    const { ftpW, weightKg, theme, rideOptions } = await store.settings();
+    const { ftpW, weightKg, theme, rideOptions, disclaimer } = await store.settings();
     this.ftpW = ftpW;
     this.weightKg = weightKg;
     this.theme = theme ?? DEFAULT_THEME;
     this.rideOptions = { ...DEFAULT_OPTIONS, ...rideOptions };
+    this.disclaimerAccepted = disclaimer === DISCLAIMER_VERSION;
+    this.loaded = true;
+  }
+
+  async acceptDisclaimer(): Promise<void> {
+    await store.updateSettings({ disclaimer: DISCLAIMER_VERSION });
+    this.disclaimerAccepted = true;
   }
 
   async setRideOptions(changes: Partial<RideOptions>): Promise<void> {
@@ -54,6 +64,7 @@ class AppSettings {
     const backup = await store.exportBackup(now);
     const name = `pedalpage-backup-${now.toISOString().slice(0, 10)}.json`;
     download(name, JSON.stringify(backup), 'application/json');
+    await store.markBackedUp(backup);
   }
 
   async importBackup(file: File): Promise<{ added: number; skipped: number }> {

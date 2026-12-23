@@ -1,0 +1,11 @@
+# Changelog
+
+## 0.9.0
+
+The first version in this repo.
+
+- Smart trainer, heart rate monitor and cadence sensor over Web Bluetooth, or a simulator.
+- ERG rides from `.zwo` files, with fine-tuning, heart rate limits, sounds and a floating window.
+- History with charts, comparison, FTP test, `.fit` and `.tcx` downloads and backups.
+- Installs as an app and works without internet.
+- Reminder to make a backup, and a disclaimer before the first ride.

@@ -9,6 +9,7 @@
 <a href={resolve('/history')} aria-current={current(resolve('/history'))}>History</a>
 <a href={resolve('/devices')} aria-current={current(resolve('/devices'))}>Devices</a>
 <a href={resolve('/settings')} aria-current={current(resolve('/settings'))}>Settings</a>
+<a href={resolve('/about')} aria-current={current(resolve('/about'))}>About</a>
 
 <style>
   a {

@@ -1,6 +1,8 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
   import { onMount, untrack } from 'svelte';
+  import BackupReminder from '#lib/components/BackupReminder.svelte';
+  import Disclaimer from '#lib/components/Disclaimer.svelte';
   import ReportHeader from '#lib/components/ReportHeader.svelte';
   import RidePanel from '#lib/components/RidePanel.svelte';
   import RideReport from '#lib/components/RideReport.svelte';
@@ -18,7 +20,8 @@
 
   // No Start button: the clock waits for the first pedal stroke anyway.
   $effect(() => {
-    const { ftpW } = settings;
+    const { ftpW, disclaimerAccepted } = settings;
+    if (!disclaimerAccepted) return;
     if (!workout || ftpW === undefined || view || unfinished) return;
     untrack(() => {
       const opened = openedWorkout.take();
@@ -61,10 +64,21 @@
     <p>The trainer keeps the last target until you stop pedaling, then lets go.</p>
   {/if}
   {#if ride.saved}
+    <BackupReminder />
     <RideReport {...ride.saved} />
   {/if}
 {:else if view}
   <RidePanel {view} />
+{:else if !settings.disclaimerAccepted}
+  {#if settings.loaded}
+    <div class="text">
+      <h2>Before your first ride</h2>
+      <Disclaimer />
+      <button onclick={() => settings.acceptDisclaimer()}>
+        I understand, I ride at my own risk
+      </button>
+    </div>
+  {/if}
 {:else if unfinished}
   <p>
     The app was closed during this ride, started {new Date(unfinished.startedAt).toLocaleString()}.

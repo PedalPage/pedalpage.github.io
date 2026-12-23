@@ -96,6 +96,11 @@ a {
   color: inherit;
 }
 
+/* Pages to read: lines that are not too long. */
+.text {
+  max-width: 760px;
+}
+
 h1,
 h2 {
   font-weight: 600;

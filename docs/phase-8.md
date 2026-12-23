@@ -39,11 +39,14 @@ should be served from the root (a repo named `<organization>.github.io`), the wo
 - **Branding.** Logo, icon, faint wireframe drawing on the landing page, not on the ride screen.
 - **Supported devices, browsers, systems.** Separate "tested" and "should work" lists. No Safari or
   Firefox ([Web Bluetooth](https://caniuse.com/web-bluetooth)); Linux may need a browser flag.
-- **Version, changelog, credits** on an About page. Credits: Svelte and SvelteKit (MIT), Dexie
-  (Apache-2.0), Barlow font (OFL-1.1). Ship the license texts; only the font's is there now.
+- **Version, changelog, credits (done)** on the About page. Credits: Svelte and SvelteKit (MIT), Dexie
+  (Apache-2.0), Barlow font (OFL-1.1). Their license texts are in
+  `static/licenses`.
 - **Privacy page.** Rides stay on the rider's computer.
-- **Installable, offline app**, with a notice of updates that never reloads during a ride.
-- **Backup reminder**, because rides live only in the browser.
+- **Installable, offline app (done)**, with a notice of updates that never reloads during a ride.
+  Every address gets the stored app page; the landing page will need its own rule.
+- **Backup reminder (done)** from 5 rides that are in no backup, on the history page and after a
+  ride.
 - **Feedback.** GitHub issue template that asks for the downloaded log.
 - **Name check.** Is the domain free, is there a product or trademark with the same name?
 

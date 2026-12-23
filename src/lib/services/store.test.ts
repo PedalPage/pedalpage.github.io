@@ -125,6 +125,25 @@ describe('PedalStore backup', () => {
     expect(await target.settings()).toEqual({ ftpW: 216, weightKg: 82.5 });
   });
 
+  it('counts the finished rides that are in no backup', async () => {
+    const [store, other] = [fresh(), fresh()];
+    const ride = (startedAt: number) =>
+      store.startSession({ startedAt, workout, ftpW: 216, blockDeltas: {} });
+    await store.finishSession(await ride(1000), 2000);
+    const running = await ride(3000);
+    expect(await store.ridesWithoutBackup()).toBe(1);
+
+    const backup = await store.exportBackup(new Date(4000));
+    await store.markBackedUp(backup);
+    expect(await store.ridesWithoutBackup()).toBe(0);
+    // The file had only the first half of the ride that was still going on.
+    await store.finishSession(running, 5000);
+    expect(await store.ridesWithoutBackup()).toBe(1);
+
+    await other.importBackup(backup);
+    expect(await other.ridesWithoutBackup()).toBe(0);
+  });
+
   it('keeps the local FTP when the backup has none', async () => {
     const target = fresh();
     await target.updateSettings({ ftpW: 230 });

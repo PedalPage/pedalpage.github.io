@@ -31,6 +31,8 @@ Browser-only SvelteKit 5 (runes) app, `adapter-static`, no server. See `docs/pla
   All I/O lives here.
 - `src/lib/*.svelte.ts` — shared rune stores. `src/lib/components/` — reusable UI.
 - `src/routes/` — pages.
+- `src/service-worker/` — offline copy of the app; `app-update.svelte.ts` offers new versions.
+  For a release raise `version` in `package.json` and add to `CHANGELOG.md`.
 
 ## Code style
 

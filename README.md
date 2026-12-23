@@ -7,6 +7,9 @@ Uploading rides to Strava: [docs/strava-upload.md](docs/strava-upload.md).
 
 Status: early development. See [docs/plan.md](docs/plan.md).
 
+In Chrome or Edge, the install button in the address bar makes it an app that also works without
+internet. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
 ## Development
 
 Requires Node 22+ and pnpm, and Chrome or Edge for Web Bluetooth.

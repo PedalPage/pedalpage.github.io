@@ -1,0 +1,53 @@
+// Keeps a complete copy of the app, so it starts and works without internet.
+import { version } from '$app/env';
+import { assets, immutable } from '$app/manifest';
+import { self } from '$app/service-worker';
+
+const PREFIX = 'pedalpage-';
+const CACHE = PREFIX + version;
+/** Every address gets the same page; the app finds its way from the address. */
+const SHELL = '404.html';
+
+const urlOf = (path: string) => new URL(path.replace(/^\//, ''), self.registration.scope).href;
+
+// Every browser that can run the app reads .woff2.
+const FILES = [...immutable, ...assets]
+  .map(({ path }) => path)
+  .filter((path) => !path.endsWith('.woff') && !path.endsWith('service-worker.js'));
+
+async function install(): Promise<void> {
+  const cache = await caches.open(CACHE);
+  await cache.addAll(FILES.map(urlOf));
+  // Stored as a plain page, whatever status the host sends it with.
+  const shell = await fetch(urlOf(SHELL), { cache: 'reload' });
+  const body = await shell.text();
+  if (!body.includes('id="app"')) throw new Error('the page of the app is missing');
+  await cache.put(urlOf(SHELL), new Response(body, { headers: { 'content-type': 'text/html' } }));
+}
+
+/** The previous version stays: another tab may still run it, even in a ride. */
+async function removeOld(): Promise<void> {
+  const names = (await caches.keys()).filter((name) => name.startsWith(PREFIX));
+  await Promise.all(names.slice(0, -2).map((name) => caches.delete(name)));
+}
+
+self.addEventListener('install', (event) => event.waitUntil(install()));
+
+self.addEventListener('activate', (event) =>
+  event.waitUntil(removeOld().then(() => self.clients.claim())),
+);
+
+// A new version waits until the rider asks for it, or until every tab is closed.
+self.addEventListener('message', (event) => {
+  if (event.data === 'activate') void self.skipWaiting();
+});
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
+  const stored =
+    request.mode === 'navigate'
+      ? caches.open(CACHE).then((cache) => cache.match(urlOf(SHELL)))
+      : caches.match(request);
+  event.respondWith(stored.then((response) => response ?? fetch(request)));
+});

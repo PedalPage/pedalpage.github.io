@@ -19,6 +19,8 @@ export interface RideNotes {
 
 export interface RecordedSession {
   notes?: RideNotes;
+  /** The ride is in a backup file, or came from one. */
+  backedUp?: boolean;
   id: number;
   startedAt: number;
   endedAt: number | null;

@@ -24,6 +24,8 @@ export interface Settings {
   ftpW?: number;
   weightKg?: number;
   theme?: ThemeId;
+  /** Version of the disclaimer the rider accepted. */
+  disclaimer?: string;
 }
 
 interface SettingsRow {
@@ -139,6 +141,16 @@ export class PedalStore {
     return createBackup({ sessions, ftpW, weightKg }, now);
   }
 
+  async markBackedUp(backup: Backup): Promise<void> {
+    const ids = backup.sessions.filter((s) => s.session.finished).map((s) => s.session.id);
+    await this.#db.sessions.where('id').anyOf(ids).modify({ backedUp: true });
+  }
+
+  /** Finished rides that are only in this browser. */
+  async ridesWithoutBackup(): Promise<number> {
+    return this.#db.sessions.filter((s) => s.finished && !s.backedUp).count();
+  }
+
   /** Adds the backup's rides; a ride with the same start time already here is skipped. */
   async importBackup(backup: Backup): Promise<{ added: number; skipped: number }> {
     const { sessions, samples } = this.#db;
@@ -148,7 +160,7 @@ export class PedalStore {
       for (const entry of backup.sessions) {
         if (known.has(entry.session.startedAt)) continue;
         const { id: _, ...session } = entry.session;
-        const id = await sessions.add(session);
+        const id = await sessions.add({ ...session, backedUp: true });
         await samples.bulkPut(entry.samples.map((s) => ({ ...s, sessionId: id })));
         added++;
       }
