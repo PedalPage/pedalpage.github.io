@@ -37,6 +37,8 @@ should be served from the root (a repo named `<organization>.github.io`), the wo
   Bing. The landing page must be prerendered with its content; now all pages are empty shells.
 - **Documentation** with screenshots from the simulator: pairing, first ride, Strava, problems.
 - **Branding.** Logo, icon, faint wireframe drawing on the landing page, not on the ride screen.
+  Decided 2026-12-23: the landing page opens with a workout profile in the zone colors on a light
+  page, and the logo is a "P" made of a chainring and crank, instead of the wireframe.
 - **Supported devices, browsers, systems.** Separate "tested" and "should work" lists. No Safari or
   Firefox ([Web Bluetooth](https://caniuse.com/web-bluetooth)); Linux may need a browser flag.
 - **Version, changelog, credits (done)** on the About page. Credits: Svelte and SvelteKit (MIT), Dexie
