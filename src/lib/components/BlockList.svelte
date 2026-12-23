@@ -140,6 +140,17 @@
     }
   }
 
+  /* The same limit as in BlockTuning. */
+  @container (max-width: 360px) {
+    .limit {
+      display: grid;
+    }
+
+    .tuning {
+      flex-wrap: wrap;
+    }
+  }
+
   @media (pointer: coarse) {
     .limit {
       display: grid;

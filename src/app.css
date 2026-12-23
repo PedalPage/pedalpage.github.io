@@ -154,7 +154,8 @@ h2 {
   line-height: 1.2;
 }
 
-button {
+button,
+::file-selector-button {
   min-height: 40px;
   padding: 0 14px;
   border: 0;
@@ -165,7 +166,8 @@ button {
   cursor: pointer;
 }
 
-button:hover:not(:disabled) {
+button:hover:not(:disabled),
+::file-selector-button:hover {
   background: var(--step);
 }
 
@@ -177,6 +179,17 @@ button:disabled {
 :focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 2px;
+}
+
+input[type='file'] {
+  max-width: 100%;
+  color: var(--muted);
+  font: inherit;
+}
+
+::file-selector-button {
+  margin-right: 10px;
+  color: var(--text);
 }
 
 input:is([type='number'], [type='text']) {

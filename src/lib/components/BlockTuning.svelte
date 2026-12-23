@@ -100,6 +100,25 @@
     background: var(--border);
   }
 
+  /* Narrow windows on a computer: two lines, like on a phone. */
+  @container (max-width: 360px) {
+    .free,
+    .cadence {
+      flex: 1 1 30%;
+      text-align: left;
+    }
+
+    .stepper {
+      flex: 1 1 calc(50% - 4px);
+      order: 1;
+      width: auto;
+    }
+
+    small {
+      display: inline;
+    }
+  }
+
   @media (pointer: coarse) {
     button {
       width: 40px;

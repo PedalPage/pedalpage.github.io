@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The file buttons look like the other buttons.
+- The buttons of the blocks fit in very narrow windows.
 - The sample FTP test follows the widely published 20 minute protocol.
 - The menu is a bar with icons at the side, the same on every page and during a ride. On a phone
   it is at the bottom.
