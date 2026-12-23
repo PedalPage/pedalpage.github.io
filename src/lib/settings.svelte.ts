@@ -9,7 +9,8 @@ import { simulated } from './simulator';
 
 export const store = new PedalStore();
 /** Simulated rides get their own database, so they never mix with real ones or backups. */
-export const rideStore = simulated ? new PedalStore('pedalpage-simulator') : store;
+export const simulatorStore = new PedalStore('pedalpage-simulator');
+export const rideStore = simulated ? simulatorStore : store;
 
 const DEFAULT_OPTIONS: RideOptions = {
   sound: true,

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The heart rate limit form fits in one line in the floating window.
+- The history says where the simulated and the real rides are.
 - Light theme, now the default. The dark themes are still on the settings page.
 - Landing page, and a logo in place of the plain icon.
 - Guide with pictures: pairing, riding, Strava, backups and problems.

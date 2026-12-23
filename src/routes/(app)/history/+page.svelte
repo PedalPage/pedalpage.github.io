@@ -1,6 +1,7 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
   import BackupReminder from '#lib/components/BackupReminder.svelte';
+  import OtherRides from '#lib/components/OtherRides.svelte';
   import { formatDuration } from '#lib/core/workout/describe';
   import { rideStore } from '#lib/settings.svelte';
 
@@ -20,6 +21,7 @@
 
 <h1>History</h1>
 <BackupReminder />
+<OtherRides />
 {#await load() then rides}
   {#if rides.length === 0}
     <p>No rides yet. <a href={resolve('/(app)/ride')}>Ride a workout</a></p>

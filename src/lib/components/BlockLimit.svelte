@@ -43,7 +43,16 @@
     </label>
     <span>
       <button>Set</button>
-      {#if limit}<button type="button" onclick={remove}>Remove</button>{/if}
+      {#if limit}
+        <button
+          type="button"
+          aria-label="Remove the limit"
+          title="Remove the limit"
+          onclick={remove}
+        >
+          ×
+        </button>
+      {/if}
     </span>
   </form>
 {:else if limit}
@@ -63,6 +72,11 @@
     font-size: 15px;
   }
 
+  span {
+    display: flex;
+    gap: 4px;
+  }
+
   input {
     width: 3.3em;
     padding: 0 4px;
@@ -72,12 +86,46 @@
   button {
     min-height: 32px;
     padding: 0 10px;
+    /* The current block has the color of a plain button. */
+    background: var(--step);
+  }
+
+  button:hover {
+    background: var(--border);
+  }
+
+  [aria-label='Remove the limit'] {
+    font-size: 20px;
+    line-height: 1;
   }
 
   @media (pointer: coarse) {
     input,
     button {
       min-height: 40px;
+    }
+  }
+
+  /* One line in the floating window at its opening size. */
+  @container (max-width: 440px) {
+    form {
+      gap: 6px 5px;
+      font-size: 14px;
+    }
+
+    input {
+      width: 2.5em;
+      padding: 0 2px;
+      text-align: center;
+      appearance: textfield;
+    }
+
+    input::-webkit-inner-spin-button {
+      display: none;
+    }
+
+    button {
+      padding: 0 8px;
     }
   }
 
