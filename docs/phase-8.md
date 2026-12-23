@@ -133,6 +133,8 @@ Own wording, not copied from either service. **Have a lawyer read it before the 
 1. **8a, basics:** name of the organization (it is the address), new repo, license file.
 2. **8b, app:** menu, offline, version, backup reminder, disclaimer before the first ride.
 3. **8c, closed trial:** publish hidden from search engines, move the history by backup, ride a few
-   real workouts.
-4. **8d, public release:** landing page, logo, documentation, legal pages, SEO, search engines.
+   real workouts. CI publishes every push to `main` once the repo is public and Pages is set to
+   "GitHub Actions". `noindex` in `src/app.html` keeps search engines away. A `robots.txt` that
+   forbids reading would hide that tag, so there is none.
+4. **8d, public release:** remove `noindex`, landing page, logo, documentation, legal pages, SEO, search engines.
 5. **Later:** workout repo.

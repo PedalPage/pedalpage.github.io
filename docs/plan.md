@@ -326,17 +326,17 @@ whichever reads better.
 
 ## Phases
 
-| #   | Phase                   | Output                                                                                                    | Risk                                                       |
-| --- | ----------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| 0   | **Web Bluetooth spike** | Throwaway page: connect trainer + HRM + cadence sensor, read data, send ERG, survive a disconnect         | Done, see [Spike findings](#spike-findings)                |
-| 1   | Scaffold                | SvelteKit + `adapter-static`, lint/format/typecheck/test gates, CI, app builds                            | Done                                                       |
-| 2   | Core                    | `core/` modules + tests, written from specs (TDD)                                                         | Done                                                       |
-| 3   | Storage + workouts      | `store.ts`, persist, backup export/import, workout file opening                                           | Done                                                       |
-| 4   | BLE + sim               | `ble.ts`, `ble-sim.ts`, devices page working                                                              | Done, tried on the real devices                            |
-| 5   | Session engine          | Worker tick, Wake Lock, incremental save, crash recovery                                                  | Built and tested with simulated devices; real ride pending |
-| 6   | Export                  | `.fit` + `.tcx` download from history                                                                     | Built, test uploads work; real ride pending                |
-| 7   | New features            | Ride page redesign (see Design) with profile, fine-tune, block averages; themes; then the floating window | Built and tested with simulated devices; real ride pending |
-| 8   | PWA + hosting           | Manifest, service worker (offline), static deploy (e.g. GitHub Pages)                                     | Ideas in [phase-8.md](phase-8.md), nothing decided yet     |
+| #   | Phase                   | Output                                                                                                    | Risk                                                   |
+| --- | ----------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| 0   | **Web Bluetooth spike** | Throwaway page: connect trainer + HRM + cadence sensor, read data, send ERG, survive a disconnect         | Done, see [Spike findings](#spike-findings)            |
+| 1   | Scaffold                | SvelteKit + `adapter-static`, lint/format/typecheck/test gates, CI, app builds                            | Done                                                   |
+| 2   | Core                    | `core/` modules + tests, written from specs (TDD)                                                         | Done                                                   |
+| 3   | Storage + workouts      | `store.ts`, persist, backup export/import, workout file opening                                           | Done                                                   |
+| 4   | BLE + sim               | `ble.ts`, `ble-sim.ts`, devices page working                                                              | Done, tried on the real devices                        |
+| 5   | Session engine          | Worker tick, Wake Lock, incremental save, crash recovery                                                  | Built and tested with simulated devices and real rides |
+| 6   | Export                  | `.fit` + `.tcx` download from history                                                                     | Built, used with real rides                            |
+| 7   | New features            | Ride page redesign (see Design) with profile, fine-tune, block averages; themes; then the floating window | Built and tested with simulated devices and real rides |
+| 8   | PWA + hosting           | Manifest, service worker (offline), static deploy (e.g. GitHub Pages)                                     | In progress, see [phase-8.md](phase-8.md)              |
 
 Phases 2 and 3 can run in parallel with 4. Feature 1 can start right after phase 2.
 
