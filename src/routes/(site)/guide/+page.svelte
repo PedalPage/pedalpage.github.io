@@ -261,6 +261,7 @@
     max-width: 1000px;
     height: auto;
     margin: 28px 0;
+    border: 1px solid var(--line);
     border-radius: 14px;
   }
 

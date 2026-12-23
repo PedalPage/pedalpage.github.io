@@ -96,7 +96,7 @@
 
   .shadow {
     left: 0;
-    background: rgb(10 12 16 / 62%);
+    background: var(--ridden);
   }
 
   .cursor {

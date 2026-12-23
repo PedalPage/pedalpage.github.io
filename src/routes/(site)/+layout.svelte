@@ -15,7 +15,7 @@
 </svelte:head>
 
 <!-- Every link loads its page anew: the visitor counter must never run in the app. -->
-<div class="site" data-theme="cool-warm" data-sveltekit-reload>
+<div class="site" data-theme="light" data-sveltekit-reload>
   <header class="side">
     <div class="in">
       <a class="brand" href={resolve('/(site)')}><Logo size={36} /> PedalPage</a>

@@ -1,5 +1,48 @@
 /* Themes: ids in src/lib/core/theme.ts, decisions in docs/plan.md, Design. */
 :root,
+[data-theme='light'] {
+  color-scheme: light;
+  --text: #121419;
+  --notice: #855000;
+  --error: #b3261e;
+  --ok: #17693f;
+  --bg: #f1f3f5;
+  --surface: #ffffff;
+  --button: #e6e9ed;
+  --step: #d2d7dd;
+  --muted: #4c5058;
+  --border: #bcc2ca;
+  --changed: #5b3fc4;
+  --warning: #b3126b;
+  --ridden: rgb(222 226 232 / 70%);
+  --area: 0.65;
+  --zone-1: #3f78b5;
+  --zone-1-ink: #ffffff;
+  --zone-2: #7fb0dc;
+  --zone-2-ink: #121419;
+  --zone-3: #bab3a3;
+  --zone-3-ink: #121419;
+  --zone-4: #f0a05a;
+  --zone-4-ink: #121419;
+  --zone-5: #e8703a;
+  --zone-5-ink: #121419;
+  --zone-6: #d1432f;
+  --zone-6-ink: #ffffff;
+}
+
+/* What the dark themes share. */
+[data-theme='cool-warm'],
+[data-theme='ember'],
+[data-theme='glacier'] {
+  color-scheme: dark;
+  --text: #ffffff;
+  --notice: #ffc46b;
+  --error: #ff9a8f;
+  --ok: #7ed9a6;
+  --ridden: rgb(10 12 16 / 62%);
+  --area: 0.45;
+}
+
 [data-theme='cool-warm'] {
   --bg: #111215;
   --surface: #191b1f;
@@ -67,14 +110,6 @@
   --zone-5-ink: #121419;
   --zone-6: #c8edf5;
   --zone-6-ink: #121419;
-}
-
-:root {
-  color-scheme: dark;
-  --text: #ffffff;
-  --notice: #ffc46b;
-  --error: #ff9a8f;
-  --ok: #7ed9a6;
 }
 
 * {

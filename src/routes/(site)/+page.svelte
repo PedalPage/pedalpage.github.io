@@ -113,7 +113,7 @@
   </div>
 </section>
 
-<section class="side dark">
+<section class="side pictures">
   <div class="in shots">
     <img
       class="desk"
@@ -248,7 +248,7 @@
     flex-basis: 0;
   }
 
-  .dark {
+  .pictures {
     padding-block: clamp(36px, 5vw, 72px);
     background: var(--bg);
   }
@@ -265,7 +265,7 @@
     display: block;
     min-width: 0;
     height: auto;
-    border: 1px solid #3a3d44;
+    border: 1px solid var(--line);
   }
 
   .desk {

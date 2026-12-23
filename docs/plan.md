@@ -306,17 +306,22 @@ A and D and the themes are built. Revised 2026-12-23 after the first real ride.
   current block shows both, plus its time left and progress; future blocks show `-` / `+`.
 - **Fine-tuning:** power by 1 W and length by 10 s per click. The current block cannot get
   shorter than what is already ridden of it. Changed values get the theme's own color.
-- **Font:** Barlow Semi Condensed with tabular figures, shipped with the app, dark ground.
-- **Themes:** picked on the settings page, stored with the settings. Default: Cool-warm.
+- **Font:** Barlow Semi Condensed with tabular figures, shipped with the app.
+- **Themes:** picked on the settings page, in a light and a dark group, stored with the settings.
+  Default since 2026-12-23: Daylight, so the step from the landing page to the app is small. A
+  rider who has picked a theme keeps it. The browser also keeps the theme in `localStorage`, so
+  that `app.html` can set it before the first paint.
 
-| Theme               | Z1 to Z6                                                    | Ground, panel        | Changed value |
-| ------------------- | ----------------------------------------------------------- | -------------------- | ------------- |
-| Cool-warm (default) | `#3f78b5` `#7fb0dc` `#c9c4b8` `#f0a05a` `#e8703a` `#d1432f` | `#111215`, `#191b1f` | `#ffe08a`     |
-| Ember               | `#7d4a3c` `#a4523a` `#cb5f35` `#ea7a3a` `#f9a35c` `#ffd29b` | `#12100f`, `#1c1917` | `#8ecbff`     |
-| Glacier             | `#2f6478` `#3a7f97` `#469bb5` `#5fb7cf` `#8dd2e3` `#c8edf5` | `#0d1317`, `#141b20` | `#ffb066`     |
+| Theme              | Z1 to Z6                                                    | Ground, panel        | Changed value |
+| ------------------ | ----------------------------------------------------------- | -------------------- | ------------- |
+| Daylight (default) | `#3f78b5` `#7fb0dc` `#bab3a3` `#f0a05a` `#e8703a` `#d1432f` | `#f1f3f5`, `#ffffff` | `#5b3fc4`     |
+| Cool-warm          | `#3f78b5` `#7fb0dc` `#c9c4b8` `#f0a05a` `#e8703a` `#d1432f` | `#111215`, `#191b1f` | `#ffe08a`     |
+| Ember              | `#7d4a3c` `#a4523a` `#cb5f35` `#ea7a3a` `#f9a35c` `#ffd29b` | `#12100f`, `#1c1917` | `#8ecbff`     |
+| Glacier            | `#2f6478` `#3a7f97` `#469bb5` `#5fb7cf` `#8dd2e3` `#c8edf5` | `#0d1317`, `#141b20` | `#ffb066`     |
 
 | Theme     | Button    | `-` / `+` button | Muted text | Track     |
 | --------- | --------- | ---------------- | ---------- | --------- |
+| Daylight  | `#e6e9ed` | `#d2d7dd`        | `#4c5058`  | `#bcc2ca` |
 | Cool-warm | `#2b2e34` | `#3b3f47`        | `#a8abb2`  | `#4b4f58` |
 | Ember     | `#322c28` | `#433b35`        | `#b3a9a0`  | `#544a42` |
 | Glacier   | `#25313a` | `#33424d`        | `#9fb0bb`  | `#43545f` |

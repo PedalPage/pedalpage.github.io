@@ -1,7 +1,7 @@
 <script lang="ts">
   import { DEFAULT_WEIGHT_KG } from '#lib/core/speed';
   import { SOUND_SETS } from '#lib/core/sound-sets';
-  import { THEMES } from '#lib/core/theme';
+  import { THEME_GROUPS, THEMES } from '#lib/core/theme';
   import { playCue } from '#lib/services/sound';
   import { settings } from '#lib/settings.svelte';
 
@@ -163,20 +163,27 @@
 </div>
 
 <h2>Theme</h2>
-<div class="themes" role="group" aria-label="Theme">
-  {#each THEMES as { id, name } (id)}
-    <button
-      data-theme={id}
-      aria-pressed={settings.theme === id}
-      onclick={() => run(async () => settings.setTheme(id).then(() => ''))}
-    >
-      {name}
-      <span class="zones" aria-hidden="true">
-        {#each [1, 2, 3, 4, 5, 6] as zone (zone)}
-          <span style:background="var(--zone-{zone})"></span>
+<div class="theme-groups">
+  {#each THEME_GROUPS as group (group)}
+    <div role="group" aria-label="{group} themes">
+      <h3>{group}</h3>
+      <div class="themes">
+        {#each THEMES.filter((t) => t.group === group) as { id, name } (id)}
+          <button
+            data-theme={id}
+            aria-pressed={settings.theme === id}
+            onclick={() => run(async () => settings.setTheme(id).then(() => ''))}
+          >
+            {name}
+            <span class="zones" aria-hidden="true">
+              {#each [1, 2, 3, 4, 5, 6] as zone (zone)}
+                <span style:background="var(--zone-{zone})"></span>
+              {/each}
+            </span>
+          </button>
         {/each}
-      </span>
-    </button>
+      </div>
+    </div>
   {/each}
 </div>
 
@@ -218,6 +225,18 @@
     color: var(--error);
   }
 
+  .theme-groups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
   .themes {
     display: flex;
     flex-wrap: wrap;
@@ -226,7 +245,9 @@
 
   .themes button {
     padding: 10px 14px;
+    border: 1px solid var(--border);
     background: var(--surface);
+    color: var(--text);
     text-align: left;
   }
 

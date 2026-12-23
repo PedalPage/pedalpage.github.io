@@ -21,7 +21,13 @@
   );
 
   $effect(() => {
-    document.documentElement.dataset.theme = settings.theme;
+    // Until then the page has the theme that app.html took from the last visit.
+    if (!settings.loaded) return;
+    const root = document.documentElement;
+    root.dataset.theme = settings.theme;
+    localStorage.setItem('pedalpage-theme', settings.theme);
+    const surface = getComputedStyle(root).getPropertyValue('--surface');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', surface);
   });
 
   onMount(() => {

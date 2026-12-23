@@ -5,10 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Closed trial: remove with the public release, see docs/phase-8.md. -->
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#191b1f" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/icons/logo.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      // The stored theme, before the first paint: a dark theme must not start with a white flash.
+      document.documentElement.dataset.theme = localStorage.getItem('pedalpage-theme') ?? 'light';
+    </script>
     %sveltekit.head%
   </head>
   <body data-sveltekit-preload-data="hover">

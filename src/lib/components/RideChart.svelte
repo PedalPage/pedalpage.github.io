@@ -239,7 +239,7 @@
   }
 
   polygon {
-    opacity: 0.45;
+    opacity: var(--area);
   }
 
   line,
