@@ -63,7 +63,9 @@
 
     <h3>Take a sample</h3>
     <p>
-      The <a href="{SOURCE_URL}/tree/main/samples/workouts" rel="external">samples on GitHub</a>
+      The <a href="{SOURCE_URL}/tree/main/samples/workouts" target="_blank" rel="external">
+        samples on GitHub
+      </a>
       have an FTP test, a sweet spot workout and an endurance ride. Open one and press
       <strong>Download raw file</strong>.
     </p>

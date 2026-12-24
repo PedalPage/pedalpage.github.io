@@ -69,7 +69,7 @@
 {:else}
   <p>
     No workout yet?
-    <a href={resolve('/(site)/guide#workouts')} data-sveltekit-reload>How to get one</a>
+    <a href={resolve('/(site)/guide#workouts')} target="_blank">How to get one</a>
   </p>
 {/if}
 
