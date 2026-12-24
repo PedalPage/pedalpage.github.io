@@ -6,6 +6,7 @@
   import { formatSlope } from '#lib/core/session/slope';
   import { blockName, formatDuration, formatTargets } from '#lib/core/workout/describe';
   import type { FlatBlock } from '#lib/core/workout/workout';
+  import { devices } from '#lib/devices.svelte';
   import { floatingRide } from '#lib/floating.svelte';
   import { ride, rideMessage, type RideView } from '#lib/ride.svelte';
   import { floatingSupported } from '#lib/services/floating-window';
@@ -15,6 +16,7 @@
 
   const armed = $derived(view.state.status === 'armed');
   const free = $derived(block.powerStart === null);
+  const trainer = $derived(devices.state.trainer);
   const next = $derived(view.blocks[block.index + 1]);
 </script>
 
@@ -44,7 +46,13 @@
         Last block
       {/if}
     </p>
-    <p class="message" role="status">{rideMessage(view)}</p>
+    <div class="message">
+      <p role="status">{rideMessage(view)}</p>
+      {#if trainer.status === 'disconnected' || trainer.status === 'reconnecting'}
+        <button onclick={() => devices.connect('trainer')}>Connect the trainer</button>
+      {/if}
+    </div>
+    {#if trainer.error}<p class="message">{trainer.error}</p>{/if}
     <RideNotices {view} />
     {#if armed && view.workout.description}
       <p class="muted description">{view.workout.description}</p>
@@ -135,8 +143,17 @@
   }
 
   .message {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    align-items: center;
+    justify-content: center;
     min-height: 1.5em;
     color: var(--notice);
+  }
+
+  .message button {
+    color: var(--text);
   }
 
   .description {

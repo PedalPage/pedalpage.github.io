@@ -147,9 +147,10 @@ but not putting the SDK's code under a copyleft license. PedalPage has its own s
 
 Decided 2026-12-21. Pure state machine in `core/session/`, driven by the 1 Hz tick.
 
-- **Start:** opening a workout arms the session (there is no Start button); the clock
-  starts at the first pedaling. Until then another workout can be opened and nothing is
-  stored.
+- **Start:** the ride page has two steps (`RideSetup.svelte`): devices, then the workout with a
+  preview. The first one is skipped while the trainer is connected. **Start ride** arms the
+  session; the clock starts at the first pedaling. Until then another workout can be opened
+  and nothing is stored.
 - **Pedaling** means cadence > 0 from the active cadence source; without any cadence
   source, power ≥ 10 W.
 - **Auto-pause** after 5 s without pedaling; pedaling again resumes. A **Pause** button
@@ -174,7 +175,7 @@ Decided 2026-12-21. Pure state machine in `core/session/`, driven by the 1 Hz ti
 Files never leave the machine: there is no server, the browser reads them locally.
 
 - The ride page opens a `.zwo` file with `<input type="file" accept=".zwo">`, shows its blocks
-  and starts it. There is no separate workouts page and no remembered folder (dropped
+  and starts it with a button. There is no separate workouts page and no remembered folder (dropped
   2026-12-22: not needed).
 - The app keeps no copy of the file; each ride stores the workout it was ridden with.
 

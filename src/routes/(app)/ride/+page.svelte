@@ -1,43 +1,20 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
-  import { onMount, untrack } from 'svelte';
+  import { onMount } from 'svelte';
   import BackupReminder from '#lib/components/BackupReminder.svelte';
   import Disclaimer from '#lib/components/Disclaimer.svelte';
   import ReportHeader from '#lib/components/ReportHeader.svelte';
   import RidePanel from '#lib/components/RidePanel.svelte';
   import RideReport from '#lib/components/RideReport.svelte';
-  import { devices } from '#lib/devices.svelte';
+  import RideSetup from '#lib/components/RideSetup.svelte';
   import { ride } from '#lib/ride.svelte';
   import { settings } from '#lib/settings.svelte';
-  import { openedWorkout } from '#lib/workout.svelte';
 
   onMount(() => ride.checkUnfinished());
 
-  const workout = $derived(openedWorkout.current);
   const view = $derived(ride.view);
   const unfinished = $derived(ride.unfinished);
   const over = $derived(view?.state.status === 'finished');
-
-  // No Start button: the clock waits for the first pedal stroke anyway.
-  $effect(() => {
-    const { ftpW, disclaimerAccepted } = settings;
-    if (!disclaimerAccepted) return;
-    if (!workout || ftpW === undefined || view || unfinished) return;
-    untrack(() => {
-      const opened = openedWorkout.take();
-      if (opened) ride.start(opened, ftpW);
-    });
-  });
-
-  function openFile(e: Event & { currentTarget: HTMLInputElement }) {
-    const file = e.currentTarget.files?.[0];
-    if (file) void openedWorkout.open(file);
-    // Lets the same file be picked again after an edit.
-    e.currentTarget.value = '';
-  }
-
-  // Android does not know the type of .zwo files, its picker could gray them out.
-  const zwoFilter = /Android/.test(navigator.userAgent) ? undefined : '.zwo';
 </script>
 
 <svelte:head><title>Ride – PedalPage</title></svelte:head>
@@ -86,34 +63,8 @@
       </button>
     </div>
   {/if}
-{:else if unfinished}
-  <p>
-    The app was closed during this ride, started {new Date(unfinished.startedAt).toLocaleString()}.
-  </p>
-  <button onclick={() => ride.continueUnfinished()}>Continue the ride</button>
-  <button onclick={() => ride.saveUnfinished()}>Save it as it is</button>
 {:else}
-  <p>
-    <label>Workout file (.zwo): <input type="file" accept={zwoFilter} onchange={openFile} /></label>
-  </p>
-  {#if openedWorkout.error}
-    <p class="error" role="alert">{openedWorkout.error}</p>
-  {/if}
-  <p>
-    No workout yet?
-    <a href={resolve('/(site)/guide#workouts')} data-sveltekit-reload>How to get one</a>
-  </p>
-{/if}
-
-{#if devices.state.trainer.status !== 'connected' && !over}
-  <p>The trainer is not connected. <a href={resolve('/(app)/devices')}>Connect devices</a></p>
-{/if}
-
-{#if workout && !view && !unfinished}
-  <p>
-    <a href={resolve('/(app)/settings')}>Set your FTP</a> to ride “{workout.name}”: its targets
-    depend on it.
-  </p>
+  <RideSetup />
 {/if}
 
 <style>

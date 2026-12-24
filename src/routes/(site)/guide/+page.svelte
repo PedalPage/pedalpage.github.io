@@ -29,7 +29,7 @@
   <article class="in">
     <h1>Guide</h1>
     <p>
-      From pairing the trainer to the ride on Strava. No trainer at hand? On the Devices page, press
+      From pairing the trainer to the ride on Strava. No trainer at hand? On the Ride page, press
       <strong>Use the simulator</strong> and try everything with simulated power, cadence and heart rate.
       The rides in the pictures are made up too.
     </p>
@@ -114,15 +114,16 @@
       <li>Close other apps that use the trainer. Most trainers accept one connection at a time.</li>
       <li>Pedal a little to wake the trainer up, and put the heart rate strap on.</li>
       <li>
-        On <a href={resolve('/(app)/devices')}>Devices</a>, press <strong>Connect</strong> on the Trainer
-        card and choose your trainer in the window of the browser.
+        On <a href={resolve('/(app)/ride')}>Ride</a>, press <strong>Connect</strong> on the Trainer card
+        and choose your trainer in the window of the browser.
       </li>
       <li>
         Do the same for the heart rate monitor. The cadence sensor is optional, for trainers that do
         not send cadence.
       </li>
       <li>
-        To see that it works, set 100 W at <strong>Test ERG</strong> and pedal, then press
+        To test the trainer, open <a href={resolve('/(app)/devices')}>Devices</a>, set 100 W at
+        <strong>Test ERG</strong> and pedal, then press
         <strong>Release</strong>.
       </li>
     </ol>
@@ -138,8 +139,10 @@
     <h2 id="ride">Ride a workout</h2>
     <ol>
       <li>
-        On <a href={resolve('/(app)/ride')}>Ride</a>, choose the .zwo file. The workout opens right
-        away; there is no start button.
+        With the trainer connected, press <strong>Next</strong> on
+        <a href={resolve('/(app)/ride')}>Ride</a>, choose the .zwo file, look at its blocks and
+        press
+        <strong>Start ride</strong>.
       </li>
       <li>Pedal. The clock starts when you do, pauses when you stop, and goes on with you.</li>
       <li>
