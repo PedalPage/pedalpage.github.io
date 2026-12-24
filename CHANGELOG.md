@@ -1,15 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.10.0
 
 - The ride page leads to a ride in two steps: connect the devices, then choose the workout, see what
   is in it and press Start ride. A lost trainer can be connected again during the ride.
-- Free blocks have a slope with − and + buttons, big ones under the time, for bikes without gears. The app remembers it, and
-  it can be tried on the devices page.
+- Free blocks have a slope with − and + buttons, big ones under the time, for bikes
+  without gears. The app remembers it, and it can be tried on the devices page.
 - After a ride, the app stops calling back a device that went to sleep. During a ride it still
   tries without a limit.
 - The guide tells how to get a workout: samples, an AI prompt, libraries and editors. The ride page
-  links to it.
+  links to it in a new tab.
 - The file buttons look like the other buttons.
 - The buttons of the blocks fit in very narrow windows.
 - The sample FTP test follows the widely published 20 minute protocol.
