@@ -21,10 +21,13 @@ class FakeDevice extends EventTarget {
   }
 }
 
-function linkTo(device: FakeDevice, setup = async () => {}) {
+function linkTo(device: FakeDevice, setup = async () => {}, isRiding = () => false) {
   const log: string[] = [];
-  const link = new DeviceLink(device as unknown as BluetoothDevice, setup, (status, error) =>
-    log.push(error ? `${status}: ${error}` : status),
+  const link = new DeviceLink(
+    device as unknown as BluetoothDevice,
+    setup,
+    (status, error) => log.push(error ? `${status}: ${error}` : status),
+    isRiding,
   );
   return { link, log };
 }
@@ -87,6 +90,38 @@ describe('DeviceLink', () => {
     await vi.advanceTimersByTimeAsync(10_000);
     expect(device.connects).toBe(1);
     expect(log).toEqual(['connecting', 'disconnected: no crank data']);
+  });
+
+  it('gives up on a lost device after 5 attempts when there is no ride', async () => {
+    const device = new FakeDevice();
+    const { link, log } = linkTo(device);
+    link.open();
+    await settle();
+    device.failures = Infinity;
+    device.lose();
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(device.connects).toBe(1 + 5);
+    expect(log.slice(2)).toEqual([
+      'reconnecting',
+      'disconnected: The connection was lost. Wake the device up and connect it again.',
+    ]);
+  });
+
+  it('keeps retrying during a ride, and counts the attempts only after it', async () => {
+    let riding = true;
+    const device = new FakeDevice();
+    const { link, log } = linkTo(device, undefined, () => riding);
+    link.open();
+    await settle();
+    device.failures = Infinity;
+    device.lose();
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(log.at(-1)).toBe('reconnecting');
+    const during = device.connects;
+    riding = false;
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(device.connects).toBe(during + 5);
+    expect(log.at(-1)).toMatch(/^disconnected/);
   });
 
   it('stops retrying once closed', async () => {

@@ -76,6 +76,10 @@ class Devices {
     this.#service.disconnect(role);
   }
 
+  setRiding(on: boolean): void {
+    if (this.#service instanceof BleDevices) this.#service.riding = on;
+  }
+
   setSimulatedPedaling(on: boolean): void {
     this.simulatedPedaling = on;
     if (this.#service instanceof SimDevices) this.#service.pedaling = on;

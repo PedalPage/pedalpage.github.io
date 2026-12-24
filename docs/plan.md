@@ -109,7 +109,8 @@ but not putting the SDK's code under a copyleft license. PedalPage has its own s
 - **Reconnect within a page session works:** on `gattserverdisconnected`, call
   `device.gatt.connect()` again on the same `BluetoothDevice`, no picker needed. Retry every
   3 s with **no attempt limit** while the session runs, and also when the first connect
-  fails (sleeping sensors refuse it). Treat 2 failed ERG writes in a row as "link is down".
+  fails (sleeping sensors refuse it). Without a ride a lost device is given up on after 5 failed
+  attempts, and the rider connects it again. Treat 2 failed ERG writes in a row as "link is down".
 - A free block, or stopping to pedal after the end of the session, releases the trainer by simulating a flat road
   (control point `0x11`, 0% grade), with Stop as the fallback. Stop alone had no effect on
   the D100; the flat road works (both tried 2026-12-22): power follows speed within 1-2 s, and a new ERG target takes over again without a new control request.

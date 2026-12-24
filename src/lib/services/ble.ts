@@ -127,6 +127,8 @@ async function controlPoint(service: BluetoothRemoteGATTService): Promise<Contro
 }
 
 export class BleDevices implements DeviceService {
+  /** A lost device is called back without a limit during a ride. */
+  riding = false;
   readonly #links = new Map<DeviceRole, DeviceLink>();
   #erg: ErgWriter | null = null;
   #targetW: number | null = null;
@@ -145,6 +147,7 @@ export class BleDevices implements DeviceService {
         if (role === 'trainer' && status !== 'connected') this.#closeErg();
         this.listener.onStatus(role, { status, name, error });
       },
+      () => this.riding,
     );
     this.#links.set(role, link);
     link.open();

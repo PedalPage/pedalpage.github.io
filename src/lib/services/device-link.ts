@@ -1,4 +1,5 @@
-// Keeps one Bluetooth device connected: retries forever until closed, without the picker.
+// Keeps one Bluetooth device connected, without the picker. A lost device is given up on
+// after a few attempts, but never during a ride.
 import { eventLog } from './event-log';
 import type { LinkStatus } from './types';
 
@@ -8,6 +9,7 @@ export class UnsupportedDeviceError extends Error {
 }
 
 const RETRY_MS = 3000;
+const MAX_ATTEMPTS = 5;
 
 export class DeviceLink {
   readonly #gatt: BluetoothRemoteGATTServer;
@@ -19,6 +21,7 @@ export class DeviceLink {
     private readonly device: BluetoothDevice,
     private readonly setup: (gatt: BluetoothRemoteGATTServer) => Promise<void>,
     private readonly onStatus: (status: LinkStatus, error?: string) => void,
+    private readonly isRiding: () => boolean,
   ) {
     if (!device.gatt) throw new UnsupportedDeviceError('The device has no GATT server.');
     this.#gatt = device.gatt;
@@ -52,6 +55,7 @@ export class DeviceLink {
 
   async #run(status: LinkStatus): Promise<void> {
     this.onStatus(status);
+    let failed = 0;
     while (!this.#closed) {
       try {
         await this.#gatt.connect();
@@ -67,6 +71,10 @@ export class DeviceLink {
       }
       // Once closed, the same device may already belong to a new link: leave it alone.
       if (this.#closed) return;
+      failed = this.isRiding() ? 0 : failed + 1;
+      if (status === 'reconnecting' && failed >= MAX_ATTEMPTS) {
+        return this.close('The connection was lost. Wake the device up and connect it again.');
+      }
       this.#gatt.disconnect();
       await new Promise((resolve) => setTimeout(resolve, RETRY_MS));
     }

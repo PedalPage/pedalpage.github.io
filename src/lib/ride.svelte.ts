@@ -153,6 +153,7 @@ class CurrentRide {
   #begin(plan: RidePlan): void {
     this.close();
     devices.setLogging(true);
+    devices.setRiding(true);
     prepareSound();
     this.#ride = new Ride(plan, {
       store: rideStore,
@@ -182,6 +183,7 @@ class CurrentRide {
     this.#cleanup = () => {
       stopTicker();
       releaseScreen();
+      devices.setRiding(false);
       window.removeEventListener('beforeunload', warnBeforeLeaving);
     };
     this.#update();
