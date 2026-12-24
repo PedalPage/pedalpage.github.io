@@ -111,7 +111,10 @@ but not putting the SDK's code under a copyleft license. PedalPage has its own s
   3 s with **no attempt limit** while the session runs, and also when the first connect
   fails (sleeping sensors refuse it). Without a ride a lost device is given up on after 5 failed
   attempts, and the rider connects it again. Treat 2 failed ERG writes in a row as "link is down".
-- A free block, or stopping to pedal after the end of the session, releases the trainer by simulating a flat road
+- A free block simulates a road with the rider's slope (`core/session/slope.ts`), the virtual gears of
+  a bike with one cog. Measured on the D100 (2026-12-24): W = 3.1 v + 680 v × slope + 0.24 v³ (v in
+  m/s, slope as a fraction), so a 0.2% step is about 16 W at 42 km/h.
+- Stopping to pedal after the end of the session releases the trainer by simulating a flat road
   (control point `0x11`, 0% grade), with Stop as the fallback. Stop alone had no effect on
   the D100; the flat road works (both tried 2026-12-22): power follows speed within 1-2 s, and a new ERG target takes over again without a new control request.
 - Diagnostic log (`services/event-log.ts`): turned on by every ride or at the devices page, shown there live,

@@ -1,8 +1,8 @@
-// Sends ERG targets over one trainer connection: one write at a time, latest target wins.
+// Sends ERG targets and slopes over one trainer connection: one write at a time, latest target wins.
 import {
   requestControl,
   setTargetPower,
-  simulateFlatRoad,
+  simulateRoad,
   stop,
   type ControlPointResult,
 } from '../core/ble/ftms';
@@ -15,6 +15,8 @@ const MAX_FAILURES = 2;
 
 export class ErgWriter {
   #target: number | null = null;
+  /** Slope of the simulated road in percent; never set together with a target. */
+  #slope: number | null = null;
   #dirty = false;
   #busy = false;
   #hasControl = false;
@@ -32,8 +34,15 @@ export class ErgWriter {
   }
 
   setTarget(watts: number | null): void {
-    if (watts === this.#target) return;
+    if (watts === this.#target && this.#slope === null) return;
     this.#target = watts;
+    this.#slope = null;
+    this.#request();
+  }
+
+  setSlope(percent: number): void {
+    this.#target = null;
+    this.#slope = percent;
     this.#request();
   }
 
@@ -65,7 +74,7 @@ export class ErgWriter {
   }
 
   async #send(): Promise<void> {
-    if (this.#target !== null && !this.#hasControl) {
+    if ((this.#target ?? this.#slope) !== null && !this.#hasControl) {
       this.#hasControl = (await this.command(requestControl())) === 'success';
     }
     // Read the target only now: it may have changed while control was requested.
@@ -76,7 +85,7 @@ export class ErgWriter {
       if (result === 'control-not-permitted') this.#hasControl = false;
     } else if (this.#hasControl) {
       // Stop alone does not lift the ERG load on the D100, so it is only the fallback.
-      if ((await this.command(simulateFlatRoad())) === 'success') return;
+      if ((await this.command(simulateRoad(this.#slope ?? 0))) === 'success') return;
       await this.command(stop());
       this.#hasControl = false;
     }

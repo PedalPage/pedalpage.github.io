@@ -1,8 +1,10 @@
 <script lang="ts">
   import type { BlockDeltas } from '#lib/core/session/adjustments';
+  import { formatSlope } from '#lib/core/session/slope';
   import { blockName, formatDuration, formatTarget } from '#lib/core/workout/describe';
   import type { FlatBlock } from '#lib/core/workout/workout';
   import { ride, type RideView } from '#lib/ride.svelte';
+  import { settings } from '#lib/settings.svelte';
 
   let { view, block }: { view: RideView; block: FlatBlock } = $props();
 
@@ -37,7 +39,15 @@
 {/snippet}
 
 {#if block.powerStart === null}
-  <span class="free">{blockName(block)}</span>
+  <span class="stepper slope" title="Slope of the simulated road, the same in every free block">
+    <button aria-label="{blockName(block)}: easier slope" onclick={() => settings.tilt(-1)}>
+      −
+    </button>
+    <span>{formatSlope(settings.rideOptions.slope)}</span>
+    <button aria-label="{blockName(block)}: harder slope" onclick={() => settings.tilt(1)}>
+      +
+    </button>
+  </span>
 {:else}
   {@render stepper('power', formatTarget(block, view.ftpW), 1, 'W', view.powerDeltas)}
 {/if}
@@ -47,10 +57,6 @@
 </span>
 
 <style>
-  .free {
-    flex: 1;
-  }
-
   .stepper {
     display: flex;
     flex: none;
@@ -102,7 +108,6 @@
 
   /* Narrow windows on a computer: two lines, like on a phone. */
   @container (max-width: 360px) {
-    .free,
     .cadence {
       flex: 1 1 30%;
       text-align: left;
@@ -135,7 +140,6 @@
 
     /* The steppers go to the second line, the rest shares the first one. */
     @container (max-width: 480px) {
-      .free,
       .cadence {
         flex: 1 1 30%;
         text-align: left;

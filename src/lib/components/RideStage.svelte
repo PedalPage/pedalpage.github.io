@@ -3,15 +3,18 @@
   import RideNumbers from '#lib/components/RideNumbers.svelte';
   import RideNotices from '#lib/components/RideNotices.svelte';
   import RideTotals from '#lib/components/RideTotals.svelte';
+  import { formatSlope } from '#lib/core/session/slope';
   import { blockName, formatDuration, formatTargets } from '#lib/core/workout/describe';
   import type { FlatBlock } from '#lib/core/workout/workout';
   import { floatingRide } from '#lib/floating.svelte';
   import { ride, rideMessage, type RideView } from '#lib/ride.svelte';
   import { floatingSupported } from '#lib/services/floating-window';
+  import { settings } from '#lib/settings.svelte';
 
   let { view, block }: { view: RideView; block: FlatBlock } = $props();
 
   const armed = $derived(view.state.status === 'armed');
+  const free = $derived(block.powerStart === null);
   const next = $derived(view.blocks[block.index + 1]);
 </script>
 
@@ -19,11 +22,20 @@
   <RideNumbers {view} />
   <div class="block">
     <h2>{blockName(block)}</h2>
-    <p class="countdown">
-      {formatDuration(block.startS + block.durationS - view.state.positionS)}
-    </p>
+    <div class={{ free }}>
+      <p class="countdown">
+        {formatDuration(block.startS + block.durationS - view.state.positionS)}
+      </p>
+      {#if free}
+        <div class="slope">
+          <button aria-label="Easier slope" onclick={() => settings.tilt(-1)}>−</button>
+          <p>Slope <strong>{formatSlope(settings.rideOptions.slope)}</strong></p>
+          <button aria-label="Harder slope" onclick={() => settings.tilt(1)}>+</button>
+        </div>
+      {/if}
+    </div>
     <p class="muted">
-      {#if block.powerStart === null}
+      {#if free}
         {formatDuration(view.state.positionS - block.startS)} ridden.
       {/if}
       {#if next}
@@ -88,6 +100,36 @@
     line-height: 1.05;
   }
 
+  .slope {
+    --size: clamp(56px, min(16cqw, 15cqh), 96px);
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    margin: 4px 0 8px;
+    font-size: 20px;
+  }
+
+  /* As wide as the longest value, so the buttons stay in place. */
+  .slope strong {
+    display: block;
+    min-width: 3.4em;
+    font-size: calc(var(--size) * 0.6);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  /* Big enough to hit while riding. */
+  .slope button {
+    flex: none;
+    width: calc(var(--size) * 1.25);
+    height: var(--size);
+    padding: 0;
+    font-size: calc(var(--size) * 0.6);
+    line-height: 1;
+    touch-action: manipulation;
+  }
+
   .muted {
     color: var(--muted);
   }
@@ -113,6 +155,26 @@
   .controls > button {
     min-height: 48px;
     padding: 0 20px;
+  }
+
+  /* Too low for the big time above the slope: a smaller one, or side by side if they fit. */
+  @container (max-height: 510px) {
+    .free .countdown {
+      font-size: 48px;
+    }
+  }
+
+  @container (max-height: 510px) and (min-width: 500px) {
+    .free {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .free .countdown {
+      font-size: 72px;
+    }
   }
 
   @media (max-width: 980px), (max-height: 500px) {
@@ -166,6 +228,11 @@
 
     .countdown {
       font-size: 60px;
+    }
+
+    .slope {
+      --size: 56px;
+      font-size: 16px;
     }
   }
 </style>

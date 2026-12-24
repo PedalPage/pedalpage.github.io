@@ -71,6 +71,26 @@ describe('ErgWriter', () => {
     expect(writes).toEqual([CONTROL, power(200), FLAT_ROAD, STOP, CONTROL, power(210)]);
   });
 
+  it('asks for control, then sets a slope; a release makes the road flat again', async () => {
+    const { erg, writes } = setup();
+    erg.setSlope(-1.5);
+    await settle();
+    erg.setTarget(null);
+    await settle();
+    expect(writes).toEqual([CONTROL, [0x11, 0, 0, 0x6a, 0xff, 40, 51], FLAT_ROAD]);
+  });
+
+  it('a slope ends the ERG target, and a target ends the slope', async () => {
+    const { erg, writes } = setup();
+    erg.setTarget(200);
+    await settle();
+    erg.setSlope(3);
+    await vi.advanceTimersByTimeAsync(20_000);
+    erg.setTarget(200);
+    await settle();
+    expect(writes).toEqual([CONTROL, power(200), [0x11, 0, 0, 0x2c, 0x01, 40, 51], power(200)]);
+  });
+
   it('writes nothing when released before any target', async () => {
     const { erg, writes } = setup();
     erg.setTarget(null);

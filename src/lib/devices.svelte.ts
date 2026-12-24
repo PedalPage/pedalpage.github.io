@@ -103,6 +103,11 @@ class Devices {
     eventLog.log('app', watts === null ? 'ERG released' : `ERG target ${watts} W`);
     this.#service.setTarget(watts);
   }
+
+  setSlope(percent: number): void {
+    eventLog.log('app', `slope ${percent}%`);
+    this.#service.setSlope(percent);
+  }
 }
 
 export const devices = new Devices();

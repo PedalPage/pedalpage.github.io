@@ -1,17 +1,25 @@
 <script lang="ts">
   import DeviceCard from '#lib/components/DeviceCard.svelte';
   import LogPanel from '#lib/components/LogPanel.svelte';
+  import { formatSlope } from '#lib/core/session/slope';
   import { devices } from '#lib/devices.svelte';
+  import { settings } from '#lib/settings.svelte';
   import { setSimulator, simulated } from '#lib/simulator';
 
   const supported = simulated || 'bluetooth' in navigator;
   const { trainer, hrm, cadence } = $derived(devices.state);
 
   let targetW = $state(100);
+  const slope = $derived(settings.rideOptions.slope);
 
   function setTarget(e: SubmitEvent) {
     e.preventDefault();
     devices.setTarget(targetW);
+  }
+
+  function tilt(steps: number) {
+    void settings.tilt(steps);
+    devices.setSlope(slope);
   }
 </script>
 
@@ -44,6 +52,13 @@
         <button>Set</button>
         <button type="button" onclick={() => devices.setTarget(null)}>Release</button>
       </form>
+      <p class="slope">
+        Free ride slope
+        <button aria-label="Easier slope" onclick={() => tilt(-1)}>−</button>
+        <output>{formatSlope(slope)}</output>
+        <button aria-label="Harder slope" onclick={() => tilt(1)}>+</button>
+        <button onclick={() => devices.setSlope(slope)}>Set</button>
+      </p>
     </DeviceCard>
     <DeviceCard
       role="hrm"
@@ -70,11 +85,19 @@
     align-items: start;
   }
 
-  form {
-    margin-bottom: 12px;
+  form,
+  .slope {
+    margin: 0 0 12px;
   }
 
   input {
     width: 5em;
+  }
+
+  output {
+    display: inline-block;
+    min-width: 4em;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
   }
 </style>

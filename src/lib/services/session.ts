@@ -59,12 +59,14 @@ export interface RidePlan {
 export interface RideDeps {
   store: PedalStore;
   setTarget: (watts: number | null) => void;
+  /** Simulated road for the free blocks. */
+  setSlope: (percent: number) => void;
   /** The finished ride is completely in storage. */
   onSaved: (id: number) => void;
   onError: (e: unknown) => void;
   onCue: (cue: Cue) => void;
   /** Asked every second, so the settings can change during the ride. */
-  options: () => { cadenceGuard: boolean; drinkEveryS: number | null };
+  options: () => { cadenceGuard: boolean; drinkEveryS: number | null; slope: number };
 }
 
 const SAVE_EVERY_S = 10;
@@ -86,6 +88,8 @@ export class Ride {
   /** True once the ride is over and the trainer is released: no more ticks needed. */
   released = false;
   #targetW: number | null = null;
+  /** Set only while a free block has the trainer. */
+  #slope: number | null = null;
   #id: number | undefined;
   #startedAt = 0;
   #lastT: number | null = null;
@@ -106,7 +110,7 @@ export class Ride {
     this.stats = blockStatsOf(resume?.samples ?? []);
     resume?.samples.forEach((s) => this.#draw(s));
     this.#id = resume?.id;
-    this.#setTarget(this.#ergTargetW());
+    this.#setLoad();
   }
 
   get targetW(): number | null {
@@ -251,7 +255,7 @@ export class Ride {
 
   #follow(before: SessionState, saveDue: boolean): void {
     if (this.state.status !== 'finished') {
-      this.#setTarget(this.#ergTargetW());
+      this.#setLoad();
     } else if (before.status === 'armed') {
       this.#release(); // stopped before the first pedal stroke
     }
@@ -303,9 +307,20 @@ export class Ride {
     this.deps.onSaved(id);
   }
 
+  #setLoad(): void {
+    const targetW = this.#ergTargetW();
+    if (targetW !== null) return this.#setTarget(targetW);
+    const { slope } = this.deps.options();
+    if (slope === this.#slope) return;
+    this.#targetW = null;
+    this.#slope = slope;
+    this.deps.setSlope(slope);
+  }
+
   #setTarget(watts: number | null): void {
-    if (watts === this.#targetW) return;
+    if (watts === this.#targetW && this.#slope === null) return;
     this.#targetW = watts;
+    this.#slope = null;
     this.deps.setTarget(watts);
   }
 

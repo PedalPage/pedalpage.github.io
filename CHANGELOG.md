@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Free blocks have a slope with − and + buttons, big ones under the time, for bikes without gears. The app remembers it, and
+  it can be tried on the devices page.
 - After a ride, the app stops calling back a device that went to sleep. During a ride it still
   tries without a limit.
 - The guide tells how to get a workout: samples, an AI prompt, libraries and editors. The ride page

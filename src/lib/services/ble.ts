@@ -132,6 +132,7 @@ export class BleDevices implements DeviceService {
   readonly #links = new Map<DeviceRole, DeviceLink>();
   #erg: ErgWriter | null = null;
   #targetW: number | null = null;
+  #slope: number | null = null;
 
   constructor(private readonly listener: DeviceListener) {}
 
@@ -160,7 +161,14 @@ export class BleDevices implements DeviceService {
 
   setTarget(watts: number | null): void {
     this.#targetW = watts;
+    this.#slope = null;
     this.#erg?.setTarget(watts);
+  }
+
+  setSlope(percent: number): void {
+    this.#targetW = null;
+    this.#slope = percent;
+    this.#erg?.setSlope(percent);
   }
 
   #closeErg(): void {
@@ -187,7 +195,8 @@ export class BleDevices implements DeviceService {
     await logTrainerDetails(service);
     const command = await controlPoint(service);
     this.#erg = new ErgWriter(command, () => this.#links.get('trainer')?.drop());
-    this.#erg.setTarget(this.#targetW);
+    if (this.#slope === null) this.#erg.setTarget(this.#targetW);
+    else this.#erg.setSlope(this.#slope);
   }
 
   async #setupHrm(gatt: BluetoothRemoteGATTServer): Promise<void> {

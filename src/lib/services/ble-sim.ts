@@ -10,6 +10,7 @@ const NAMES: Record<DeviceRole, string> = {
 
 const CONNECT_MS = 500;
 const FREE_RIDE_W = 120;
+const W_PER_SLOPE_PERCENT = 40;
 export const DEFAULT_CADENCE = 88;
 
 const around = (value: number, spread: number) =>
@@ -24,6 +25,7 @@ export class SimDevices implements DeviceService {
   /** Added to the heart rate the power would give. */
   extraBpm = 0;
   #targetW: number | null = null;
+  #slope = 0;
   #powerW = 0;
   #hrBpm = 90;
 
@@ -53,6 +55,12 @@ export class SimDevices implements DeviceService {
 
   setTarget(watts: number | null): void {
     this.#targetW = watts;
+    this.#slope = 0;
+  }
+
+  setSlope(percent: number): void {
+    this.#targetW = null;
+    this.#slope = percent;
   }
 
   #connectAfter(role: DeviceRole, ms: number): void {
@@ -77,7 +85,8 @@ export class SimDevices implements DeviceService {
       this.#hrBpm += (90 + this.#powerW * 0.3 - this.#hrBpm) * 0.03;
       return { hrBpm: around(this.#hrBpm, 1) + this.extraBpm };
     }
-    const aimW = this.pedaling ? (this.#targetW ?? FREE_RIDE_W) : 0;
+    const freeW = Math.max(0, FREE_RIDE_W + this.#slope * W_PER_SLOPE_PERCENT);
+    const aimW = this.pedaling ? (this.#targetW ?? freeW) : 0;
     this.#powerW += (aimW - this.#powerW) * 0.4;
     // No trainer cadence, like the real one (see docs/plan.md, Spike findings).
     return {

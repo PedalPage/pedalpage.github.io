@@ -158,12 +158,14 @@ class CurrentRide {
     this.#ride = new Ride(plan, {
       store: rideStore,
       setTarget: (watts) => devices.setTarget(watts),
+      setSlope: (percent) => devices.setSlope(percent),
       onCue: (cue) => {
         if (settings.rideOptions.sound) playCue(cue, settings.rideOptions);
       },
       options: () => ({
         cadenceGuard: settings.rideOptions.cadenceGuard,
         drinkEveryS: drinkEveryS(),
+        slope: settings.rideOptions.slope,
       }),
       onSaved: (id) => void this.#loadSaved(id),
       onError: (e) => {

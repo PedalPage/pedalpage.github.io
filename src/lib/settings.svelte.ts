@@ -2,6 +2,7 @@
 import { parseBackup } from './core/backup';
 import { DISCLAIMER_VERSION } from './core/disclaimer';
 import { DEFAULT_SOUND_SET } from './core/sound-sets';
+import { nudgeSlope } from './core/session/slope';
 import { DEFAULT_THEME, type ThemeId } from './core/theme';
 import { download } from './services/files';
 import { PedalStore, type RideOptions } from './services/store';
@@ -19,6 +20,7 @@ const DEFAULT_OPTIONS: RideOptions = {
   drink: true,
   drinkEveryMin: 15,
   cadenceGuard: true,
+  slope: 0,
 };
 
 class AppSettings {
@@ -47,6 +49,11 @@ class AppSettings {
   async setRideOptions(changes: Partial<RideOptions>): Promise<void> {
     this.rideOptions = { ...this.rideOptions, ...changes };
     await store.updateSettings({ rideOptions: this.rideOptions });
+  }
+
+  /** Changes the slope of the free blocks; more steps are harder. */
+  tilt(steps: number): Promise<void> {
+    return this.setRideOptions({ slope: nudgeSlope(this.rideOptions.slope, steps) });
   }
 
   async setTheme(theme: ThemeId): Promise<void> {

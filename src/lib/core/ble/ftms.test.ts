@@ -5,7 +5,7 @@ import {
   parseIndoorBikeData,
   requestControl,
   setTargetPower,
-  simulateFlatRoad,
+  simulateRoad,
   stop,
 } from './ftms';
 import { dv } from './test-utils';
@@ -125,7 +125,12 @@ describe('control point commands', () => {
   });
 
   it('encodes a flat road: no wind, 0% grade, Crr 0.004, Cw 0.51 kg/m', () => {
-    expect(bytes(simulateFlatRoad())).toEqual([0x11, 0, 0, 0, 0, 40, 51]);
+    expect(bytes(simulateRoad(0))).toEqual([0x11, 0, 0, 0, 0, 40, 51]);
+  });
+
+  it('encodes the slope as signed little-endian 0.01%', () => {
+    expect(bytes(simulateRoad(3))).toEqual([0x11, 0, 0, 0x2c, 0x01, 40, 51]);
+    expect(bytes(simulateRoad(-1.5))).toEqual([0x11, 0, 0, 0x6a, 0xff, 40, 51]);
   });
 });
 

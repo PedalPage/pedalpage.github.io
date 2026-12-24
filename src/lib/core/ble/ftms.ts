@@ -88,11 +88,12 @@ export function stop(): Uint8Array {
 }
 
 /**
- * Simulated flat road without wind, which ends ERG: resistance follows speed again.
- * Fields: wind s16, grade s16, rolling resistance u8 (0.0001), wind resistance u8 (0.01 kg/m).
+ * Simulated road without wind, which ends ERG: resistance follows speed and slope.
+ * Fields: wind s16, grade s16 (0.01%), rolling resistance u8 (0.0001), wind resistance u8 (0.01 kg/m).
  */
-export function simulateFlatRoad(): Uint8Array {
-  return Uint8Array.of(OP_SET_SIMULATION, 0, 0, 0, 0, 40, 51);
+export function simulateRoad(slopePercent: number): Uint8Array {
+  const grade = Math.round(slopePercent * 100);
+  return Uint8Array.of(OP_SET_SIMULATION, 0, 0, grade & 0xff, (grade >> 8) & 0xff, 40, 51);
 }
 
 export type ControlPointResult =

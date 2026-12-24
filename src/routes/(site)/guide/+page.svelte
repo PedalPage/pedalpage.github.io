@@ -160,6 +160,11 @@
         <strong>Too hard or too easy?</strong> The − and + buttons change the watts and the length of
         a block, also of one that is still to come.
       </li>
+      <li>
+        <strong>Free blocks</strong> have no target watts: the trainer simulates a road, and you set the
+        load with your cadence and gears. No gears on your bike? Change the slope of the road with − and
+        +. The app remembers it, and you can try it before on Devices.
+      </li>
       <li><strong>Previous and Next</strong> jump between the blocks.</li>
       <li>
         <strong>Floating window</strong> keeps the numbers on top of a video or another program. It is

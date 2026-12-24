@@ -116,6 +116,20 @@ describe('BleDevices', () => {
     expect(control.writes).toEqual([...first, ...first]);
   });
 
+  it('sets the slope again after a reconnect', async () => {
+    const { device, control } = trainer();
+    const { devices } = setup(async () => device);
+    await devices.connect('trainer');
+    await settle();
+    devices.setSlope(3);
+    await settle();
+    const first = [[0x00], [0x11, 0, 0, 0x2c, 0x01, 40, 51]];
+    expect(control.writes).toEqual(first);
+    device.gatt.disconnect();
+    await settle();
+    expect(control.writes).toEqual([...first, ...first]);
+  });
+
   it('reconnects a trainer that stops answering ERG writes', async () => {
     const { device, control } = trainer();
     const { devices, statuses } = setup(async () => device);

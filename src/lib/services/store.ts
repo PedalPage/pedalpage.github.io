@@ -17,6 +17,8 @@ export interface RideOptions {
   drink: boolean;
   drinkEveryMin: number;
   cadenceGuard: boolean;
+  /** Of the simulated road in free blocks, in percent. */
+  slope: number;
 }
 
 export interface Settings {

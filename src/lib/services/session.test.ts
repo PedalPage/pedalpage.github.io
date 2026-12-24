@@ -35,17 +35,19 @@ afterEach(() => store.destroy());
 
 function start(
   resume?: RidePlan['resume'],
-  options = { cadenceGuard: true, drinkEveryS: null as number | null },
+  options = { cadenceGuard: true, drinkEveryS: null as number | null, slope: 0 },
+  plan = workout,
 ) {
   const cues: string[] = [];
-  const targets: (number | null)[] = [];
+  const targets: (number | string | null)[] = [];
   const onSaved = vi.fn();
   const onError = vi.fn();
   const ride = new Ride(
-    { workout, ftpW: 200, resume },
+    { workout: plan, ftpW: 200, resume },
     {
       store,
       setTarget: (w) => targets.push(w),
+      setSlope: (percent) => targets.push(`${percent}%`),
       onSaved,
       onError,
       onCue: (cue) => cues.push(cue),
@@ -69,6 +71,36 @@ describe('Ride', () => {
     await ride.save();
     expect(targets).toEqual([100]);
     expect(await store.sessions()).toEqual([]);
+  });
+
+  it('rides a free block on the chosen slope, also when it changes, then goes back to ERG', () => {
+    const options = { cadenceGuard: true, drinkEveryS: null, slope: -2.4 };
+    const { targets, tick } = start(undefined, options, {
+      ...workout,
+      segments: [
+        { type: 'steady', durationS: 5, power: 0.5 },
+        { type: 'free', durationS: 10, maxEffort: false },
+        { type: 'steady', durationS: 5, power: 0.5 },
+      ],
+    });
+    tick(8);
+    expect(targets).toEqual([100, '-2.4%']);
+    options.slope = -2.2;
+    tick(8);
+    expect(targets).toEqual([100, '-2.4%', '-2.2%', 100]);
+  });
+
+  it('releases the trainer after a free block at the end', () => {
+    const options = { cadenceGuard: true, drinkEveryS: null, slope: 1 };
+    const { ride, targets, tick } = start(undefined, options, {
+      ...workout,
+      segments: [{ type: 'free', durationS: 5, maxEffort: false }],
+    });
+    tick(8);
+    expect(targets).toEqual(['1%']);
+    tick(1, resting);
+    expect(targets).toEqual(['1%', null]);
+    expect(ride.released).toBe(true);
   });
 
   it('saves by itself every 10 ridden seconds, so a crash loses little', async () => {
@@ -209,7 +241,11 @@ describe('Ride', () => {
   });
 
   it('keeps the target at low cadence when the guard is off', () => {
-    const { targets, tick } = start(undefined, { cadenceGuard: false, drinkEveryS: null });
+    const { targets, tick } = start(undefined, {
+      cadenceGuard: false,
+      drinkEveryS: null,
+      slope: 0,
+    });
     tick(14, { ...riding, cadenceRpm: 50 });
     expect(targets).toEqual([100]);
   });
@@ -236,7 +272,7 @@ describe('Ride', () => {
   });
 
   it('gives a sign before and at a block change, and to drink', () => {
-    const { cues, tick } = start(undefined, { cadenceGuard: true, drinkEveryS: 5 });
+    const { cues, tick } = start(undefined, { cadenceGuard: true, drinkEveryS: 5, slope: 0 });
     tick(16);
     expect(cues).toEqual([
       'drink',

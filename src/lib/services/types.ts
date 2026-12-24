@@ -30,4 +30,6 @@ export interface DeviceService {
   disconnect(role: DeviceRole): void;
   /** ERG target, kept across reconnects; null releases the trainer. */
   setTarget(watts: number | null): void;
+  /** Simulated road in place of ERG, kept across reconnects until the next `setTarget`. */
+  setSlope(percent: number): void;
 }
