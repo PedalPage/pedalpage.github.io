@@ -13,6 +13,13 @@
   // Only the first look skips the devices: the rider may want to connect more than the trainer.
   let step = $state(devices.state.trainer.status === 'connected' ? 2 : 1);
 
+  /** What the ride still needs; empty when it can start. */
+  const missing = $derived.by(() => {
+    if (!connected) return 'The trainer is not connected. Go back to connect it.';
+    if (settings.ftpW === undefined) return 'Enter your FTP above and save it.';
+    return openedWorkout.current ? '' : 'Choose a workout file.';
+  });
+
   function start() {
     const { ftpW } = settings;
     if (ftpW === undefined) return;
@@ -48,14 +55,8 @@
     <WorkoutPicker />
     <div class="buttons">
       <button onclick={() => (step = 1)}>Back</button>
-      <button
-        class="main"
-        disabled={!connected || !openedWorkout.current || settings.ftpW === undefined}
-        onclick={start}
-      >
-        Start ride
-      </button>
-      {#if !connected}<span>The trainer is not connected. Go back to connect it.</span>{/if}
+      <button class="main" disabled={missing !== ''} onclick={start}> Start ride </button>
+      {#if missing}<span>{missing}</span>{/if}
     </div>
   {/if}
 {/if}

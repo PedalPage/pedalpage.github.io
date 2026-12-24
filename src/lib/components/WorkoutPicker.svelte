@@ -43,6 +43,16 @@
   <p class="error" role="alert">{openedWorkout.error}</p>
 {/if}
 
+{#if settings.loaded && settings.ftpW === undefined}
+  <form onsubmit={saveFtp}>
+    <label>
+      Your FTP, the targets depend on it
+      <input type="number" min="50" max="600" step="1" required bind:value={newFtpW} /> W
+    </label>
+    <button>Save</button>
+  </form>
+{/if}
+
 {#if workout}
   <section aria-label="Workout">
     <h2>{workout.name} <small>{formatDuration(totalDurationS(blocks))}</small></h2>
@@ -71,16 +81,6 @@
     No workout yet?
     <a href={resolve('/(site)/guide#workouts')} target="_blank">How to get one</a>
   </p>
-{/if}
-
-{#if settings.loaded && settings.ftpW === undefined}
-  <form onsubmit={saveFtp}>
-    <label>
-      Your FTP, the targets depend on it
-      <input type="number" min="50" max="600" step="1" required bind:value={newFtpW} /> W
-    </label>
-    <button>Save</button>
-  </form>
 {/if}
 
 <style>
@@ -137,7 +137,7 @@
   }
 
   form {
-    margin-top: 16px;
+    margin-bottom: 16px;
   }
 
   input[type='number'] {
