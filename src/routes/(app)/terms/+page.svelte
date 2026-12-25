@@ -1,5 +1,6 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
+  import ContactEmail from '#lib/components/ContactEmail.svelte';
   import Disclaimer from '#lib/components/Disclaimer.svelte';
   import { ISSUES_URL, SOURCE_URL } from '#lib/links';
 </script>
@@ -47,6 +48,7 @@
 
   <p>
     See also the <a href={resolve('/(app)/privacy')}>privacy policy</a>. Questions:
-    <a href={ISSUES_URL} rel="external">issues on GitHub</a>.
+    <a href={ISSUES_URL} rel="external">issues on GitHub</a>, or by email.
   </p>
+  <p><ContactEmail /></p>
 </div>

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
+  import ContactEmail from '#lib/components/ContactEmail.svelte';
   import PageMeta from '#lib/components/PageMeta.svelte';
   import Screenshot from '#lib/components/Screenshot.svelte';
   import WorkoutPrompt from '#lib/components/WorkoutPrompt.svelte';
@@ -272,6 +273,7 @@
         <a href={ISSUES_URL} rel="external">describe the problem on GitHub</a>. What you write there
         is public, and the log contains your heart rate, so attach it only if that is fine with you.
       </dd>
+      <dd>Without a GitHub account, write an email: <ContactEmail /></dd>
     </dl>
   </article>
 </div>

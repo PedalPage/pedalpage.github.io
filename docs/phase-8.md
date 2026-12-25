@@ -48,8 +48,8 @@ should be served from the root (a repo named `<organization>.github.io`), the wo
   (Apache-2.0), Barlow font (OFL-1.1). Their license texts are in
   `static/licenses`.
 - **Privacy and terms pages (done)**, linked from the footer. The privacy policy describes the
-  visitor counter: change them together. Open: whether a contact other
-  than the public GitHub issues is needed.
+  visitor counter: change them together. Besides the public GitHub issues there is an email
+  address (decided 2026-12-25), shown on request only, against spam (`ContactEmail.svelte`).
 - **Installable, offline app (done)**, with a notice of updates that never reloads during a ride.
   Every address of the app gets the stored app page. The landing page comes from the host, and
   from the stored copy only without internet.

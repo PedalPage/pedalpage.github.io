@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ContactEmail from '#lib/components/ContactEmail.svelte';
   import { ISSUES_URL } from '#lib/links';
 </script>
 
@@ -6,7 +7,7 @@
 
 <div class="text">
   <h1>Privacy policy</h1>
-  <p>In effect from 23 December 2026.</p>
+  <p>In effect from 25 December 2026.</p>
   <p>
     <strong>Your rides stay on your device.</strong> PedalPage has no account and no server that receives
     your data. We cannot see your rides, your heart rate or your settings.
@@ -70,4 +71,9 @@
     <a href={ISSUES_URL} rel="external">issues on GitHub</a>. They are public, so leave out personal
     and health data.
   </p>
+  <p>
+    You can also write an email. It arrives in a Gmail mailbox, so Google handles it too. Your
+    address and message are used only to answer you.
+  </p>
+  <p><ContactEmail /></p>
 </div>
