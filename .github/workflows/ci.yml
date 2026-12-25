@@ -22,6 +22,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # A push to main goes live; the base is what was there before it.
+      - name: New version and changelog entry
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE"
+          bash scripts/check_release.sh "$BASE"
+
       # Version comes from package.json "packageManager".
       - name: Setup pnpm
         uses: pnpm/action-setup@v4

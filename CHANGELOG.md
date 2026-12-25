@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.1
+
+- The privacy, terms and guide pages have an email address for those without a GitHub account.
+- A release now needs a new version and an entry here, checked by CI.
+
 ## 0.10.0
 
 - The ride page leads to a ride in two steps: connect the devices, then choose the workout, see what

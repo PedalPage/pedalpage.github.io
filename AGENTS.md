@@ -37,6 +37,7 @@ Browser-only SvelteKit 5 (runes) app, `adapter-static`, no server. See `docs/pla
 
 - **Every push to `main` goes live** (CI publishes it to GitHub Pages), so each push needs a higher
   `version` in `package.json` and an entry for that version in `CHANGELOG.md`.
+- CI stops the release without them. Run `bash scripts/check_release.sh` before a push.
 - Patch for fixes and texts, minor for new features. No "Unreleased" section on `main`.
 
 ## Code style
