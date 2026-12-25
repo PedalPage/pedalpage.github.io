@@ -1,5 +1,6 @@
 <script lang="ts">
   import DeviceCards from '#lib/components/DeviceCards.svelte';
+  import DisclaimerGate from '#lib/components/DisclaimerGate.svelte';
   import LogPanel from '#lib/components/LogPanel.svelte';
   import { formatSlope } from '#lib/core/session/slope';
   import { devices } from '#lib/devices.svelte';
@@ -22,7 +23,9 @@
 <svelte:head><title>Devices – PedalPage</title></svelte:head>
 
 <h1>Devices</h1>
-<DeviceCards {trainerExtras} />
+<DisclaimerGate>
+  <DeviceCards {trainerExtras} />
+</DisclaimerGate>
 <LogPanel />
 
 {#snippet trainerExtras()}

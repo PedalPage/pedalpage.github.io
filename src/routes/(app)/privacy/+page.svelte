@@ -73,7 +73,7 @@
   </p>
   <p>
     You can also write an email. It arrives in a Gmail mailbox, so Google handles it too. Your
-    address and message are used only to answer you.
+    address and message are used only to answer you and to improve PedalPage, and are not passed on.
   </p>
   <p><ContactEmail /></p>
 </div>

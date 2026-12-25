@@ -8,6 +8,10 @@
   alerts are training aids, not safety devices.
 </p>
 <p>
+  <strong>Workouts.</strong> Workouts, targets and slopes can be too hard for you, also those from others.
+  Choose what suits you, and stop pedaling whenever it feels wrong.
+</p>
+<p>
   <strong>Equipment.</strong> PedalPage changes the resistance of your trainer. The resistance can change
   suddenly, or stay on if the connection is lost. Check that your bike and trainer are in good condition
   and set up safely, and follow their manufacturers’ instructions. You are responsible for your equipment

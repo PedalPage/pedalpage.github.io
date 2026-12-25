@@ -9,7 +9,7 @@
 
 <div class="text">
   <h1>Terms of use</h1>
-  <p>In effect from 23 December 2026.</p>
+  <p>In effect from 25 December 2026.</p>
 
   <h2>What PedalPage is</h2>
   <p>

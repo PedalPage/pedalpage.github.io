@@ -2,13 +2,12 @@
   import { resolve } from '$app/paths';
   import { onMount } from 'svelte';
   import BackupReminder from '#lib/components/BackupReminder.svelte';
-  import Disclaimer from '#lib/components/Disclaimer.svelte';
+  import DisclaimerGate from '#lib/components/DisclaimerGate.svelte';
   import ReportHeader from '#lib/components/ReportHeader.svelte';
   import RidePanel from '#lib/components/RidePanel.svelte';
   import RideReport from '#lib/components/RideReport.svelte';
   import RideSetup from '#lib/components/RideSetup.svelte';
   import { ride } from '#lib/ride.svelte';
-  import { settings } from '#lib/settings.svelte';
 
   onMount(() => ride.checkUnfinished());
 
@@ -49,22 +48,10 @@
   {/if}
 {:else if view}
   <RidePanel {view} />
-{:else if !settings.disclaimerAccepted}
-  {#if settings.loaded}
-    <div class="text">
-      <h2>Before your first ride</h2>
-      <Disclaimer />
-      <p>
-        This is part of the <a href={resolve('/(app)/terms')}>terms of use</a>. Your data stays on
-        this device, see the <a href={resolve('/(app)/privacy')}>privacy policy</a>.
-      </p>
-      <button onclick={() => settings.acceptDisclaimer()}>
-        I understand, I ride at my own risk
-      </button>
-    </div>
-  {/if}
 {:else}
-  <RideSetup />
+  <DisclaimerGate>
+    <RideSetup />
+  </DisclaimerGate>
 {/if}
 
 <style>

@@ -101,7 +101,8 @@ health. Both companies have exceptions too. So the text says "to the extent the 
 
 ### Draft
 
-Own wording, not copied from either service. **Have a lawyer read it before the public release.**
+Own wording, not copied from either service. Reviewed again on 2026-12-25.
+Review it once more before PedalPage earns money or belongs to a company.
 
 > **Use PedalPage at your own risk.**
 >
@@ -110,6 +111,9 @@ Own wording, not copied from either service. **Have a lawyer read it before the 
 > for a long time. Stop at once and get help if you feel pain, dizziness, faintness or unusual
 > shortness of breath. PedalPage is not a medical device and gives no medical advice. Its heart
 > rate limits and alerts are training aids, not safety devices.
+>
+> **Workouts.** Workouts, targets and slopes can be too hard for you, also those from others.
+> Choose what suits you, and stop pedaling whenever it feels wrong.
 >
 > **Equipment.** PedalPage changes the resistance of your trainer. The resistance can change
 > suddenly, or stay on if the connection is lost. Check that your bike and trainer are in good
@@ -129,8 +133,9 @@ Own wording, not copied from either service. **Have a lawyer read it before the 
 ### Where to show it
 
 - In full on its own page, linked from the landing and About pages.
-- Before the first ride: a short version with an "I understand, I ride at my own risk" button,
-  stored in the browser and shown again when the text changes.
+- Before the first ride, and on the devices page, which can load the trainer too: the text with
+  an "I understand, I ride at my own risk" button, stored in the browser and shown again when the
+  text changes.
 - Open: a minimum age (MyWhoosh: 6, with parental consent under 18; Zwift: parental consent
   under 18).
 

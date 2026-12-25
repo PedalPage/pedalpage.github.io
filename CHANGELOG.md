@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.2
+
+- The devices page asks to accept the disclaimer too, as it can load the trainer.
+- The disclaimer also covers workouts that are too hard, so it has to be accepted again.
+- The privacy policy tells more exactly what happens to emails.
+
 ## 0.10.1
 
 - The privacy, terms and guide pages have an email address for those without a GitHub account.
