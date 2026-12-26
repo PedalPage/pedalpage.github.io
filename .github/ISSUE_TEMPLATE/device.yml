@@ -1,0 +1,23 @@
+name: My trainer works, or does not
+description: Helps others to know which trainers and sensors can be used
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Brand and model
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Browser and system
+      placeholder: Chrome 159, Android 16
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What works, and what does not?
+      description: Does it connect, show watts, hold the target of a workout, and follow the slope?
+    validations:
+      required: true

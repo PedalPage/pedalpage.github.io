@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Guide
+    url: https://pedalpage.github.io/guide
+    about: Pairing, first ride, Strava, backup and common problems.
+  - name: Write an email instead
+    url: https://pedalpage.github.io/privacy
+    about: The address is at the bottom of the privacy page.

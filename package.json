@@ -1,6 +1,6 @@
 {
   "name": "pedalpage",
-  "version": "0.10.2",
+  "version": "0.10.3",
   "private": true,
   "license": "AGPL-3.0-only",
   "description": "Browser-only indoor cycling trainer: Web Bluetooth, ERG workouts, .fit export",

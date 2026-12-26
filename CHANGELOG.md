@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.3
+
+- No change in the app. The README is for riders now, and GitHub has forms to report a problem or
+  whether a trainer works.
+
 ## 0.10.2
 
 - The devices page asks to accept the disclaimer too, as it can load the trainer.

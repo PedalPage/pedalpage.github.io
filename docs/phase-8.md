@@ -55,7 +55,8 @@ should be served from the root (a repo named `<organization>.github.io`), the wo
   from the stored copy only without internet.
 - **Backup reminder (done)** from 5 rides that are in no backup, on the history page and after a
   ride.
-- **Feedback.** GitHub issue template that asks for the downloaded log.
+- **Feedback (done).** GitHub issue forms for problems, asking for the downloaded log, and for
+  trainers that work or do not.
 - **Name check.** Is the domain free, is there a product or trademark with the same name?
 
 ## License

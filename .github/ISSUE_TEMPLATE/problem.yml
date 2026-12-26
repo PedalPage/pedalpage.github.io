@@ -1,0 +1,43 @@
+name: Something does not work
+description: A device does not connect, a ride goes wrong, or a page has a mistake
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public, so leave out personal data. The [guide](https://pedalpage.github.io/guide#problems) has answers to common problems.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of PedalPage
+      description: On the About page.
+      placeholder: 0.10.2
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Browser and system
+      placeholder: Chrome 159, Windows 11
+    validations:
+      required: true
+  - type: input
+    id: devices
+    attributes:
+      label: Trainer and sensors
+      description: Brand and model, if the problem is about them.
+      placeholder: Van Rysel D100
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        Before you reload the page, press "Download log" at the bottom of the Devices page and drop the file here.
+        The log contains your heart rate and the names of your devices, so attach it only if that is fine with you.
