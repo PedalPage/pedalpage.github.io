@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { restoreSession } from '../core/session/session';
 import type { Workout } from '../core/workout/workout';
-import { closeRide, Ride, type RideInput, type RidePlan } from './session';
+import { closeRide, Ride, type RideInput, type RidePlan } from './ride';
 import { PedalStore } from './store';
 
 const workout: Workout = {

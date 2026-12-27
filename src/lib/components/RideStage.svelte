@@ -3,19 +3,19 @@
   import RideNumbers from '#lib/components/RideNumbers.svelte';
   import RideNotices from '#lib/components/RideNotices.svelte';
   import RideTotals from '#lib/components/RideTotals.svelte';
-  import { formatSlope } from '#lib/core/session/slope';
+  import SlopeStepper from '#lib/components/SlopeStepper.svelte';
+  import { secondsLeft } from '#lib/core/session/session';
   import { blockName, formatDuration, formatTargets } from '#lib/core/workout/describe';
-  import type { FlatBlock } from '#lib/core/workout/workout';
+  import { hasTarget, type FlatBlock } from '#lib/core/workout/workout';
   import { devices } from '#lib/devices.svelte';
   import { floatingRide } from '#lib/floating.svelte';
   import { ride, rideMessage, type RideView } from '#lib/ride.svelte';
   import { floatingSupported } from '#lib/services/floating-window';
-  import { settings } from '#lib/settings.svelte';
 
   let { view, block }: { view: RideView; block: FlatBlock } = $props();
 
   const armed = $derived(view.state.status === 'armed');
-  const free = $derived(block.powerStart === null);
+  const free = $derived(!hasTarget(block));
   const trainer = $derived(devices.state.trainer);
   const next = $derived(view.blocks[block.index + 1]);
 </script>
@@ -26,14 +26,10 @@
     <h2>{blockName(block)}</h2>
     <div class={{ free }}>
       <p class="countdown">
-        {formatDuration(block.startS + block.durationS - view.state.positionS)}
+        {formatDuration(secondsLeft(block, view.state.positionS))}
       </p>
       {#if free}
-        <div class="slope">
-          <button aria-label="Easier slope" onclick={() => settings.tilt(-1)}>−</button>
-          <p>Slope <strong>{formatSlope(settings.rideOptions.slope)}</strong></p>
-          <button aria-label="Harder slope" onclick={() => settings.tilt(1)}>+</button>
-        </div>
+        <div class="slope"><SlopeStepper label="Slope" /></div>
       {/if}
     </div>
     <p class="muted">
@@ -108,38 +104,15 @@
     line-height: 1.05;
   }
 
+  /* Buttons big enough to hit while riding. */
   .slope {
     --size: clamp(56px, min(16cqw, 15cqh), 96px);
-    display: flex;
-    gap: 16px;
-    align-items: center;
-    justify-content: center;
+    --slope-gap: 16px;
+    --slope-font: calc(var(--size) * 0.6);
+    --slope-button-width: calc(var(--size) * 1.25);
+    --slope-button-height: var(--size);
     margin: 4px 0 8px;
     font-size: 20px;
-  }
-
-  /* As wide as the longest value, so the buttons stay in place. */
-  .slope strong {
-    display: block;
-    min-width: 3.4em;
-    font-size: calc(var(--size) * 0.6);
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
-  }
-
-  /* Big enough to hit while riding. */
-  .slope button {
-    flex: none;
-    width: calc(var(--size) * 1.25);
-    height: var(--size);
-    padding: 0;
-    font-size: calc(var(--size) * 0.6);
-    line-height: 1;
-    touch-action: manipulation;
-  }
-
-  .muted {
-    color: var(--muted);
   }
 
   .message {

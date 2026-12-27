@@ -1,5 +1,11 @@
 // A recorded ride as the exporters see it: one sample per ridden second, wall-clock time.
-import { intensityFactor, kcalOfWork, normalizedPower, trainingStressScore } from '../metrics';
+import {
+  intensityFactor,
+  kcalOfWork,
+  mean,
+  normalizedPower,
+  trainingStressScore,
+} from '../metrics';
 
 export interface ActivitySample {
   time: Date;
@@ -41,8 +47,6 @@ export interface ActivitySummary {
 
 const present = (values: (number | null)[]) => values.filter((v): v is number => v !== null);
 const max = (values: number[]) => (values.length === 0 ? null : Math.max(...values));
-const mean = (values: number[]) =>
-  values.length === 0 ? null : values.reduce((a, b) => a + b, 0) / values.length;
 
 /** Distance after each sample, integrating speed over one second per sample. */
 export function cumulativeDistanceM(samples: ActivitySample[]): number[] {

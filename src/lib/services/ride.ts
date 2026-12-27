@@ -115,6 +115,10 @@ export class Ride {
     this.#setLoad();
   }
 
+  get #block(): FlatBlock | null {
+    return currentBlock(this.blocks, this.state.positionS);
+  }
+
   get targetW(): number | null {
     return this.#targetW;
   }
@@ -149,7 +153,7 @@ export class Ride {
   adjust(what: 'power' | 'length', index: number, step: number): void {
     if (this.state.status === 'finished') return;
     const block = this.#original[index];
-    const current = currentBlock(this.blocks, this.state.positionS) ?? this.blocks[0];
+    const current = this.#block ?? this.blocks[0];
     if (what === 'power') {
       this.powerDeltas = nudge(this.powerDeltas, block, current.index, step, this.plan.ftpW);
     } else {
@@ -162,13 +166,12 @@ export class Ride {
 
   /** Cadence that ends the halved load; null while the load is normal. */
   get backRpm(): number | null {
-    const block = currentBlock(this.blocks, this.state.positionS);
-    return this.#guard.active ? guardLimits(block?.cadence).backRpm : null;
+    return this.#guard.active ? guardLimits(this.#block?.cadence).backRpm : null;
   }
 
   /** The heart rate limit that counts now. */
   get hrLimit(): HrLimit | null {
-    const block = currentBlock(this.blocks, this.state.positionS);
+    const block = this.#block;
     const limit = block && this.hrLimits[block.index];
     return limit && this.state.positionS - block.startS >= limit.afterS ? limit : null;
   }
@@ -182,7 +185,7 @@ export class Ride {
 
   /** Takes the offer for the rest of the block. */
   easeOff(): void {
-    const block = currentBlock(this.blocks, this.state.positionS);
+    const block = this.#block;
     const [offered, targetW] = [this.offeredW, this.#blockTargetW()];
     if (block && offered !== null && targetW !== null) {
       this.adjust('power', block.index, offered - targetW);
@@ -197,7 +200,7 @@ export class Ride {
   }
 
   #blockTargetW(): number | null {
-    const block = currentBlock(this.blocks, this.state.positionS);
+    const block = this.#block;
     return block && blockTargetW(block, this.state.positionS - block.startS, this.plan.ftpW);
   }
 
@@ -215,7 +218,7 @@ export class Ride {
     this.#guard = wanted
       ? stepGuard(this.#guard, {
           cadenceRpm,
-          targetRpm: currentBlock(this.blocks, this.state.positionS)?.cadence,
+          targetRpm: this.#block?.cadence,
           riddenS: elapsedS - (resumedAtS ?? 0),
         })
       : guardOff;
@@ -227,7 +230,7 @@ export class Ride {
     const wasHigh = this.heart.high;
     this.heart = ridden ? watchHr(this.heart, hrBpm, this.hrLimit?.bpm ?? null) : calmHeart;
     if (this.heart.high && !wasHigh) this.deps.onCue('heart-rate');
-    const block = currentBlock(this.blocks, this.state.positionS);
+    const block = this.#block;
     const blockIndex = block?.index ?? 0;
     if (!ridden || !block || this.#guard.active) {
       this.powerWatch = onTarget(blockIndex);

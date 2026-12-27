@@ -73,10 +73,6 @@
     color: var(--ok);
   }
 
-  .error {
-    color: var(--error);
-  }
-
   dl {
     display: flex;
     gap: 24px;
@@ -91,7 +87,6 @@
   dd {
     margin: 0;
     font-size: 28px;
-    font-variant-numeric: tabular-nums;
   }
 
   small {

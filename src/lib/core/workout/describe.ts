@@ -1,5 +1,5 @@
 // Workout values as text for the rider.
-import type { BlockKind, FlatBlock } from './workout';
+import { hasTarget, type BlockKind, type FlatBlock } from './workout';
 
 const BLOCK_LABELS: Record<BlockKind, string> = {
   warmup: 'Warm-up',
@@ -41,7 +41,7 @@ export function formatTarget(
   block: Pick<FlatBlock, 'powerStart' | 'powerEnd'>,
   ftpW: number | undefined,
 ): string {
-  if (block.powerStart === null || block.powerEnd === null) return '—';
+  if (!hasTarget(block)) return '—';
   const unit = ftpW === undefined ? '%' : ' W';
   const start = Math.round(block.powerStart * (ftpW ?? 100));
   const end = Math.round(block.powerEnd * (ftpW ?? 100));

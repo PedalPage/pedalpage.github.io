@@ -19,10 +19,9 @@ export function zoneMiddle(zone: PowerZone): number {
   return (ZONE_UPPER[zone - 2] + ZONE_UPPER[zone - 1]) / 2;
 }
 
-export function averagePower(samples: number[]): number | null {
-  if (samples.length === 0) return null;
-  return samples.reduce((a, b) => a + b, 0) / samples.length;
-}
+/** Null without values. */
+export const mean = (values: number[]): number | null =>
+  values.length === 0 ? null : values.reduce((a, b) => a + b, 0) / values.length;
 
 const NP_WINDOW_S = 30;
 

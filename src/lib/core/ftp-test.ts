@@ -1,4 +1,5 @@
 // The 20 minute FTP test: a free block of exactly 20 minutes in the workout.
+import { mean } from './metrics';
 import { stretchStarts, pausesOf } from './ridden';
 import type { RecordedSample } from './recording';
 import type { FlatBlock } from './workout/workout';
@@ -17,8 +18,6 @@ export type FtpTestResult =
       hrBpm: number | null;
     };
 
-const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length;
-
 /** Null if the workout has no test in it. */
 export function ftpTestResult(
   samples: RecordedSample[],
@@ -36,15 +35,15 @@ export function ftpTestResult(
     return { complete: false, reason: 'there was a pause in the 20 minutes' };
   }
   const watts = test.map((s) => s.powerW).filter((v) => v !== null);
-  if (watts.length < TEST_S * (1 - MISSING_ALLOWED)) {
+  const averageW = mean(watts);
+  if (averageW === null || watts.length < TEST_S * (1 - MISSING_ALLOWED)) {
     return { complete: false, reason: 'too much of the power is missing' };
   }
   const beats = test.map((s) => s.hrBpm).filter((v) => v !== null);
-  const averageW = mean(watts);
   return {
     complete: true,
     averageW,
     ftpW: Math.round(averageW * FTP_SHARE),
-    hrBpm: beats.length === 0 ? null : mean(beats),
+    hrBpm: mean(beats),
   };
 }

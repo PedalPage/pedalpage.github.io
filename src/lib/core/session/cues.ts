@@ -1,5 +1,5 @@
 // When the app speaks up during a ride: before and at block changes, and to drink.
-import { currentBlock, type SessionState } from './session';
+import { currentBlock, secondsLeft, type SessionState } from './session';
 import type { FlatBlock } from '../workout/workout';
 
 /** `change` is a block change where it is not known which block is harder. */
@@ -30,7 +30,7 @@ export function cuesOf(
   const block = currentBlock(blocks, after.positionS);
   const previous = currentBlock(blocks, before.positionS);
   if (block?.index !== previous?.index) cues.push(changeCue(previous, block));
-  else if (block && block.startS + block.durationS - after.positionS <= COUNTDOWN_S) {
+  else if (block && secondsLeft(block, after.positionS) <= COUNTDOWN_S) {
     cues.push('countdown');
   }
   if (drinkEveryS !== null && after.elapsedS % drinkEveryS === 0) cues.push('drink');

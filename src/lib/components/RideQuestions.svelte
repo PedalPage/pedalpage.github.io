@@ -1,9 +1,10 @@
 <script lang="ts">
-  import type { RecordedSample, RecordedSession, RideNotes } from '#lib/core/recording';
+  import { errorText } from '#lib/core/error-text';
+  import type { RideData, RideNotes } from '#lib/core/recording';
   import { summaryText } from '#lib/core/summary-text';
   import { rideStore } from '#lib/settings.svelte';
 
-  let { session, samples }: { session: RecordedSession; samples: RecordedSample[] } = $props();
+  let { session, samples }: RideData = $props();
 
   let notes = $derived<RideNotes>(session.notes ?? {});
   let message = $state('');
@@ -21,7 +22,7 @@
       await rideStore.updateNotes(session.id, notes);
       message = 'Saved.';
     } catch (e) {
-      message = `Saving failed: ${e instanceof Error ? e.message : e}`;
+      message = `Saving failed: ${errorText(e)}`;
     }
   }
 

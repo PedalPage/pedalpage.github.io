@@ -1,18 +1,13 @@
 // Two rides of the same workout side by side. The heart rate at the same power shows the form.
-import type { RecordedSample, RecordedSession } from './recording';
+import type { RideData } from './recording';
 import { pausesOf } from './ridden';
-import { blockAverages, blockStatsOf, type BlockAverages } from './session/block-stats';
+import { blockAverages, blockStatsOf, type Averages } from './session/block-stats';
 import { flatten, type FlatBlock, type Workout } from './workout/workout';
-
-export interface RideData {
-  session: RecordedSession;
-  samples: RecordedSample[];
-}
 
 export interface ComparedBlock {
   block: FlatBlock;
-  now: BlockAverages;
-  before: BlockAverages;
+  now: Averages;
+  before: Averages;
   /** What makes the comparison unfair. */
   doubts: string[];
 }

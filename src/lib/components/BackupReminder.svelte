@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { errorText } from '#lib/core/error-text';
   import { settings, store } from '#lib/settings.svelte';
   import { simulated } from '#lib/simulator';
 
@@ -17,7 +18,7 @@
       await settings.exportBackup();
       await count();
     } catch (e) {
-      error = e instanceof Error ? e.message : String(e);
+      error = errorText(e);
     }
   }
 

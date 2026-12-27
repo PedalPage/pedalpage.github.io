@@ -1,12 +1,12 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import RideDownloads from '#lib/components/RideDownloads.svelte';
-  import type { RecordedSample, RecordedSession } from '#lib/core/recording';
+  import type { RideData } from '#lib/core/recording';
 
   interface Props {
     title: string;
     /** Missing until the ride is stored. */
-    ride: { session: RecordedSession; samples: RecordedSample[] } | undefined;
+    ride: RideData | undefined;
     /** More buttons after the downloads. */
     children?: Snippet;
   }

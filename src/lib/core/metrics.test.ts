@@ -1,11 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  averagePower,
-  intensityFactor,
-  normalizedPower,
-  powerZone,
-  trainingStressScore,
-} from './metrics';
+import { mean, intensityFactor, normalizedPower, powerZone, trainingStressScore } from './metrics';
 
 const repeat = (watts: number, seconds: number) => Array<number>(seconds).fill(watts);
 
@@ -30,13 +24,13 @@ describe('powerZone (Coggan, 7 zones by % of FTP)', () => {
   });
 });
 
-describe('averagePower', () => {
+describe('mean', () => {
   it('averages the samples', () => {
-    expect(averagePower([100, 200, 300])).toBe(200);
+    expect(mean([100, 200, 300])).toBe(200);
   });
 
   it('is null without samples', () => {
-    expect(averagePower([])).toBeNull();
+    expect(mean([])).toBeNull();
   });
 });
 

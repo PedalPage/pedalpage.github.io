@@ -1,6 +1,6 @@
 // Per-block fine-tuning (+/- watts and seconds) during a session. Deltas are stored with the
 // session, keyed by flat block index; the workout itself is never changed.
-import type { FlatBlock } from '../workout/workout';
+import { hasTarget, type FlatBlock } from '../workout/workout';
 
 export type BlockDeltas = Readonly<Record<number, number>>;
 
@@ -23,9 +23,7 @@ export function nudge(
   stepW: number,
   ftpW: number,
 ): BlockDeltas {
-  if (block.index < currentIndex || block.powerStart === null || block.powerEnd === null) {
-    return deltas;
-  }
+  if (block.index < currentIndex || !hasTarget(block)) return deltas;
   const lowestW = Math.round(Math.min(block.powerStart, block.powerEnd) * ftpW);
   const delta = Math.max((deltas[block.index] ?? 0) + stepW, -lowestW);
   return withDelta(deltas, block.index, delta);
@@ -68,7 +66,7 @@ export function adjustBlocks(
     const block = { ...b, startS, durationS };
     startS += durationS;
     const deltaW = powerDeltas[b.index];
-    if (!deltaW || b.powerStart === null || b.powerEnd === null) return block;
+    if (!deltaW || !hasTarget(b)) return block;
     const shift = deltaW / ftpW;
     return { ...block, powerStart: b.powerStart + shift, powerEnd: b.powerEnd + shift };
   });

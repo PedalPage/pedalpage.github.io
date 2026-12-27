@@ -1,6 +1,7 @@
 <script lang="ts">
   import { blockAverages } from '#lib/core/session/block-stats';
   import { currentBlock } from '#lib/core/session/session';
+  import { hasTarget } from '#lib/core/workout/workout';
   import type { RideView } from '#lib/ride.svelte';
 
   let { view }: { view: RideView } = $props();
@@ -11,7 +12,7 @@
 
   /** Free blocks, like an FTP test, have no target; there the average so far matters. */
   const average = $derived.by(() => {
-    if (block?.powerStart !== null) return null;
+    if (!block || hasTarget(block)) return null;
     const watts = blockAverages(view.stats, block.index)?.powerW ?? null;
     return watts === null ? null : Math.round(watts);
   });

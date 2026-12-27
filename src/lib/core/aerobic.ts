@@ -1,4 +1,5 @@
 // How the heart rate behaved in the long blocks of a ride.
+import { mean } from './metrics';
 import type { RecordedSample } from './recording';
 import { pausesOf, stretchStarts, targetSteps } from './ridden';
 import type { FlatBlock } from './workout/workout';
@@ -18,11 +19,8 @@ const SHORTEST_FOR_DECOUPLING_S = 2400;
 const SKIPPED_S = 600;
 const MISSING_ALLOWED = 0.1;
 
-const mean = (values: number[]) =>
-  values.length === 0 ? null : values.reduce((a, b) => a + b, 0) / values.length;
-
 /** The longest stretch ridden of a block without jumping. */
-export function longestStretch(samples: RecordedSample[], blockIndex: number): RecordedSample[] {
+function longestStretch(samples: RecordedSample[], blockIndex: number): RecordedSample[] {
   const starts = stretchStarts(samples);
   return starts
     .map((from, i) => samples.slice(from, starts[i + 1]))

@@ -57,7 +57,7 @@ src/
       erg-writer.ts          ERG writes: serialized, coalesced, keep-alive
       ble-sim.ts             simulated trainer/HRM for dev without hardware
       store.ts               IndexedDB (Dexie): sessions, samples, settings
-      session.ts             one ride: drives core/session, records and saves samples
+      ride.ts                one ride: drives core/session, records and saves samples
       ticker.ts              1 Hz tick from a Web Worker (tick.worker.ts)
       wake-lock.ts           keeps the screen on during a ride
       files.ts               workout file reading, .fit/.tcx/backup download
@@ -75,18 +75,18 @@ choice of PedalPage's license open, **no OpenCycling code is copied or translate
 tests included. Every module is written from public specifications, and its tests are
 written from the same specs. Ideas, feature behavior and lessons learned may be reused.
 
-| Area                          | PedalPage                          | Written from                                                         |
-| ----------------------------- | ---------------------------------- | -------------------------------------------------------------------- |
-| FTMS, HRS, CSC, Cycling Power | `core/ftms.ts`, `hrs.ts`, `csc.ts` | Bluetooth SIG service specifications (FTMS 1.0, HRS, CSCS, CPS)      |
-| ERG control, reconnect        | `services/ble.ts`                  | FTMS control point spec + [Spike findings](#spike-findings)          |
-| Simulated devices             | `services/ble-sim.ts`              | Own design, same interface as `ble.ts`                               |
-| Session state machine         | `core/session/`                    | Own design (Running/Paused/Ramp/Finished)                            |
-| ZWO workouts                  | `core/workout/`                    | Public ZWO format descriptions                                       |
-| Metrics                       | `core/metrics.ts`                  | Published formulas (Coggan power zones, NP, IF, TSS)                 |
-| TCX / FIT export              | `core/export/`                     | Garmin TCX schema; FIT protocol and profile, own encoder (see below) |
-| Storage schema                | `services/store.ts`                | Own design, see [Storage](#storage)                                  |
-| UI                            | `routes/`, `lib/components/`       | New design, different from OpenCycling                               |
-| Aero (TF.js pose)             | later                              | Not in the first scope                                               |
+| Area                          | PedalPage                                  | Written from                                                         |
+| ----------------------------- | ------------------------------------------ | -------------------------------------------------------------------- |
+| FTMS, HRS, CSC, Cycling Power | `core/ble/`: `ftms.ts`, `hrs.ts`, `csc.ts` | Bluetooth SIG service specifications (FTMS 1.0, HRS, CSCS, CPS)      |
+| ERG control, reconnect        | `services/erg-writer.ts`, `device-link.ts` | FTMS control point spec + [Spike findings](#spike-findings)          |
+| Simulated devices             | `services/ble-sim.ts`                      | Own design, same interface as `ble.ts`                               |
+| Session state machine         | `core/session/`                            | Own design (Running/Paused/Ramp/Finished)                            |
+| ZWO workouts                  | `core/workout/`                            | Public ZWO format descriptions                                       |
+| Metrics                       | `core/metrics.ts`                          | Published formulas (Coggan power zones, NP, IF, TSS)                 |
+| TCX / FIT export              | `core/export/`                             | Garmin TCX schema; FIT protocol and profile, own encoder (see below) |
+| Storage schema                | `services/store.ts`                        | Own design, see [Storage](#storage)                                  |
+| UI                            | `routes/`, `lib/components/`               | New design, different from OpenCycling                               |
+| Aero (TF.js pose)             | later                                      | Not in the first scope                                               |
 
 **FIT export:** the Garmin FIT SDK license allows using the FIT protocol in our own software,
 but not putting the SDK's code under a copyleft license. PedalPage has its own small FIT encoder
@@ -101,7 +101,7 @@ but not putting the SDK's code under a copyleft license. PedalPage has its own s
   (`0x1818`), or Chrome hides it.
 - Indoor Bike Data notifications feed `ftms.ts`. ERG targets go to the control point
   (`0x2AD9`): request control, then set target power, re-sent every 10 s as a keep-alive.
-- Cadence sensor: CSC Measurement (`0x2A5B`) crank data through `CadenceTracker`. Reject a
+- Cadence sensor: CSC Measurement (`0x2A5B`) crank data through `CrankCadence`. Reject a
   sensor whose CSC Feature has no crank support.
 - ERG writes are serialized (Web Bluetooth rejects overlapping GATT operations) and
   coalesced: while a write is in flight only the latest target is kept, so fast `+`/`-`

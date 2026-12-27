@@ -1,5 +1,6 @@
 // The ride in progress, shared by all pages so that leaving the ride page does not stop it.
-import type { RecordedSample, RecordedSession } from './core/recording';
+import { errorText } from './core/error-text';
+import type { RecordedSession, RideData } from './core/recording';
 import { pickCadence, STALE_AFTER_MS } from './core/session/cadence-source';
 import type { BlockDeltas } from './core/session/adjustments';
 import type { BlockStats } from './core/session/block-stats';
@@ -10,7 +11,7 @@ import type { PowerTrace } from './core/workout/profile';
 import type { FlatBlock, Workout } from './core/workout/workout';
 import { devices } from './devices.svelte';
 import { eventLog } from './services/event-log';
-import { closeRide, Ride, type RideInput, type RidePlan } from './services/session';
+import { closeRide, Ride, type RideInput, type RidePlan } from './services/ride';
 import { playCue, prepareSound } from './services/sound';
 import { startTicker } from './services/ticker';
 import type { DeviceReading, DeviceRole } from './services/types';
@@ -79,7 +80,7 @@ function readDevices(): RideInput {
 class CurrentRide {
   view = $state.raw<RideView>();
   /** The ride just finished, once it is completely in storage. */
-  saved = $state.raw<{ session: RecordedSession; samples: RecordedSample[] }>();
+  saved = $state.raw<RideData>();
   /** A ride the app was closed on, waiting for the rider's decision. */
   unfinished = $state.raw<RecordedSession>();
   error = $state('');
@@ -176,7 +177,7 @@ class CurrentRide {
       onStored: () => (this.error = ''),
       onError: (e) => {
         eventLog.log('ride', `save failed: ${e}`);
-        this.error = `Saving failed: ${e instanceof Error ? e.message : e}`;
+        this.error = `Saving failed: ${errorText(e)}`;
       },
     });
     const stopTicker = startTicker(() => {

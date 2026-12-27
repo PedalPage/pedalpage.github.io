@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { errorText } from '#lib/core/error-text';
   import { DEFAULT_WEIGHT_KG } from '#lib/core/speed';
   import { SOUND_SETS } from '#lib/core/sound-sets';
   import { THEME_GROUPS, THEMES } from '#lib/core/theme';
@@ -19,7 +20,7 @@
     try {
       message = await action();
     } catch (e) {
-      error = e instanceof Error ? e.message : String(e);
+      error = errorText(e);
     }
   }
 
@@ -218,10 +219,6 @@
     gap: 8px;
     align-items: center;
     padding-left: 24px;
-  }
-
-  .error {
-    color: var(--error);
   }
 
   .theme-groups {

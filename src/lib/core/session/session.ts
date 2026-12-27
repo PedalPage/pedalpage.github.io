@@ -56,6 +56,9 @@ export function currentBlock(blocks: FlatBlock[], positionS: number): FlatBlock 
   return blocks.find((b) => positionS >= b.startS && positionS < b.startS + b.durationS) ?? null;
 }
 
+export const secondsLeft = (block: FlatBlock, positionS: number): number =>
+  block.startS + block.durationS - positionS;
+
 function advance(s: SessionState, blocks: FlatBlock[]): SessionState {
   const positionS = s.positionS + 1;
   const status = positionS >= totalDurationS(blocks) ? 'finished' : s.status;

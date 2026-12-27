@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { compareRides, hrTrend, sameWorkout, type RideData } from '#lib/core/compare';
-  import type { RecordedSession } from '#lib/core/recording';
-  import type { BlockAverages } from '#lib/core/session/block-stats';
+  import { compareRides, hrTrend, sameWorkout } from '#lib/core/compare';
+  import type { RecordedSession, RideData } from '#lib/core/recording';
+  import type { Averages } from '#lib/core/session/block-stats';
   import { blockName } from '#lib/core/workout/describe';
   import { rideStore } from '#lib/settings.svelte';
 
@@ -25,7 +25,7 @@
     return d > 0 ? `+${d}` : d < 0 ? `−${-d}` : '±0';
   }
 
-  const METRICS: { key: keyof BlockAverages; name: string }[] = [
+  const METRICS: { key: keyof Averages; name: string }[] = [
     { key: 'powerW', name: 'Power, W' },
     { key: 'hrBpm', name: 'Heart rate, bpm' },
     { key: 'cadenceRpm', name: 'Cadence, rpm' },

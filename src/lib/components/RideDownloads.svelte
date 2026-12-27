@@ -1,10 +1,10 @@
 <script lang="ts">
   import { buildRideFile, type RideFormat } from '#lib/core/export/ride-file';
-  import type { RecordedSample, RecordedSession } from '#lib/core/recording';
+  import type { RideData } from '#lib/core/recording';
   import { download } from '#lib/services/files';
   import { simulated } from '#lib/simulator';
 
-  let { session, samples }: { session: RecordedSession; samples: RecordedSample[] } = $props();
+  let { session, samples }: RideData = $props();
 
   function save(format: RideFormat) {
     // The offset of the ride's own date, so a summer ride keeps its time in winter.

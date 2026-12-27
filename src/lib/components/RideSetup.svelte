@@ -110,11 +110,4 @@
   .buttons span {
     color: var(--muted);
   }
-
-  .main,
-  .main:hover:not(:disabled) {
-    background: var(--text);
-    color: var(--bg);
-    font-weight: 600;
-  }
 </style>

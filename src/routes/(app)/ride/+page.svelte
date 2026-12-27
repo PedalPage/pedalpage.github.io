@@ -60,8 +60,4 @@
     position: absolute;
     clip-path: inset(50%);
   }
-
-  .error {
-    color: var(--error);
-  }
 </style>

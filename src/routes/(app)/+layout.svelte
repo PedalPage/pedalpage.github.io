@@ -81,7 +81,6 @@
   .error {
     margin: 0;
     padding: 8px 16px;
-    color: var(--error);
   }
 
   main {

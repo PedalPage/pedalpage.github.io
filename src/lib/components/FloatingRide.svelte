@@ -9,7 +9,7 @@
   import RideTotals from '#lib/components/RideTotals.svelte';
   import WorkoutProfile from '#lib/components/WorkoutProfile.svelte';
   import ZoneChip from '#lib/components/ZoneChip.svelte';
-  import { currentBlock } from '#lib/core/session/session';
+  import { currentBlock, secondsLeft } from '#lib/core/session/session';
   import { blockName, formatDuration, formatTargets } from '#lib/core/workout/describe';
   import { totalDurationS } from '#lib/core/workout/workout';
   import { ride, rideMessage } from '#lib/ride.svelte';
@@ -22,7 +22,7 @@
   const next = $derived(block && view?.blocks[block.index + 1]);
 
   const left = $derived(
-    view && block ? formatDuration(block.startS + block.durationS - view.state.positionS) : '',
+    view && block ? formatDuration(secondsLeft(block, view.state.positionS)) : '',
   );
 
   $effect(() => {

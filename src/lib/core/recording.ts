@@ -57,6 +57,12 @@ export interface RecordedSample {
   speedKmh: number | null;
 }
 
+/** A stored ride: its session and all its seconds. */
+export interface RideData {
+  session: RecordedSession;
+  samples: RecordedSample[];
+}
+
 export function toActivity(
   session: RecordedSession,
   samples: RecordedSample[],

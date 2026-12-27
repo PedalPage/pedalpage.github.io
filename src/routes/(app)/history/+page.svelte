@@ -52,7 +52,6 @@
 <style>
   table {
     border-collapse: collapse;
-    font-variant-numeric: tabular-nums;
   }
 
   th,

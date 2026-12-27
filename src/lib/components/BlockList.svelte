@@ -5,7 +5,7 @@
   import Icon from '#lib/components/Icon.svelte';
   import ZoneChip from '#lib/components/ZoneChip.svelte';
   import { blockName, formatDuration, formatTarget } from '#lib/core/workout/describe';
-  import type { FlatBlock } from '#lib/core/workout/workout';
+  import { hasTarget, type FlatBlock } from '#lib/core/workout/workout';
   import type { RideView } from '#lib/ride.svelte';
 
   let { view, current }: { view: RideView; current: FlatBlock } = $props();
@@ -39,7 +39,7 @@
       aria-label="{blockName(block)}: heart rate limit"
       title="Heart rate limit"
       aria-expanded={editing === block.index}
-      disabled={block.powerStart === null}
+      disabled={!hasTarget(block)}
       onclick={() => (editing = editing === block.index ? undefined : block.index)}
     >
       <Icon path="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z" />
@@ -60,7 +60,7 @@
         <div class="row title">
           <span>{blockName(block)}</span>
           <span>
-            {#if block.powerStart === null}{formatDuration(riddenS)} ridden,{/if}
+            {#if !hasTarget(block)}{formatDuration(riddenS)} ridden,{/if}
             {formatDuration(block.durationS - riddenS)} left
           </span>
         </div>
@@ -168,10 +168,6 @@
 
   .title {
     font-weight: 600;
-  }
-
-  .muted {
-    color: var(--muted);
   }
 
   .past {

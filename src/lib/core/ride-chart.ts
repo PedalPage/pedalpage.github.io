@@ -1,4 +1,5 @@
 // Data for the chart of a finished ride: power, heart rate and cadence over ridden time.
+import { mean } from './metrics';
 import type { RecordedSample } from './recording';
 import { blockTargetW, stretchStarts } from './ridden';
 import type { FlatBlock } from './workout/workout';
@@ -11,9 +12,9 @@ export interface Scale {
   ticks: number[];
 }
 
-export interface RidePanel {
+export interface ChartPanel {
   metric: Metric;
-  /** Averages of `RideChart.everyS` seconds each; null where nothing was measured. */
+  /** Averages of `ChartData.everyS` seconds each; null where nothing was measured. */
   values: (number | null)[];
   scale: Scale;
 }
@@ -27,10 +28,10 @@ export interface BlockRun {
   target: [number, number][];
 }
 
-export interface RideChart {
+export interface ChartData {
   durationS: number;
   everyS: number;
-  panels: RidePanel[];
+  panels: ChartPanel[];
   runs: BlockRun[];
 }
 
@@ -53,10 +54,9 @@ export function timeTicks(durationS: number): number[] {
 }
 
 function averages(values: (number | null)[], every: number): (number | null)[] {
-  return Array.from({ length: Math.ceil(values.length / every) }, (_, i) => {
-    const known = values.slice(i * every, (i + 1) * every).filter((v) => v !== null);
-    return known.length === 0 ? null : known.reduce((a, b) => a + b, 0) / known.length;
-  });
+  return Array.from({ length: Math.ceil(values.length / every) }, (_, i) =>
+    mean(values.slice(i * every, (i + 1) * every).filter((v) => v !== null)),
+  );
 }
 
 function blockRuns(samples: RecordedSample[], blocks: FlatBlock[], ftpW: number): BlockRun[] {
@@ -91,7 +91,7 @@ export function rideChart(
   blocks: FlatBlock[],
   ftpW: number,
   maxPoints = 600,
-): RideChart {
+): ChartData {
   const everyS = Math.max(1, Math.ceil(samples.length / maxPoints));
   const runs = blockRuns(samples, blocks, ftpW);
   const targets: Record<Metric, number[]> = {
@@ -115,7 +115,7 @@ export function rideChart(
 }
 
 /** SVG polylines on a 100 x 100 box, y downwards; missing values split the line. */
-export function panelLines({ values, scale }: RidePanel): string[] {
+export function panelLines({ values, scale }: ChartPanel): string[] {
   const lines: string[][] = [[]];
   values.forEach((value, i) => {
     if (value === null) return void lines.push([]);

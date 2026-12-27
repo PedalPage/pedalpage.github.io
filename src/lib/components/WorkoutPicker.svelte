@@ -1,10 +1,10 @@
 <!-- Opens a workout file and shows what is in it before the ride. -->
 <script lang="ts">
   import { resolve } from '$app/paths';
+  import SlopeStepper from '#lib/components/SlopeStepper.svelte';
   import WorkoutProfile from '#lib/components/WorkoutProfile.svelte';
-  import { formatSlope } from '#lib/core/session/slope';
   import { blockName, formatDuration, formatTargets } from '#lib/core/workout/describe';
-  import { flatten, totalDurationS } from '#lib/core/workout/workout';
+  import { flatten, hasTarget, totalDurationS } from '#lib/core/workout/workout';
   import { settings } from '#lib/settings.svelte';
   import { openedWorkout } from '#lib/workout.svelte';
 
@@ -67,13 +67,8 @@
         </li>
       {/each}
     </ol>
-    {#if blocks.some((b) => b.powerStart === null)}
-      <p class="slope">
-        Slope in the free blocks
-        <button aria-label="Easier slope" onclick={() => settings.tilt(-1)}>−</button>
-        <output>{formatSlope(settings.rideOptions.slope)}</output>
-        <button aria-label="Harder slope" onclick={() => settings.tilt(1)}>+</button>
-      </p>
+    {#if blocks.some((b) => !hasTarget(b))}
+      <p class="slope">Slope in the free blocks <SlopeStepper /></p>
     {/if}
   </section>
 {:else}
@@ -96,8 +91,7 @@
     font-size: 20px;
   }
 
-  small,
-  .muted {
+  small {
     color: var(--muted);
   }
 
@@ -129,13 +123,6 @@
     margin: 16px 0 0;
   }
 
-  output {
-    display: inline-block;
-    min-width: 4em;
-    text-align: center;
-    font-variant-numeric: tabular-nums;
-  }
-
   form {
     margin-bottom: 16px;
   }
@@ -151,9 +138,5 @@
 
   .opened::file-selector-button {
     color: var(--text);
-  }
-
-  .error {
-    color: var(--error);
   }
 </style>

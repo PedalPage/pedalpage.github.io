@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.10.4
+
+- The devices page no longer lets you change the resistance while a ride controls the trainer: the
+  trainer left the target, and the ride did not notice.
+- A slope that the trainer refused is sent again.
+- If the storage of the browser does not work, the app tells it instead of staying empty. The message
+  about a failed save goes away once a later one works.
+- Two settings changed at the same time are both kept.
+- After an update, icons and pictures are the new ones too.
+
 ## 0.10.3
 
 - No change in the app. The README is for riders now, and GitHub has forms to report a problem or

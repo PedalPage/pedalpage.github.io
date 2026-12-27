@@ -49,12 +49,5 @@
     min-width: 130px;
     height: 48px;
     padding: 0 20px;
-    font-weight: 600;
-  }
-
-  .main,
-  .main:hover:not(:disabled) {
-    background: var(--text);
-    color: var(--bg);
   }
 </style>

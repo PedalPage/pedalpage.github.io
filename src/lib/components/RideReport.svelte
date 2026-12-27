@@ -9,14 +9,14 @@
   import { aerobicStats, type AerobicStats } from '#lib/core/aerobic';
   import { summarize } from '#lib/core/export/activity';
   import { ftpTestResult } from '#lib/core/ftp-test';
-  import { toActivity, type RecordedSample, type RecordedSession } from '#lib/core/recording';
+  import { toActivity, type RideData } from '#lib/core/recording';
   import { formatSteps, pausesOf, targetSteps } from '#lib/core/ridden';
   import { adjustBlocks } from '#lib/core/session/adjustments';
   import { blockStatsOf } from '#lib/core/session/block-stats';
   import { blockName, formatDuration, formatTarget } from '#lib/core/workout/describe';
   import { flatten } from '#lib/core/workout/workout';
 
-  let { session, samples }: { session: RecordedSession; samples: RecordedSample[] } = $props();
+  let { session, samples }: RideData = $props();
 
   const planned = $derived(flatten(session.workout));
   const blocks = $derived(

@@ -1,4 +1,5 @@
 // A heart rate limit on a block. It only tells; easing off is always the rider's decision.
+import { mean } from '../metrics';
 import type { FlatBlock } from '../workout/workout';
 import { blockTargetW } from '../ridden';
 
@@ -32,7 +33,7 @@ export function watchHr(watch: HrWatch, hrBpm: number | null, limitBpm: number |
     return { recent, high: false };
   }
   const known = recent.filter((v) => v !== null);
-  const average = known.reduce((a, b) => a + b, 0) / known.length;
+  const average = mean(known) ?? 0;
   const over = known.filter((v) => v > limitBpm).length;
   return { recent, high: average > limitBpm && over >= OVER_S };
 }

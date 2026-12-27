@@ -149,9 +149,15 @@ export function totalDurationS(blocks: FlatBlock[]): number {
   return last ? last.startS + last.durationS : 0;
 }
 
+/** False for free blocks. */
+export const hasTarget = <T extends Pick<FlatBlock, 'powerStart' | 'powerEnd'>>(
+  block: T,
+): block is T & { powerStart: number; powerEnd: number } =>
+  block.powerStart !== null && block.powerEnd !== null;
+
 /** Target power (FTP fraction) at `offsetS` seconds into the block; null for free blocks. */
 export function powerAt(block: FlatBlock, offsetS: number): number | null {
-  if (block.powerStart === null || block.powerEnd === null) return null;
+  if (!hasTarget(block)) return null;
   if (block.durationS <= 0) return block.powerEnd;
   const t = Math.min(Math.max(offsetS / block.durationS, 0), 1);
   return block.powerStart + (block.powerEnd - block.powerStart) * t;

@@ -6,8 +6,8 @@
     rideChart,
     timeTicks,
     type BlockRun,
+    type ChartPanel,
     type Metric,
-    type RidePanel,
     type Scale,
   } from '#lib/core/ride-chart';
   import { pausesOf } from '#lib/core/ridden';
@@ -43,7 +43,7 @@
     hovered = Math.floor(share * chart.panels[0].values.length);
   }
 
-  function readout({ metric, values }: RidePanel): string {
+  function readout({ metric, values }: ChartPanel): string {
     const value = hovered === undefined ? null : values[hovered];
     return value === null ? '—' : `${Math.round(value)} ${NAMES[metric].unit}`;
   }

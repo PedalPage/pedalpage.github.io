@@ -1,14 +1,14 @@
 // Geometry of the workout profile chart. Everything is in percent of the chart's box, so the
 // chart scales with the page.
 import { powerZone } from '../metrics';
-import { totalDurationS, type FlatBlock } from './workout';
+import { hasTarget, totalDurationS, type FlatBlock } from './workout';
 
 /** Measured watts by block index and by second within the block. */
 export type PowerTrace = (number | null)[][];
 
 /** Zones as the app colors them: 7 shares the color of 6. Null for free blocks. */
 export function blockZone(block: FlatBlock): number | null {
-  if (block.powerStart === null || block.powerEnd === null) return null;
+  if (!hasTarget(block)) return null;
   return Math.min(6, powerZone((block.powerStart + block.powerEnd) / 2));
 }
 
@@ -22,7 +22,7 @@ const FREE_BLOCK_HEIGHT = 40;
 
 /** Heights of the block's left and right edge, in percent. */
 export function blockHeights(block: FlatBlock, top: number): [number, number] {
-  if (block.powerStart === null || block.powerEnd === null) {
+  if (!hasTarget(block)) {
     return [FREE_BLOCK_HEIGHT, FREE_BLOCK_HEIGHT];
   }
   return [(block.powerStart / top) * 100, (block.powerEnd / top) * 100];

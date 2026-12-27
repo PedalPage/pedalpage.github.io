@@ -136,6 +136,14 @@ a {
   max-width: 760px;
 }
 
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--error);
+}
+
 /* Around tables that can be wider than a phone. */
 .scroll {
   overflow-x: auto;
@@ -169,6 +177,14 @@ button,
 button:hover:not(:disabled),
 ::file-selector-button:hover {
   background: var(--step);
+}
+
+/* The button to press next. */
+.main,
+.main:hover:not(:disabled) {
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
 }
 
 button:disabled {

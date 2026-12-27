@@ -1,57 +1,63 @@
 <script lang="ts">
-  import type { BlockDeltas } from '#lib/core/session/adjustments';
   import { formatSlope } from '#lib/core/session/slope';
   import { blockName, formatDuration, formatTarget } from '#lib/core/workout/describe';
-  import type { FlatBlock } from '#lib/core/workout/workout';
+  import { hasTarget, type FlatBlock } from '#lib/core/workout/workout';
   import { ride, type RideView } from '#lib/ride.svelte';
   import { settings } from '#lib/settings.svelte';
 
   let { view, block }: { view: RideView; block: FlatBlock } = $props();
 
+  interface Stepper {
+    what: 'power' | 'length' | 'slope';
+    value: string;
+    /** What the buttons do, for screen readers. */
+    down: string;
+    up: string;
+    onstep: (direction: 1 | -1) => void;
+    /** What the rider changed, like `+5 W`. */
+    change?: string;
+    title?: string;
+  }
+
   const signed = (n: number | undefined, unit: string) =>
     n ? `${n > 0 ? '+' : ''}${n} ${unit}` : undefined;
 </script>
 
-{#snippet stepper(
-  what: 'power' | 'length',
-  value: string,
-  step: number,
-  unit: string,
-  deltas: BlockDeltas,
-)}
-  <span class="stepper {what}">
-    <button
-      aria-label="{blockName(block)}: {what} down {step} {unit}"
-      onclick={() => ride.adjust(what, block.index, -step)}
-    >
-      −
-    </button>
-    <span class={{ changed: deltas[block.index] }} title={signed(deltas[block.index], unit)}>
-      {value}
-    </span>
-    <button
-      aria-label="{blockName(block)}: {what} up {step} {unit}"
-      onclick={() => ride.adjust(what, block.index, step)}
-    >
-      +
-    </button>
+{#snippet stepper({ what, value, down, up, onstep, change, title }: Stepper)}
+  <span class="stepper {what}" {title}>
+    <button aria-label="{blockName(block)}: {down}" onclick={() => onstep(-1)}>−</button>
+    <span class={{ changed: change }} title={change}>{value}</span>
+    <button aria-label="{blockName(block)}: {up}" onclick={() => onstep(1)}>+</button>
   </span>
 {/snippet}
 
-{#if block.powerStart === null}
-  <span class="stepper slope" title="Slope of the simulated road, the same in every free block">
-    <button aria-label="{blockName(block)}: easier slope" onclick={() => settings.tilt(-1)}>
-      −
-    </button>
-    <span>{formatSlope(settings.rideOptions.slope)}</span>
-    <button aria-label="{blockName(block)}: harder slope" onclick={() => settings.tilt(1)}>
-      +
-    </button>
-  </span>
+{#if hasTarget(block)}
+  {@render stepper({
+    what: 'power',
+    value: formatTarget(block, view.ftpW),
+    down: 'power down 1 W',
+    up: 'power up 1 W',
+    onstep: (direction) => ride.adjust('power', block.index, direction),
+    change: signed(view.powerDeltas[block.index], 'W'),
+  })}
 {:else}
-  {@render stepper('power', formatTarget(block, view.ftpW), 1, 'W', view.powerDeltas)}
+  {@render stepper({
+    what: 'slope',
+    value: formatSlope(settings.rideOptions.slope),
+    down: 'easier slope',
+    up: 'harder slope',
+    onstep: (direction) => settings.tilt(direction),
+    title: 'Slope of the simulated road, the same in every free block',
+  })}
 {/if}
-{@render stepper('length', formatDuration(block.durationS), 10, 's', view.lengthDeltas)}
+{@render stepper({
+  what: 'length',
+  value: formatDuration(block.durationS),
+  down: 'length down 10 s',
+  up: 'length up 10 s',
+  onstep: (direction) => ride.adjust('length', block.index, direction * 10),
+  change: signed(view.lengthDeltas[block.index], 's'),
+})}
 <span class="cadence" title="Target cadence">
   {#if block.cadence !== undefined}{block.cadence} <small>rpm</small>{/if}
 </span>

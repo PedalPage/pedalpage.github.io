@@ -1,17 +1,12 @@
 // Backup file: all rides plus settings as one JSON document, for moving between browsers.
-import type { RecordedSample, RecordedSession } from './recording';
+import type { RecordedSample, RecordedSession, RideData } from './recording';
 
 export class BackupError extends Error {
   override name = 'BackupError';
 }
 
-export interface SessionWithSamples {
-  session: RecordedSession;
-  samples: RecordedSample[];
-}
-
 export interface BackupContent {
-  sessions: SessionWithSamples[];
+  sessions: RideData[];
   ftpW?: number;
   weightKg?: number;
 }
@@ -51,7 +46,7 @@ function isSession(v: unknown): v is RecordedSession {
 const isSample = (v: unknown): v is RecordedSample =>
   isObject(v) && isNumber(v.sessionId) && isNumber(v.t) && isNumber(v.blockIndex);
 
-function isEntry(v: unknown): v is SessionWithSamples {
+function isEntry(v: unknown): v is RideData {
   return (
     isObject(v) && isSession(v.session) && Array.isArray(v.samples) && v.samples.every(isSample)
   );

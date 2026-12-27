@@ -1,4 +1,5 @@
 // Connected devices and their live values, shared by all pages.
+import { errorText } from './core/error-text';
 import { BleDevices } from './services/ble';
 import { DEFAULT_CADENCE, SimDevices } from './services/ble-sim';
 import { eventLog } from './services/event-log';
@@ -68,7 +69,7 @@ class Devices {
       await this.#service.connect(role);
     } catch (e) {
       eventLog.log(role, `connect failed: ${e}`);
-      this.state[role].error = e instanceof Error ? e.message : String(e);
+      this.state[role].error = errorText(e);
     }
   }
 

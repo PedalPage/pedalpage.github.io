@@ -23,7 +23,7 @@ interface BlockSums {
 
 export type BlockStats = Readonly<Record<number, BlockSums>>;
 
-export interface BlockAverages {
+export interface Averages {
   powerW: number | null;
   hrBpm: number | null;
   cadenceRpm: number | null;
@@ -61,7 +61,7 @@ export function blockStatsOf(samples: BlockSample[]): BlockStats {
 }
 
 /** Averages of one block; null if the block has not been ridden. */
-export function blockAverages(stats: BlockStats, blockIndex: number): BlockAverages | null {
+export function blockAverages(stats: BlockStats, blockIndex: number): Averages | null {
   const b = stats[blockIndex];
   if (!b) return null;
   return {
