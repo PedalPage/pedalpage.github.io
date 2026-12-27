@@ -45,6 +45,7 @@
         <button onclick={() => appUpdate.restart()}>Restart</button>
       </p>
     {/if}
+    {#if settings.error}<p class="error" role="alert">{settings.error}</p>{/if}
     {#if simulated}
       <SimulatorBar />
     {/if}
@@ -75,6 +76,12 @@
     margin: 0;
     padding: 8px 16px;
     border-bottom: 1px solid var(--border);
+  }
+
+  .error {
+    margin: 0;
+    padding: 8px 16px;
+    color: var(--error);
   }
 
   main {

@@ -64,6 +64,8 @@ export interface RideDeps {
   /** The finished ride is completely in storage. */
   onSaved: (id: number) => void;
   onError: (e: unknown) => void;
+  /** Everything ridden so far is in storage. */
+  onStored: () => void;
   onCue: (cue: Cue) => void;
   /** Asked every second, so the settings can change during the ride. */
   options: () => { cadenceGuard: boolean; drinkEveryS: number | null; slope: number };
@@ -249,7 +251,10 @@ export class Ride {
 
   /** Writes what is not stored yet. Runs by itself; public for a retry after an error. */
   save(): Promise<void> {
-    this.#saving = this.#saving.then(() => this.#write()).catch(this.deps.onError);
+    this.#saving = this.#saving
+      .then(() => this.#write())
+      .then(this.deps.onStored)
+      .catch(this.deps.onError);
     return this.#saving;
   }
 

@@ -50,6 +50,7 @@ function start(
       setSlope: (percent) => targets.push(`${percent}%`),
       onSaved,
       onError,
+      onStored: () => {},
       onCue: (cue) => cues.push(cue),
       options: () => options,
     },

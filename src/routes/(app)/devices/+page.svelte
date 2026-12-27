@@ -4,6 +4,7 @@
   import LogPanel from '#lib/components/LogPanel.svelte';
   import { formatSlope } from '#lib/core/session/slope';
   import { devices } from '#lib/devices.svelte';
+  import { ride } from '#lib/ride.svelte';
   import { settings } from '#lib/settings.svelte';
 
   let targetW = $state(100);
@@ -29,6 +30,14 @@
 <LogPanel />
 
 {#snippet trainerExtras()}
+  {#if ride.active}
+    <p>The ride sets the resistance now.</p>
+  {:else}
+    {@render resistanceTest()}
+  {/if}
+{/snippet}
+
+{#snippet resistanceTest()}
   <form onsubmit={setTarget}>
     <label>
       Test ERG

@@ -88,6 +88,15 @@ describe('PedalStore settings', () => {
     await store.updateSettings({ ftpW: 220 });
     expect(await store.settings()).toEqual({ ftpW: 220 });
   });
+
+  it('keeps both of two changes made at the same time', async () => {
+    const store = fresh();
+    await Promise.all([
+      store.updateSettings({ ftpW: 216 }),
+      store.updateSettings({ theme: 'ember' }),
+    ]);
+    expect(await store.settings()).toEqual({ ftpW: 216, theme: 'ember' });
+  });
 });
 
 describe('PedalStore backup', () => {

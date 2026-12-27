@@ -26,6 +26,11 @@ async function pageFor(request: Request): Promise<Response | undefined> {
   return (await caches.open(CACHE)).match(urlOf(SHELL));
 }
 
+/** This version first: files like icons keep their address. Older ones are for tabs still running them. */
+async function fileFor(request: Request): Promise<Response | undefined> {
+  return (await (await caches.open(CACHE)).match(request)) ?? caches.match(request);
+}
+
 async function install(): Promise<void> {
   const cache = await caches.open(CACHE);
   await cache.addAll(FILES.map(urlOf));
@@ -56,6 +61,6 @@ self.addEventListener('message', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
-  const stored = request.mode === 'navigate' ? pageFor(request) : caches.match(request);
+  const stored = request.mode === 'navigate' ? pageFor(request) : fileFor(request);
   event.respondWith(stored.then((response) => response ?? fetch(request)));
 });

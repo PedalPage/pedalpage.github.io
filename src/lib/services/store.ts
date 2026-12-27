@@ -128,8 +128,12 @@ export class PedalStore {
   }
 
   async updateSettings(changes: Partial<Settings>): Promise<void> {
-    const value = { ...(await this.settings()), ...changes };
-    await this.#db.settings.put({ key: 'app', value });
+    const { settings } = this.#db;
+    // One transaction, so that changes at the same time do not undo each other.
+    await this.#db.transaction('rw', settings, async () => {
+      const value = { ...(await this.settings()), ...changes };
+      await settings.put({ key: 'app', value });
+    });
   }
 
   async exportBackup(now: Date): Promise<Backup> {

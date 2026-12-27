@@ -86,6 +86,11 @@ class CurrentRide {
   #ride: Ride | null = null;
   #cleanup: (() => void) | null = null;
 
+  /** The trainer follows the ride: from the start until it is released after the end. */
+  get active(): boolean {
+    return this.view !== undefined && (this.view.state.status !== 'finished' || this.view.holding);
+  }
+
   start(workout: Workout, ftpW: number): void {
     this.#begin({ workout, ftpW, weightKg: settings.weightKg });
   }
@@ -168,6 +173,7 @@ class CurrentRide {
         slope: settings.rideOptions.slope,
       }),
       onSaved: (id) => void this.#loadSaved(id),
+      onStored: () => (this.error = ''),
       onError: (e) => {
         eventLog.log('ride', `save failed: ${e}`);
         this.error = `Saving failed: ${e instanceof Error ? e.message : e}`;

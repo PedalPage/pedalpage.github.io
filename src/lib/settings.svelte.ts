@@ -1,11 +1,12 @@
 // The rider's settings and the database connections of the app.
 import { parseBackup } from './core/backup';
 import { DISCLAIMER_VERSION } from './core/disclaimer';
+import { errorText } from './core/error-text';
 import { DEFAULT_SOUND_SET } from './core/sound-sets';
 import { nudgeSlope } from './core/session/slope';
 import { DEFAULT_THEME, type ThemeId } from './core/theme';
 import { download } from './services/files';
-import { PedalStore, type RideOptions } from './services/store';
+import { PedalStore, type RideOptions, type Settings } from './services/store';
 import { simulated } from './simulator';
 
 export const store = new PedalStore();
@@ -30,9 +31,18 @@ class AppSettings {
   theme = $state<ThemeId>(DEFAULT_THEME);
   loaded = $state(false);
   disclaimerAccepted = $state(false);
+  /** Why the storage did not work the last time; empty if it did. */
+  error = $state('');
 
   async load(): Promise<void> {
-    const { ftpW, weightKg, theme, rideOptions, disclaimer } = await store.settings();
+    let stored: Settings;
+    try {
+      stored = await store.settings();
+    } catch (e) {
+      this.error = `PedalPage needs the storage of this browser, but it does not work: ${errorText(e)}`;
+      return;
+    }
+    const { ftpW, weightKg, theme, rideOptions, disclaimer } = stored;
     this.ftpW = ftpW;
     this.weightKg = weightKg;
     this.theme = theme ?? DEFAULT_THEME;
@@ -42,13 +52,12 @@ class AppSettings {
   }
 
   async acceptDisclaimer(): Promise<void> {
-    await store.updateSettings({ disclaimer: DISCLAIMER_VERSION });
-    this.disclaimerAccepted = true;
+    this.disclaimerAccepted = await this.#save({ disclaimer: DISCLAIMER_VERSION });
   }
 
   async setRideOptions(changes: Partial<RideOptions>): Promise<void> {
     this.rideOptions = { ...this.rideOptions, ...changes };
-    await store.updateSettings({ rideOptions: this.rideOptions });
+    await this.#save({ rideOptions: this.rideOptions });
   }
 
   /** Changes the slope of the free blocks; more steps are harder. */
@@ -58,13 +67,28 @@ class AppSettings {
 
   async setTheme(theme: ThemeId): Promise<void> {
     this.theme = theme;
-    await store.updateSettings({ theme });
+    await this.#save({ theme });
   }
 
-  async setRider(ftpW: number, weightKg: number | undefined): Promise<void> {
-    await store.updateSettings({ ftpW, weightKg });
-    this.ftpW = ftpW;
-    this.weightKg = weightKg;
+  /** Tells whether it was saved. */
+  async setRider(ftpW: number, weightKg: number | undefined): Promise<boolean> {
+    const saved = await this.#save({ ftpW, weightKg });
+    if (saved) {
+      this.ftpW = ftpW;
+      this.weightKg = weightKg;
+    }
+    return saved;
+  }
+
+  async #save(changes: Partial<Settings>): Promise<boolean> {
+    try {
+      await store.updateSettings(changes);
+      this.error = '';
+      return true;
+    } catch (e) {
+      this.error = `The settings were not saved: ${errorText(e)}`;
+      return false;
+    }
   }
 
   async exportBackup(): Promise<void> {

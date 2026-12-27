@@ -36,8 +36,7 @@
     if (value === undefined) return;
     void run(async () => {
       // An emptied number field gives null.
-      await settings.setRider(value, weightKg ?? undefined);
-      return 'Saved.';
+      return (await settings.setRider(value, weightKg ?? undefined)) ? 'Saved.' : '';
     });
   }
 
@@ -172,7 +171,7 @@
           <button
             data-theme={id}
             aria-pressed={settings.theme === id}
-            onclick={() => run(async () => settings.setTheme(id).then(() => ''))}
+            onclick={() => settings.setTheme(id)}
           >
             {name}
             <span class="zones" aria-hidden="true">
