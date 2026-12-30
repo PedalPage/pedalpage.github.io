@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- No change in the app. The site can be verified in Google Search Console.
+
 ## 1.0.0
 
 - The first public release: search engines may list PedalPage now.
