@@ -19,6 +19,8 @@ const FILES = [...immutable, ...assets]
 
 const STORED = new Set(FILES.map(urlOf));
 
+const VERSION_FILE = urlOf('_app/version.json');
+
 /** The pages about the app come from the host while there is internet, so they are never old. */
 async function pageFor(request: Request): Promise<Response | undefined> {
   const address = request.url.replace(/[?#].*/, '');
@@ -66,6 +68,8 @@ self.addEventListener('message', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
+  // The host may have a newer version already: told so, SvelteKit reloads an unknown address forever.
+  if (request.url === VERSION_FILE) return event.respondWith(Response.json({ version }));
   const stored = request.mode === 'navigate' ? pageFor(request) : fileFor(request);
   event.respondWith(stored.then((response) => response ?? fetch(request)));
 });

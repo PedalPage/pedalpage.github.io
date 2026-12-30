@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+- An unknown address no longer reloads without end while a new version waits for the restart.
+
 ## 1.0.2
 
 - Files of the site opened by their address, like the sitemap, show up in a browser that already has
