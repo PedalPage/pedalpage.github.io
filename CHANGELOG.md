@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- No change in the app. The site can be verified in Bing Webmaster Tools.
+
 ## 1.0.3
 
 - An unknown address no longer reloads without end while a new version waits for the restart.
