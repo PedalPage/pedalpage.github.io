@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Files of the site opened by their address, like the sitemap, show up in a browser that already has
+  the app, instead of a page that is not found.
+
 ## 1.0.1
 
 - No change in the app. The site can be verified in Google Search Console.

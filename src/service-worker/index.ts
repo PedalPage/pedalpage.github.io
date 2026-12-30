@@ -17,9 +17,14 @@ const FILES = [...immutable, ...assets]
   .map(({ path }) => path)
   .filter((path) => !path.endsWith('.woff') && !path.endsWith('service-worker.js'));
 
+const STORED = new Set(FILES.map(urlOf));
+
 /** The pages about the app come from the host while there is internet, so they are never old. */
 async function pageFor(request: Request): Promise<Response | undefined> {
-  if (SITE.includes(request.url.replace(/[?#].*/, ''))) {
+  const address = request.url.replace(/[?#].*/, '');
+  // A file opened by its address, like sitemap.xml, is not a page of the app.
+  if (STORED.has(address)) return fileFor(request);
+  if (SITE.includes(address)) {
     const page = await fetch(request).catch(() => undefined);
     if (page?.ok) return page;
   }
@@ -33,7 +38,7 @@ async function fileFor(request: Request): Promise<Response | undefined> {
 
 async function install(): Promise<void> {
   const cache = await caches.open(CACHE);
-  await cache.addAll(FILES.map(urlOf));
+  await cache.addAll([...STORED]);
   // Stored as a plain page, whatever status the host sends it with.
   const shell = await fetch(urlOf(SHELL), { cache: 'reload' });
   const body = await shell.text();
