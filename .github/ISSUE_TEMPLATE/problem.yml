@@ -39,5 +39,5 @@ body:
     attributes:
       label: Log
       description: |
-        Before you reload the page, press "Download log" at the bottom of the Devices page and drop the file here.
+        Turn on "Record log" at the bottom of the Devices page and repeat what went wrong. Before you reload the page, press "Download log" there and drop the file here.
         The log contains your heart rate and the names of your devices, so attach it only if that is fine with you.

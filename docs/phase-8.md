@@ -144,9 +144,9 @@ Review it once more before PedalPage earns money or belongs to a company.
 
 1. **8a, basics:** name of the organization (it is the address), new repo, license file.
 2. **8b, app:** menu, offline, version, backup reminder, disclaimer before the first ride.
-3. **8c, closed trial:** publish hidden from search engines, move the history by backup, ride a few
+3. **8c, closed trial (done):** publish hidden from search engines, move the history by backup, ride a few
    real workouts. CI publishes every push to `main` once the repo is public and Pages is set to
-   "GitHub Actions". `noindex` in `src/app.html` keeps search engines away. A `robots.txt` that
-   forbids reading would hide that tag, so there is none.
-4. **8d, public release:** remove `noindex`, legal pages, SEO, search engines.
+   "GitHub Actions". `noindex` in `src/app.html` kept search engines away until 1.0.0.
+4. **8d, public release:** 1.0.0 removed `noindex` (2026-12-30). Still open: submit the sitemap to
+   Google and Bing.
 5. **Later:** workout repo.

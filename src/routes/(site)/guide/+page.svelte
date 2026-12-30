@@ -269,7 +269,8 @@
       </dd>
       <dt>Something else</dt>
       <dd>
-        Download the log at the bottom of the Devices page before you reload the page, and
+        Turn on "Record log" at the bottom of the Devices page and repeat what went wrong. Download
+        the log there before you reload the page, and
         <a href={ISSUES_URL} rel="external">describe the problem on GitHub</a>. What you write there
         is public, and the log contains your heart rate, so attach it only if that is fine with you.
       </dd>

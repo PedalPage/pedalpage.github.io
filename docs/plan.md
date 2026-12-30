@@ -1,6 +1,6 @@
 # PedalPage plan
 
-Status: phases 0-7 are built, phase 8 is next.
+Status: phases 0-7 are built, 1.0.0 is public, see [phase 8](phase-8.md) for what is open.
 
 ## Goal
 
@@ -117,7 +117,7 @@ but not putting the SDK's code under a copyleft license. PedalPage has its own s
 - Stopping to pedal after the end of the session releases the trainer by simulating a flat road
   (control point `0x11`, 0% grade), with Stop as the fallback. Stop alone had no effect on
   the D100; the flat road works (both tried 2026-12-22): power follows speed within 1-2 s, and a new ERG target takes over again without a new control request.
-- Diagnostic log (`services/event-log.ts`): turned on by every ride or at the devices page, shown there live,
+- Diagnostic log (`services/event-log.ts`): off by default, turned on at the devices page, shown there live,
   kept in memory, saved as a file (`logs/` is git-ignored for these). Only "Clear log" or a reload empties it. Holds raw packets, ERG writes with their answers, status changes.
 - After a reload, devices must be picked again. `navigator.bluetooth.getDevices()` can restore
   them silently where the browser supports it; the picker is the fallback.

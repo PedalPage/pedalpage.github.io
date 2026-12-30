@@ -16,7 +16,8 @@ interface DeviceState extends DeviceStatus {
 const initial = (): DeviceState => ({ status: 'disconnected', name: '', reading: null, readAt: 0 });
 
 const SIMULATED_LOSS_MS = 10_000;
-const LOG_KEY = 'pedalpage-log';
+// Not 'pedalpage-log': every ride used to set that one to 'on'.
+const LOG_KEY = 'pedalpage-record-log';
 
 class Devices {
   simulatedPedaling = $state(true);

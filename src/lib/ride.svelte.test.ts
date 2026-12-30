@@ -54,3 +54,7 @@ it('takes the error back once a later save works', async () => {
   seconds(10);
   await vi.waitFor(() => expect(ride.error).toBe(''));
 });
+
+it('leaves the diagnostic log off', () => {
+  expect(devices.logging).toBe(false);
+});

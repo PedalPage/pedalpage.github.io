@@ -31,27 +31,37 @@
 
 <h2>Diagnostic log</h2>
 <p>
-  Records Bluetooth traffic to help find problems. Every ride turns it on. It stays in this tab
-  until you download it; reloading the page starts a new log.
+  Records Bluetooth traffic to help find problems. It is off until you turn it on, and then stays on
+  for later rides too. The log is kept in this tab until you download it; reloading the page starts
+  a new one.
 </p>
-<label>
-  <input
-    type="checkbox"
-    checked={devices.logging}
-    onchange={(e) => devices.setLogging(e.currentTarget.checked)}
-  /> Record log
-</label>
-<button onclick={() => devices.downloadLog()}>Download log</button>
+<div class="controls">
+  <label>
+    <input
+      type="checkbox"
+      checked={devices.logging}
+      onchange={(e) => devices.setLogging(e.currentTarget.checked)}
+    /> Record log
+  </label>
+  <button onclick={() => devices.downloadLog()}>Download log</button>
+  {#if shown}<button class="clear" onclick={clear}>Clear log</button>{/if}
+</div>
 
 {#if shown}
   <textarea readonly wrap="off" aria-label="Log" value={text} {@attach follow}></textarea>
   <p class="hint">
     Shows the last {SHOWN_LINES} lines; the download has all. Scroll up to pause, back down to continue.
   </p>
-  <p class="clear"><button onclick={clear}>Clear log</button></p>
 {/if}
 
 <style>
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
   textarea {
     display: block;
     width: 100%;
@@ -70,7 +80,7 @@
 
   /* Far from the download button, so it is not pressed by mistake. */
   .clear {
-    text-align: right;
+    margin-left: auto;
   }
 
   .hint {

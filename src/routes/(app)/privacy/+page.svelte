@@ -7,7 +7,7 @@
 
 <div class="text">
   <h1>Privacy policy</h1>
-  <p>In effect from 25 December 2026.</p>
+  <p>In effect from 30 December 2026.</p>
   <p>
     <strong>Your rides stay on your device.</strong> PedalPage has no account and no server that receives
     your data. We cannot see your rides, your heart rate or your settings.
@@ -20,8 +20,8 @@
     </li>
     <li>Your settings, such as FTP, weight, sounds and colors.</li>
     <li>
-      A log of the connection to your devices, for finding faults. Every ride turns it on; you can
-      turn it off on the Devices page. It is gone when you reload the page.
+      A log of the connection to your devices, for finding faults. It is off until you turn it on on
+      the Devices page. It is gone when you reload the page.
     </li>
     <li>A copy of the app itself, so that it works without internet.</li>
   </ul>

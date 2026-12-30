@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0
+
+- The first public release: search engines may list PedalPage now.
+- The diagnostic log is off until you turn it on on the devices page. Rides no longer turn it on.
+- "Clear log" is above the log, on the right.
+
 ## 0.10.4
 
 - The devices page no longer lets you change the resistance while a ride controls the trainer: the
